@@ -11,3 +11,4 @@ wheels/
 
 # Model weights, checkpoints, embeddings and LoRA adapters
 models/
+uv.lock

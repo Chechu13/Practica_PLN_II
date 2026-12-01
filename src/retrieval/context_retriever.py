@@ -88,9 +88,8 @@ class ContextRetriever:
                     self.term_document_frequency.get(term, 0) + 1
                 )
 
-    @classmethod
+    @staticmethod
     def build_index(
-        cls,
         contexts_path,
         index_path,
         model_name=DEFAULT_MODEL_NAME,

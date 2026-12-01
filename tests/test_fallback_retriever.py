@@ -30,23 +30,43 @@ def make_retriever(local_result=None, accepted=False, web_result=None):
     instance.web_retriever = Mock()
     instance._retrieve_local = Mock(return_value=(local_result, accepted))
     instance.web_retriever.retrieve.return_value = web_result or {
-        "context": "", "context_id": "none", "score": 0.0, "source": "none", "sources": [],
+        "context": "",
+        "context_id": "none",
+        "score": 0.0,
+        "source": "none",
+        "chunks": [],
+        "sources": [],
     }
     instance.local_retriever.context_ids = ["c1"]
     return instance
 
 
 def test_returns_local_when_accepted():
-    retriever = make_retriever({"context": "Local evidence", "context_id": "c1", "score": 0.9}, True)
+    retriever = make_retriever(
+        {"context": "Local evidence", "context_id": "c1", "score": 0.9},
+        True,
+    )
     result = retriever.retrieve("Who discovered penicillin?")
     assert result["context"] == "Local evidence"
     assert result["source"] == result["retrieval"] == "local"
+    assert result["chunks"][0]["context"] == "Local evidence"
     retriever.web_retriever.retrieve.assert_not_called()
 
 
 def test_uses_web_when_local_is_not_accepted():
-    web = {"context": "Web evidence", "context_id": "url", "score": 0.8, "source": "web", "sources": ["url"]}
-    retriever = make_retriever({"context": "weak", "score": 0.2}, False, web)
+    web = {
+        "context": "Web evidence",
+        "context_id": "url",
+        "score": 0.8,
+        "source": "web",
+        "chunks": [],
+        "sources": ["url"],
+    }
+    retriever = make_retriever(
+        {"context": "weak", "score": 0.2},
+        False,
+        web,
+    )
     result = retriever.retrieve("Who discovered penicillin?")
     assert result["source"] == result["retrieval"] == "web"
     assert result["context"] == "Web evidence"
@@ -54,20 +74,37 @@ def test_uses_web_when_local_is_not_accepted():
 
 @pytest.mark.parametrize("score", [0.0, 0.4499])
 def test_rejects_web_below_threshold(score):
-    retriever = make_retriever(None, False, {"context": "Weak evidence", "score": score, "context_id": "url"})
+    retriever = make_retriever(
+        None,
+        False,
+        {"context": "Weak evidence", "score": score, "context_id": "url"},
+    )
     assert retriever.retrieve("Who discovered penicillin?") == {
-        "context": "", "context_id": "none", "score": 0.0,
-        "source": "none", "retrieval": "no_reliable_context",
+        "context": "",
+        "context_id": "none",
+        "score": 0.0,
+        "source": "none",
+        "retrieval": "no_reliable_context",
+        "chunks": [],
+        "sources": [],
     }
 
 
 def test_accepts_web_at_exact_threshold():
-    retriever = make_retriever(None, False, {"context": "Accepted", "score": 0.45, "context_id": "url"})
+    retriever = make_retriever(
+        None,
+        False,
+        {"context": "Accepted", "score": 0.45, "context_id": "url"},
+    )
     assert retriever.retrieve("Who discovered penicillin?")["source"] == "web"
 
 
 def test_rejects_empty_web_context_even_with_high_score():
-    retriever = make_retriever(None, False, {"context": "", "score": 0.99, "context_id": "url"})
+    retriever = make_retriever(
+        None,
+        False,
+        {"context": "", "score": 0.99, "context_id": "url"},
+    )
     assert retriever.retrieve("Who discovered penicillin?")["source"] == "none"
 
 
@@ -92,7 +129,9 @@ def test_local_acceptance_policy(scores, threshold, margin, expected):
     instance = FallbackRetriever.__new__(FallbackRetriever)
     instance.threshold, instance.margin = threshold, margin
     instance.local_retriever = Mock()
-    instance.local_retriever.search.return_value = [{"score": score} for score in scores]
+    instance.local_retriever.search.return_value = [
+        {"score": score} for score in scores
+    ]
     _, accepted = instance._retrieve_local("question")
     assert accepted is expected
 

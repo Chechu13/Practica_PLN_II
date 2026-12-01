@@ -21,30 +21,51 @@ def test_eight_words_are_useful():
 
 def test_empty_result_shape():
     assert WebRetriever._empty_result() == {
-        "context": "", "context_id": "none", "score": 0.0, "source": "none", "sources": [],
+        "context": "",
+        "context_id": "none",
+        "score": 0.0,
+        "source": "none",
+        "chunks": [],
+        "sources": [],
     }
 
 
 def test_rank_results_filters_and_sorts():
     retriever = WebRetriever.__new__(WebRetriever)
-    retriever._embed_texts = Mock(side_effect=[
+    retriever.embedder = Mock()
+    retriever.embedder.encode.side_effect = [
         torch.tensor([[1.0, 0.0]]),
-        torch.tensor([[0.5, 0.5], [1.0, 0.0]]),
-    ])
+        torch.tensor([
+            [0.5, 0.5],
+            [1.0, 0.0],
+        ]),
+    ]
+
     ranked = retriever._rank_results("query", [
         {"title": "short", "body": "few words", "href": "bad"},
-        {"title": "first", "body": "one two three four five six seven eight", "href": "first"},
-        {"title": "best", "body": "another useful result with enough words to pass filter", "href": "best"},
+        {
+            "title": "first",
+            "body": "one two three four five six seven eight",
+            "href": "first",
+        },
+        {
+            "title": "best",
+            "body": "another useful result with enough words to pass filter",
+            "href": "best",
+        },
     ])
+
     assert [item["href"] for item in ranked] == ["best", "first"]
     assert ranked[0]["score"] == pytest.approx(1.0)
+    assert retriever.embedder.encode.call_count == 2
 
 
 def test_rank_results_empty_does_not_embed():
     retriever = WebRetriever.__new__(WebRetriever)
-    retriever._embed_texts = Mock()
+    retriever.embedder = Mock()
+
     assert retriever._rank_results("query", [{"body": "too short"}]) == []
-    retriever._embed_texts.assert_not_called()
+    retriever.embedder.encode.assert_not_called()
 
 
 def test_retrieve_empty_search():
@@ -80,8 +101,13 @@ def test_retrieve_combines_two_best_results():
     with patch("src.retrieval.web_retriever.DDGS") as ddgs:
         ddgs.return_value.__enter__.return_value.text.return_value = [{"body": "long enough snippet"}]
         result = retriever.retrieve("question")
+
     assert result["context_id"] == "best-url"
     assert result["sources"] == ["best-url", "second-url"]
+    assert [chunk["context_id"] for chunk in result["chunks"]] == [
+        "best-url",
+        "second-url",
+    ]
     assert "Source: Best" in result["context"]
     assert "Source: Second" in result["context"]
     assert "Third" not in result["context"]

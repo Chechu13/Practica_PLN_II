@@ -41,8 +41,9 @@ class FallbackRetriever:
             device=device
         )
 
+        # Un único modelo de embeddings para local y web.
         self.web_retriever = WebRetriever(
-            device=device
+            embedder=self.local_retriever.embedder
         )
 
         self.threshold = (
@@ -149,6 +150,37 @@ class FallbackRetriever:
 
         return True
 
+    @staticmethod
+    def _empty(retrieval):
+        return {
+            "context": "",
+            "context_id": "none",
+            "score": 0.0,
+            "source": "none",
+            "retrieval": retrieval,
+            "chunks": [],
+            "sources": [],
+        }
+
+    @staticmethod
+    def _from_local(result):
+        """Adapta un resultado local al formato unificado."""
+        chunk = {
+            "context_id": result["context_id"],
+            "context": result["context"],
+            "source": result.get("source", result["context_id"]),
+            "metadata": result.get("metadata", {}),
+            "score": result["score"],
+        }
+
+        return {
+            **result,
+            "source": "local",
+            "retrieval": "local",
+            "chunks": [chunk],
+            "sources": [chunk["source"]],
+        }
+
     def _retrieve_local(self, question):
         """
         Recupera los 3 candidatos locales y calcula si el primero
@@ -218,13 +250,7 @@ class FallbackRetriever:
                 f"{question}"
             )
 
-            return {
-                "context": "",
-                "context_id": "none",
-                "score": 0.0,
-                "source": "none",
-                "retrieval": "rejected_question",
-            }
+            return self._empty("rejected_question")
 
         # ---------------------------------------------------------
         # 1. Buscar en corpus local
@@ -235,11 +261,7 @@ class FallbackRetriever:
         )
 
         if local_accepted:
-            return {
-                **local_result,
-                "source": "local",
-                "retrieval": "local",
-            }
+            return self._from_local(local_result)
 
         # ---------------------------------------------------------
         # 2. Local insuficiente → Internet
@@ -292,13 +314,7 @@ class FallbackRetriever:
             "han producido un contexto suficientemente fiable."
         )
 
-        return {
-            "context": "",
-            "context_id": "none",
-            "score": 0.0,
-            "source": "none",
-            "retrieval": "no_reliable_context",
-        }
+        return self._empty("no_reliable_context")
 
     @property
     def context_ids(self):

@@ -39,7 +39,7 @@ def evaluate_generation(
     prompts_and_references: list[dict[str, str]],
     output_dir: Path,
     *,
-    max_new_tokens: int = 96,
+    max_new_tokens: int = 64,
     max_input_tokens: int = 384,
 ) -> dict:
     """Greedy-decode each TEST prompt and persist predictions plus aggregate metrics."""

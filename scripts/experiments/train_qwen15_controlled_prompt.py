@@ -16,7 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from src.preprocess.preprocess import prepare_dataset
 from src.evaluation.qwen_generation import evaluate_generation, load_frozen_splits
-from src.retrieval.context_retriever import ContextRetriever
+from src.retrieval.retriever_variants import RETRIEVER_CHOICES, retrieve_samples_cached
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 SEED = 42
@@ -90,22 +90,6 @@ def build_system_prompt(prompt_name, examples):
                 "Comprueba los marcadores de la plantilla."
             ) from exc
     raise ValueError(f"Estrategia desconocida: {prompt_name}")
-
-
-def retrieve_samples(samples, retriever):
-    """Recupera contextos del índice local, sin búsqueda web ni fallback."""
-    retrieved_samples = []
-    for i, sample in enumerate(samples, start=1):
-        result = retriever.retrieve(sample["question"])
-        retrieved_samples.append({
-            **sample,
-            "context": result["context"],
-            "context_id": result["context_id"],
-            "retrieval_score": float(result["score"]),
-        })
-        if i % 25 == 0 or i == len(samples):
-            print(f"Contextos recuperados: {i}/{len(samples)}", flush=True)
-    return retrieved_samples
 
 
 def select_examples(train_samples):
@@ -291,6 +275,10 @@ def main():
         "--prompt", choices=["zero", "one", "few"], required=True,
         help="Estrategia de prompt que se va a entrenar.",
     )
+    parser.add_argument(
+        "--retriever", choices=RETRIEVER_CHOICES, default="context_current",
+        help="Variante de recuperación que se utilizará en el experimento.",
+    )
     args = parser.parse_args()
     prompt_name = args.prompt
     set_seed()
@@ -307,11 +295,15 @@ def main():
     train_data, dev_data, test_data = load_frozen_splits(dataset)
     print(f"FIT: {len(train_data)} | DEV: {len(dev_data)} | TEST reservado: {len(test_data)}")
 
-    retriever = ContextRetriever(str(INDEX_PATH), device=DEVICE)
-    print("\nRecuperando contextos locales de train...")
-    train_samples = retrieve_samples(train_data, retriever)
-    print('Recuperando contextos locales de TEST...')
-    test_samples = retrieve_samples(test_data, retriever)
+    print(f"Recuperador: {args.retriever}")
+    train_samples = retrieve_samples_cached(
+        train_data, args.retriever, INDEX_PATH, "fit", device=DEVICE,
+        cache_root=PROJECT_ROOT / "results" / "retrieval_cache",
+    )
+    test_samples = retrieve_samples_cached(
+        test_data, args.retriever, INDEX_PATH, "test", device=DEVICE,
+        cache_root=PROJECT_ROOT / "results" / "retrieval_cache",
+    )
 
     if prompt_name == "zero":
         examples = []
@@ -325,7 +317,7 @@ def main():
             print(f"Respuesta: {example['answer']}")
 
     system_prompt = build_system_prompt(prompt_name, examples)
-    experiment_dir = RESULTS_DIR / prompt_name
+    experiment_dir = RESULTS_DIR / prompt_name / args.retriever
     experiment_dir.mkdir(parents=True, exist_ok=True)
     (experiment_dir / "training_prompt.txt").write_text(
         system_prompt, encoding="utf-8"
@@ -368,10 +360,10 @@ def main():
             })
         test_metrics = evaluate_generation(
             model, tokenizer, evaluation_inputs,
-            RESULTS_DIR / prompt_name / 'evaluation',
+            experiment_dir / 'evaluation',
         )
 
-        adapter_name = ADAPTER_NAMES[prompt_name]
+        adapter_name = f"{ADAPTER_NAMES[prompt_name]}_{args.retriever}"
         output_dir = MODELS_DIR / adapter_name
         output_dir.mkdir(parents=True, exist_ok=True)
         model.save_pretrained(output_dir)
@@ -393,7 +385,7 @@ def main():
             "lora_alpha": 16,
             "lora_dropout": 0.05,
             "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
-            "retriever": "ContextRetriever (local only)",
+            "retriever": args.retriever,
             "train_size": len(train_data),
             "dev_size": len(dev_data),
             "test_size": len(test_data),

@@ -407,7 +407,7 @@ def main() -> None:
                 "lora_dropout": 0.05,
                 "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
                 "retriever": args.retriever,
-            "retrieval_stats": retrieval_stats,
+                "retrieval_stats": retrieval_stats,
                 "train_size": len(train_data),
                 "dev_size": len(dev_data),
                 "test_size": len(test_data),

@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.preprocess.preprocess import prepare_dataset
 from src.evaluation.qwen_generation import evaluate_generation, load_frozen_splits
-from src.retrieval.context_retriever import ContextRetriever
+from src.retrieval.retriever_variants import RETRIEVER_CHOICES, retrieve_samples_cached
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 SEED = 42
@@ -65,23 +65,6 @@ def save_json(path: Path, data: Any) -> None:
     path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-
-
-def retrieve_samples(
-    samples: list[dict], retriever: ContextRetriever
-) -> list[dict]:
-    retrieved = []
-    for index, sample in enumerate(samples, start=1):
-        result = retriever.retrieve(sample["question"])
-        retrieved.append({
-            **sample,
-            "context": result["context"],
-            "context_id": result["context_id"],
-            "retrieval_score": float(result["score"]),
-        })
-        if index % 25 == 0 or index == len(samples):
-            print(f"Contextos recuperados: {index}/{len(samples)}", flush=True)
-    return retrieved
 
 
 def select_examples(train_samples: list[dict]) -> list[dict]:
@@ -307,13 +290,17 @@ def main() -> None:
         required=True,
         help="Condición de prompting que se va a entrenar.",
     )
+    parser.add_argument(
+        "--retriever", choices=RETRIEVER_CHOICES, default="context_current",
+        help="Variante de recuperación que se utilizará en el experimento.",
+    )
     args = parser.parse_args()
     condition = args.prompt
 
     # Each run replaces only the artifacts belonging to the selected condition.
     # Do this before loading the retriever or model to fail fast and avoid stale outputs.
-    experiment_dir = RESULTS_DIR / condition
-    adapter_dir = MODELS_DIR / ADAPTER_NAMES[condition]
+    experiment_dir = RESULTS_DIR / condition / args.retriever
+    adapter_dir = MODELS_DIR / f"{ADAPTER_NAMES[condition]}_{args.retriever}"
     for output_dir in (experiment_dir, adapter_dir):
         if output_dir.exists():
             if output_dir.is_dir():
@@ -333,10 +320,15 @@ def main() -> None:
         str(ROOT / "data" / "contexts.json"),
     )
     train_data, dev_data, test_data = load_frozen_splits(dataset)
-    retriever = ContextRetriever(str(INDEX_PATH), device=DEVICE)
-    train_samples = retrieve_samples(train_data, retriever)
-    print('Recuperando contextos locales de TEST...')
-    test_samples = retrieve_samples(test_data, retriever)
+    print(f"Recuperador: {args.retriever}")
+    train_samples = retrieve_samples_cached(
+        train_data, args.retriever, INDEX_PATH, "fit", device=DEVICE,
+        cache_root=ROOT / "results" / "retrieval_cache",
+    )
+    test_samples = retrieve_samples_cached(
+        test_data, args.retriever, INDEX_PATH, "test", device=DEVICE,
+        cache_root=ROOT / "results" / "retrieval_cache",
+    )
     examples = (
         [] if condition == "zero_reasoning" else select_examples(train_samples)
     )
@@ -407,7 +399,7 @@ def main() -> None:
                 "lora_alpha": 16,
                 "lora_dropout": 0.05,
                 "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
-                "retriever": "ContextRetriever (local only)",
+                "retriever": args.retriever,
                 "train_size": len(train_data),
                 "dev_size": len(dev_data),
                 "test_size": len(test_data),

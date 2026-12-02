@@ -42,7 +42,10 @@ def build_experiments() -> list[dict]:
         for retriever in RETRIEVERS:
             name = f"lora_{prompt}__{retriever}"
             result_dir = f"results/prompt_training_controlled_qwen15/{prompt}/{retriever}"
-            adapter = f"models/prompt_training_controlled_qwen15/qwen15_lora_controlled_{prompt}_{retriever}"
+            adapter = (
+                "models/prompt_training_controlled_qwen15/"
+                f"qwen15_lora_controlled_{prompt}_{retriever}"
+            )
             experiments.append({
                 "name": name,
                 "retriever": retriever,
@@ -227,7 +230,10 @@ def write_summary(results: list[dict]) -> None:
         "epochs": 3,
         "sequential_execution": True,
         "retriever_variants": RETRIEVERS,
-        "comparison_design": "6 prompt strategies x 4 retrievers + GRPO no-retrieval control + 4 GRPO-RAG variants",
+        "comparison_design": (
+            "6 prompt strategies x 4 retrievers + GRPO no-retrieval "
+            "control + 4 GRPO-RAG variants"
+        ),
         "total_experiments": len(results),
         "successful": sum(item["status"] == "success" for item in results),
         "failed": sum(item["status"] == "failed" for item in results),

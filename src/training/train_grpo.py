@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from src.preprocess.preprocess import prepare_dataset  # noqa: E402
+from src.evaluation.qwen_generation import evaluate_generation, load_frozen_splits  # noqa: E402
 
 SEED = 42
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"  # O tu modelo base/adaptador
@@ -78,9 +79,12 @@ def main():
         ROOT / "data" / "contexts.json",
     )
 
-    # Convertir a formato compatible para GRPO (requiere 'prompt' y 'reference')
+    fit_data, dev_data, test_data = load_frozen_splits(dataset_raw)
+    print(f'FIT={len(fit_data)} | DEV={len(dev_data)} | TEST={len(test_data)}')
+
+    # GRPO solo recibe FIT; DEV y TEST quedan reservados.
     formatted_data = []
-    for item in dataset_raw:  # Subconjunto de prueba para el script
+    for item in fit_data:
         context = item.get("context") or "No context is available."
         prompt = f"Context:\n{context}\n\nQuestion: {item['question']}\nAnswer:"
         formatted_data.append({
@@ -149,6 +153,26 @@ def main():
     tokenizer.save_pretrained(str(args.output))
     print(f"✅ Modelo entrenado con GRPO guardado en: {args.output}")
     print(f"Métricas guardadas en: {metrics_path}")
+
+    # Evaluación final determinista sobre TEST, nunca usado para optimizar GRPO.
+    evaluation_inputs = []
+    for item in test_data:
+        prompt = "Context:\n{}\n\nQuestion: {}\nAnswer:".format(
+            item.get("context") or "No context is available.", item["question"]
+        )
+        evaluation_inputs.append({"prompt": prompt, "reference": item.get("answer") or ""})
+    test_metrics = evaluate_generation(
+        trainer.model, tokenizer, evaluation_inputs, args.output / 'evaluation',
+        max_input_tokens=384,
+    )
+    (args.output / 'experiment_config.json').write_text(
+        json.dumps({
+            "model_id": MODEL_ID, "seed": SEED, "epochs": 3,
+            "fit_size": len(fit_data), "dev_size": len(dev_data),
+            "test_size": len(test_data), "test_used_for_training": False,
+            "test_metrics": test_metrics,
+        }, ensure_ascii=False, indent=2), encoding='utf-8'
+    )
 
 
 if __name__ == "__main__":

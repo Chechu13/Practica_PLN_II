@@ -16,7 +16,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from src.preprocess.preprocess import prepare_dataset
 from src.evaluation.qwen_generation import evaluate_generation, load_frozen_splits
-from src.retrieval.retriever_variants import RETRIEVER_CHOICES, retrieve_samples_cached
+from src.retrieval.retriever_variants import (
+    RETRIEVER_CHOICES,
+    retrieve_samples_cached,
+    save_retrieval_stats,
+)
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 SEED = 42
@@ -304,6 +308,9 @@ def main():
         test_data, args.retriever, INDEX_PATH, "test", device=DEVICE,
         cache_root=PROJECT_ROOT / "results" / "retrieval_cache",
     )
+    retrieval_stats = save_retrieval_stats(
+        train_samples, test_samples, RESULTS_DIR / prompt_name / args.retriever / "retrieval_stats.json"
+    )
 
     if prompt_name == "zero":
         examples = []
@@ -386,6 +393,7 @@ def main():
             "lora_dropout": 0.05,
             "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
             "retriever": args.retriever,
+            "retrieval_stats": retrieval_stats,
             "train_size": len(train_data),
             "dev_size": len(dev_data),
             "test_size": len(test_data),

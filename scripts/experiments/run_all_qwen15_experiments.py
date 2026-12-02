@@ -124,7 +124,10 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
         log_text = log_path.read_text(encoding="utf-8", errors="replace")
         losses = extract_losses(log_text)
         metrics_path = ROOT / experiment["test_metrics"]
-        test_metrics = (\n            json.loads(metrics_path.read_text(encoding="utf-8"))\n            if metrics_path.exists() else None\n        )
+        test_metrics = (
+            json.loads(metrics_path.read_text(encoding="utf-8"))
+            if metrics_path.exists() else None
+        )
         result = {
             "name": name,
             "status": "success" if completed.returncode == 0 else "failed",
@@ -184,14 +187,23 @@ def write_summary(results: list[dict]) -> None:
         encoding="utf-8",
     )
     columns = [
-        "name", "status", "duration_seconds", "final_loss",\n        "test_exact_match", "test_f1_score", "test_bleu_score", "test_rouge_score",
+        "name", "status", "duration_seconds", "final_loss",
+        "test_exact_match", "test_f1_score", "test_bleu_score", "test_rouge_score",
         "epochs", "model_id", "output", "log",
     ]
     with SUMMARY_CSV.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
         writer.writeheader()
         for item in results:
-            metrics = item.get("test_metrics") or {}\n            row = {key: item.get(key) for key in columns}\n            row.update({\n                "test_exact_match": metrics.get("exact_match"),\n                "test_f1_score": metrics.get("f1_score"),\n                "test_bleu_score": metrics.get("bleu_score"),\n                "test_rouge_score": metrics.get("rouge_score"),\n            })\n            writer.writerow(row)
+            metrics = item.get("test_metrics") or {}
+            row = {key: item.get(key) for key in columns}
+            row.update({
+                "test_exact_match": metrics.get("exact_match"),
+                "test_f1_score": metrics.get("f1_score"),
+                "test_bleu_score": metrics.get("bleu_score"),
+                "test_rouge_score": metrics.get("rouge_score"),
+            })
+            writer.writerow(row)
 
 
 def main() -> int:

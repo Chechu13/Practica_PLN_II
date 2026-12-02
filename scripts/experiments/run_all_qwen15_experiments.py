@@ -26,36 +26,43 @@ EXPERIMENTS = [
         "name": "lora_zero",
         "command": ["scripts/experiments/train_qwen15_controlled_prompt.py", "--prompt", "zero"],
         "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_zero",
+        "test_metrics": "results/prompt_training_controlled_qwen15/zero/evaluation/test_metrics.json",
     },
     {
         "name": "lora_one",
         "command": ["scripts/experiments/train_qwen15_controlled_prompt.py", "--prompt", "one"],
         "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_one",
+        "test_metrics": "results/prompt_training_controlled_qwen15/one/evaluation/test_metrics.json",
     },
     {
         "name": "lora_few",
         "command": ["scripts/experiments/train_qwen15_controlled_prompt.py", "--prompt", "few"],
         "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_few",
+        "test_metrics": "results/prompt_training_controlled_qwen15/few/evaluation/test_metrics.json",
     },
     {
         "name": "reasoning_zero",
         "command": ["scripts/experiments/train_qwen_reasoning_prompt.py", "--prompt", "zero_reasoning"],
         "output": "models/prompt_training_reasoning/qwen25_1.5b_lora_zero_reasoning",
+        "test_metrics": "results/prompt_training_reasoning/zero_reasoning/evaluation/test_metrics.json",
     },
     {
         "name": "reasoning_one",
         "command": ["scripts/experiments/train_qwen_reasoning_prompt.py", "--prompt", "one_reasoning"],
         "output": "models/prompt_training_reasoning/qwen25_1.5b_lora_one_reasoning",
+        "test_metrics": "results/prompt_training_reasoning/one_reasoning/evaluation/test_metrics.json",
     },
     {
         "name": "reasoning_few",
         "command": ["scripts/experiments/train_qwen_reasoning_prompt.py", "--prompt", "few_reasoning"],
         "output": "models/prompt_training_reasoning/qwen25_1.5b_lora_few_reasoning",
+        "test_metrics": "results/prompt_training_reasoning/few_reasoning/evaluation/test_metrics.json",
     },
     {
         "name": "grpo",
         "command": ["src/training/train_grpo.py", "--output", "models/grpo_qwen15_all"],
         "output": "models/grpo_qwen15_all",
+        "test_metrics": "models/grpo_qwen15_all/evaluation/test_metrics.json",
     },
     {
         "name": "grpo_rag",
@@ -65,6 +72,7 @@ EXPERIMENTS = [
             "--overwrite",
         ],
         "output": "models/grpo_rag_qwen15_all/adapter",
+        "test_metrics": "models/grpo_rag_qwen15_all/evaluation/test_metrics.json",
     },
 ]
 
@@ -115,12 +123,15 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
         elapsed = time.perf_counter() - started
         log_text = log_path.read_text(encoding="utf-8", errors="replace")
         losses = extract_losses(log_text)
+        metrics_path = ROOT / experiment["test_metrics"]
+        test_metrics = (\n            json.loads(metrics_path.read_text(encoding="utf-8"))\n            if metrics_path.exists() else None\n        )
         result = {
             "name": name,
             "status": "success" if completed.returncode == 0 else "failed",
             "return_code": completed.returncode,
             "duration_seconds": round(elapsed, 2),
             "final_loss": losses["final_loss"],
+            "test_metrics": test_metrics,
             "epoch_losses": losses["epoch_losses"],
             "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
             "epochs": 3,
@@ -144,6 +155,7 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
             "duration_seconds": round(elapsed, 2),
             "final_loss": None,
             "epoch_losses": [],
+            "test_metrics": None,
             "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
             "epochs": 3,
             "output": experiment["output"],
@@ -172,14 +184,14 @@ def write_summary(results: list[dict]) -> None:
         encoding="utf-8",
     )
     columns = [
-        "name", "status", "duration_seconds", "final_loss",
+        "name", "status", "duration_seconds", "final_loss",\n        "test_exact_match", "test_f1_score", "test_bleu_score", "test_rouge_score",
         "epochs", "model_id", "output", "log",
     ]
     with SUMMARY_CSV.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
         writer.writeheader()
         for item in results:
-            writer.writerow({key: item.get(key) for key in columns})
+            metrics = item.get("test_metrics") or {}\n            row = {key: item.get(key) for key in columns}\n            row.update({\n                "test_exact_match": metrics.get("exact_match"),\n                "test_f1_score": metrics.get("f1_score"),\n                "test_bleu_score": metrics.get("bleu_score"),\n                "test_rouge_score": metrics.get("rouge_score"),\n            })\n            writer.writerow(row)
 
 
 def main() -> int:

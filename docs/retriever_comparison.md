@@ -9,14 +9,18 @@ It also runs one GRPO control without retrieval and four GRPO-RAG variants.
 | CLI value | Behaviour |
 |---|---|
 | `context_current` | Current `ContextRetriever`: cosine similarity plus a 0.15 rare-term bonus. |
-| `context_legacy` | Historical September implementation: cosine similarity plus a 0.5 rare-term bonus. |
+| `context_legacy` | Full historical September `ContextRetriever` implementation: direct `AutoTokenizer`/`AutoModel` loading (no shared `Embedder`), original mean pooling, cosine similarity and 0.5 rare-term bonus. |
 | `fallback_current` | Current local/web fallback: local score threshold 0.60, top-1/top-2 margin 0.03, question filter, and web acceptance threshold 0.45. |
 | `fallback_legacy` | Historical September fallback: local threshold 0.60, then up to two raw DuckDuckGo snippets; if web retrieval fails, it keeps the original local result. |
 
-The historical behaviour is reconstructed from the September 2026 implementations
-(see commits `8ceaeb8` and `96653d1`). It deliberately reuses the current frozen
-index and its recorded embedding-model revision, so the comparison isolates the
-retrieval/scoring policy rather than comparing different embedding-model downloads.
+The legacy classes copy the historical implementation from commit `96653d1`,
+including its direct Hugging Face model/tokenizer loading path without the
+`Embedder` abstraction. The legacy encoder follows the old `from_pretrained(model_name)`
+behaviour and does not pass an explicit revision. The comparison still shares the
+current frozen index across variants, so it compares the historical retriever code
+against the current retriever on the same indexed corpus; it does not restore an
+old snapshot of the index or guarantee the exact same remote model weights that
+Hugging Face served in September 2026.
 
 ## Reproducibility
 

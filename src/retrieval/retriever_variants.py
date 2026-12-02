@@ -1,13 +1,13 @@
 """Historical and current retriever variants for controlled Qwen comparisons.
 
-Legacy definitions reproduce the September 2026 retrieval behaviour while reusing
-the current index and embedding model. This isolates retrieval-policy changes
-from changes in model weights, index contents and dependency versions.
+The legacy classes preserve the historical implementations, including their
+original model-loading path (without the shared Embedder abstraction).
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from collections import Counter
 from datetime import datetime, timezone
@@ -15,9 +15,9 @@ from pathlib import Path
 from typing import Any
 
 import torch
+import torch.nn.functional as functional
 from ddgs import DDGS
-
-from src.retrieval.embedder import DEFAULT_MODEL_REVISION, Embedder
+from transformers import AutoModel, AutoTokenizer
 
 
 RETRIEVER_CHOICES = (
@@ -29,31 +29,98 @@ RETRIEVER_CHOICES = (
 
 
 class LegacyContextRetriever:
-    """Pre-October ContextRetriever: cosine similarity + 0.5 lexical bonus."""
+    """Historical ContextRetriever implementation (before the Embedder refactor)."""
 
-    def __init__(self, index_path: str | Path, device: str | torch.device | None = None):
+    def __init__(self, index_path, device=None):
+        self.device = torch.device(
+            device or ("cuda" if torch.cuda.is_available() else "cpu")
+        )
         index = torch.load(index_path, map_location="cpu", weights_only=True)
         self.context_ids = index["context_ids"]
         self.contexts = index["contexts"]
-        self.embeddings = torch.nn.functional.normalize(
-            index["embeddings"].float(), dim=1
-        )
+        self.embeddings = functional.normalize(index["embeddings"].float(), dim=1)
         self.model_name = index["model_name"]
-        self.model_revision = index.get("model_revision")
-        self.embedder = Embedder(
-            model_name=self.model_name,
-            model_revision=self.model_revision or DEFAULT_MODEL_REVISION,
-            device=device,
-        )
-        self.term_document_frequency: dict[str, int] = {}
+        self.term_document_frequency = {}
         for context in self.contexts:
             for term in set(re.findall(r"[a-zA-ZÀ-ÿ]{4,}", context.lower())):
                 self.term_document_frequency[term] = (
                     self.term_document_frequency.get(term, 0) + 1
                 )
+        # Deliberately mirrors the historical code: no Embedder wrapper and no
+        # explicit model revision passed to Hugging Face.
+        self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+        self.model = AutoModel.from_pretrained(self.model_name).to(self.device)
+        self.model.eval()
 
-    def search(self, question: str, top_k: int = 1) -> list[dict[str, Any]]:
-        question_embedding = self.embedder.encode([question])
+    @classmethod
+    def build_index(
+        cls,
+        contexts_path,
+        index_path,
+        model_name="sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+        device=None,
+        batch_size=32,
+        max_length=512,
+    ):
+        device = torch.device(
+            device or ("cuda" if torch.cuda.is_available() else "cpu")
+        )
+        with open(contexts_path, encoding="utf-8") as contexts_file:
+            raw_contexts = json.load(contexts_file)
+
+        tokenizer = AutoTokenizer.from_pretrained(model_name)
+        model = AutoModel.from_pretrained(model_name).to(device)
+        model.eval()
+        texts = [item["text"] for item in raw_contexts]
+        embeddings = []
+        for start in range(0, len(texts), batch_size):
+            batch = tokenizer(
+                texts[start : start + batch_size],
+                padding=True,
+                truncation=True,
+                max_length=max_length,
+                return_tensors="pt",
+            )
+            batch = {key: value.to(device) for key, value in batch.items()}
+            with torch.no_grad():
+                embeddings.append(cls._encode_batch(model, batch).cpu())
+
+        index = {
+            "model_name": model_name,
+            "context_ids": [item["id"] for item in raw_contexts],
+            "contexts": texts,
+            "embeddings": torch.cat(embeddings),
+        }
+        os.makedirs(os.path.dirname(os.path.abspath(index_path)), exist_ok=True)
+        torch.save(index, index_path)
+        return index
+
+    @staticmethod
+    def _encode_batch(model, batch):
+        outputs = model(**batch)
+        token_embeddings = outputs.last_hidden_state
+        mask = (
+            batch["attention_mask"]
+            .unsqueeze(-1)
+            .expand(token_embeddings.size())
+            .float()
+        )
+        pooled = (token_embeddings * mask).sum(dim=1) / mask.sum(dim=1).clamp(
+            min=1e-9
+        )
+        return functional.normalize(pooled, dim=1)
+
+    def search(self, question, top_k=1):
+        encoded = self.tokenizer(
+            [question],
+            padding=True,
+            truncation=True,
+            max_length=512,
+            return_tensors="pt",
+        )
+        encoded = {key: value.to(self.device) for key, value in encoded.items()}
+        with torch.no_grad():
+            question_embedding = self._encode_batch(self.model, encoded).cpu()
         semantic_scores = torch.matmul(question_embedding, self.embeddings.T)[0]
         query_terms = {
             term
@@ -77,18 +144,16 @@ class LegacyContextRetriever:
         )
         return [
             {
-                "context_id": self.context_ids[int(idx)],
-                "context": self.contexts[int(idx)],
+                "context_id": self.context_ids[index],
+                "context": self.contexts[index],
                 "score": float(value),
-                "semantic_score": float(semantic_scores[int(idx)]),
-                "lexical_bonus": float(lexical_bonus[int(idx)]),
+                "semantic_score": float(semantic_scores[index]),
             }
-            for value, idx in zip(values, indices)
+            for value, index in zip(values, indices)
         ]
 
-    def retrieve(self, question: str) -> dict[str, Any]:
+    def retrieve(self, question):
         return self.search(question, top_k=1)[0]
-
 
 class LegacyFallbackRetriever:
     """September 2026 fallback: local threshold, then raw DuckDuckGo snippets."""

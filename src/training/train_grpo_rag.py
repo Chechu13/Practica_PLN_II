@@ -270,6 +270,7 @@ def main():
         per_device_train_batch_size=1,
         gradient_accumulation_steps=4,
         num_generations=4,
+        num_train_epochs=3,
         max_completion_length=MAX_COMPLETION_LENGTH,
         logging_steps=1,
         save_steps=10,
@@ -302,6 +303,7 @@ def main():
     started = time.perf_counter()
     trainer.train()
     training_seconds = time.perf_counter() - started
+    save_json(args.output / "training_metrics.json", trainer.state.log_history)
 
     adapter_dir = args.output / "adapter"
     trainer.save_model(str(adapter_dir))
@@ -329,6 +331,7 @@ def main():
         "per_device_train_batch_size": 1,
         "gradient_accumulation_steps": 4,
         "num_generations": 4,
+        "num_train_epochs": 3,
         "training_seconds": training_seconds,
     })
     print(f"Adaptador guardado en: {adapter_dir}")

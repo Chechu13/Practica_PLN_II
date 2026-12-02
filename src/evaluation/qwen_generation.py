@@ -16,7 +16,10 @@ def load_frozen_splits(
         raise FileNotFoundError(f"No existe {RANKINGS_PATH}. Ejecuta primero scripts/experiments/audit_retrieval.py.")
     records = [json.loads(line) for line in RANKINGS_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
     if len(records) != len(dataset):
-        raise ValueError(f"El ranking contiene {len(records)} registros y el dataset {len(dataset)}. Regenera la auditoría.")
+        raise ValueError(
+            f"El ranking contiene {len(records)} registros y el dataset "
+            f"{len(dataset)}. Regenera la auditoría."
+        )
     splits: dict[str, list[dict]] = {"fit": [], "dev": [], "test": []}
     for record in records:
         index = int(record["index"])
@@ -58,10 +61,21 @@ def evaluate_generation(
             for index, item in enumerate(prompts_and_references, start=1):
                 encoded = tokenizer(item["prompt"], return_tensors="pt", truncation=True, max_length=max_input_tokens)
                 encoded = {key: value.to(device) for key, value in encoded.items()}
-                output = model.generate(**encoded, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=tokenizer.pad_token_id, eos_token_id=tokenizer.eos_token_id)
+                output = model.generate(
+                    **encoded,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=False,
+                    pad_token_id=tokenizer.pad_token_id,
+                    eos_token_id=tokenizer.eos_token_id,
+                )
                 prompt_length = encoded["input_ids"].shape[1]
                 prediction = tokenizer.decode(output[0, prompt_length:], skip_special_tokens=True).strip()
-                predictions.append({"index": index - 1, "prompt": item["prompt"], "prediction": prediction, "reference": item["reference"]})
+                predictions.append({
+                    "index": index - 1,
+                    "prompt": item["prompt"],
+                    "prediction": prediction,
+                    "reference": item["reference"],
+                })
                 if index % 10 == 0 or index == len(prompts_and_references):
                     print(f"Evaluación TEST: {index}/{len(prompts_and_references)}", flush=True)
     finally:
@@ -73,7 +87,10 @@ def evaluate_generation(
     metrics["decoding"] = "greedy"
     metrics["max_new_tokens"] = max_new_tokens
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "test_predictions.json").write_text(json.dumps(predictions, ensure_ascii=False, indent=2), encoding="utf-8")
+    (output_dir / "test_predictions.json").write_text(
+        json.dumps(predictions, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
     (output_dir / "test_metrics.json").write_text(
         json.dumps(metrics, ensure_ascii=False, indent=2),
         encoding="utf-8",

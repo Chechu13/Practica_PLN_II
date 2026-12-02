@@ -7,6 +7,7 @@ el adaptador o configuración de prompts, y optimizando mediante recompensas.
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import sys
 from pathlib import Path
@@ -107,6 +108,7 @@ def main():
         per_device_train_batch_size=1,
         gradient_accumulation_steps=4,
         num_generations=4,          # Número de respuestas generadas por prompt para calcular ventaja
+        num_train_epochs=3,
         max_completion_length=MAX_COMPLETION_LENGTH,
         logging_steps=1,
         save_steps=10,
@@ -136,10 +138,17 @@ def main():
     print("\n🏁 Iniciando entrenamiento GRPO...")
     trainer.train()
 
-    # 5. Guardar artefactos
+    # 5. Guardar artefactos y métricas del entrenamiento
+    metrics_path = args.output / "training_metrics.json"
+    metrics_path.parent.mkdir(parents=True, exist_ok=True)
+    metrics_path.write_text(
+        json.dumps(trainer.state.log_history, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
     trainer.save_model(str(args.output))
     tokenizer.save_pretrained(str(args.output))
     print(f"✅ Modelo entrenado con GRPO guardado en: {args.output}")
+    print(f"Métricas guardadas en: {metrics_path}")
 
 
 if __name__ == "__main__":

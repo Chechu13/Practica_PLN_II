@@ -16,7 +16,7 @@ from typing import Any
 import torch
 from ddgs import DDGS
 
-from src.retrieval.embedder import Embedder
+from src.retrieval.embedder import DEFAULT_MODEL_REVISION, Embedder
 
 
 RETRIEVER_CHOICES = (
@@ -41,7 +41,7 @@ class LegacyContextRetriever:
         self.model_revision = index.get("model_revision")
         self.embedder = Embedder(
             model_name=self.model_name,
-            model_revision=self.model_revision or Embedder().model_revision,
+            model_revision=self.model_revision or DEFAULT_MODEL_REVISION,
             device=device,
         )
         self.term_document_frequency: dict[str, int] = {}

@@ -279,12 +279,16 @@ def save_retrieval_stats(
             if sample.get("retrieval_score") is not None
         ]
         total = len(samples)
+        source_counts = {
+            source: sources.get(source, 0)
+            for source in ("local", "web", "none")
+        }
         return {
             "total": total,
-            "source_counts": dict(sources),
+            "source_counts": source_counts,
             "source_percentages": {
                 key: round(count / total * 100, 2) if total else 0.0
-                for key, count in sources.items()
+                for key, count in source_counts.items()
             },
             "retrieval_type_counts": dict(types),
             "mean_score": sum(scores) / len(scores) if scores else None,

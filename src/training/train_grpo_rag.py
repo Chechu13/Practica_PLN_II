@@ -133,6 +133,7 @@ def retrieve_fit_contexts(records, retriever_name, split, device):
         split,
         device=device,
         cache_root=ROOT / "results" / "retrieval_cache",
+        preserve_existing_context=(split == "fit"),
     )
 
 

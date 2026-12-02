@@ -308,8 +308,11 @@ def main():
         test_data, args.retriever, INDEX_PATH, "test", device=DEVICE,
         cache_root=PROJECT_ROOT / "results" / "retrieval_cache",
     )
+    retrieval_stats_path = (
+        RESULTS_DIR / prompt_name / args.retriever / "retrieval_stats.json"
+    )
     retrieval_stats = save_retrieval_stats(
-        train_samples, test_samples, RESULTS_DIR / prompt_name / args.retriever / "retrieval_stats.json"
+        train_samples, test_samples, retrieval_stats_path
     )
 
     if prompt_name == "zero":

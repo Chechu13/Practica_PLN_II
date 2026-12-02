@@ -126,7 +126,7 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
         metrics_path = ROOT / experiment["test_metrics"]
         test_metrics = (
             json.loads(metrics_path.read_text(encoding="utf-8"))
-            if metrics_path.exists() else None
+            if completed.returncode == 0 and metrics_path.exists() else None
         )
         result = {
             "name": name,

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -256,3 +257,47 @@ def retrieve_samples_cached(
         encoding="utf-8",
     )
     return [{**sample, **retrieval} for sample, retrieval in zip(samples, retrievals)]
+
+
+
+def save_retrieval_stats(
+    fit_samples: list[dict[str, Any]],
+    test_samples: list[dict[str, Any]],
+    output_path: str | Path,
+) -> dict[str, Any]:
+    """Save retrieval-source diagnostics alongside each trained model."""
+    def summarize(samples: list[dict[str, Any]]) -> dict[str, Any]:
+        sources = Counter(
+            sample.get("retrieval_source", "unknown") for sample in samples
+        )
+        types = Counter(
+            sample.get("retrieval_type", "unknown") for sample in samples
+        )
+        scores = [
+            float(sample["retrieval_score"])
+            for sample in samples
+            if sample.get("retrieval_score") is not None
+        ]
+        total = len(samples)
+        return {
+            "total": total,
+            "source_counts": dict(sources),
+            "source_percentages": {
+                key: round(count / total * 100, 2) if total else 0.0
+                for key, count in sources.items()
+            },
+            "retrieval_type_counts": dict(types),
+            "mean_score": sum(scores) / len(scores) if scores else None,
+        }
+
+    payload = {
+        "fit": summarize(fit_samples),
+        "test": summarize(test_samples),
+    }
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return payload

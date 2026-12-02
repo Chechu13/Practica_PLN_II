@@ -303,6 +303,7 @@ def main():
     train_samples = retrieve_samples_cached(
         train_data, args.retriever, INDEX_PATH, "fit", device=DEVICE,
         cache_root=PROJECT_ROOT / "results" / "retrieval_cache",
+        preserve_existing_context=True,
     )
     test_samples = retrieve_samples_cached(
         test_data, args.retriever, INDEX_PATH, "test", device=DEVICE,

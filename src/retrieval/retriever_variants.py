@@ -252,77 +252,108 @@ def retrieve_samples_cached(
     split: str,
     device: str | torch.device | None = None,
     cache_root: str | Path | None = None,
+    preserve_existing_context: bool = False,
 ) -> list[dict[str, Any]]:
-    """Retrieve by question and persist snapshots for reproducible comparisons."""
+    """Retrieve missing contexts, optionally preserving dataset-provided FIT context.
+
+    Historical protocol: FIT keeps its original context and retrieves only when
+    it is empty; TEST always retrieves and replaces the provided context.
+    """
     index_path = Path(index_path)
     cache_root = Path(cache_root or "results/retrieval_cache")
     index_hash = _fingerprint(index_path)
-    questions = [str(sample["question"]) for sample in samples]
+
+    needs_retrieval = [
+        i for i, sample in enumerate(samples)
+        if not (preserve_existing_context and str(sample.get("context") or "").strip())
+    ]
+    questions = [str(samples[i]["question"]) for i in needs_retrieval]
     question_hash = hashlib.sha256(
         json.dumps(questions, ensure_ascii=False).encode("utf-8")
     ).hexdigest()[:16]
+    policy = "original_first" if preserve_existing_context else "retrieval_only"
     cache_path = (
         cache_root
         / retriever_name
-        / f"{split}_{index_hash[:12]}_{question_hash}.json"
+        / f"{split}_{policy}_{index_hash[:12]}_{question_hash}.json"
     )
 
+    retrievals = []
     if cache_path.exists():
         payload = json.loads(cache_path.read_text(encoding="utf-8"))
-        if payload.get("questions") == questions:
+        if (
+            payload.get("questions") == questions
+            and payload.get("policy") == policy
+            and len(payload.get("retrievals", [])) == len(needs_retrieval)
+        ):
             retrievals = payload["retrievals"]
-            return [
-                {**sample, **retrieval}
-                for sample, retrieval in zip(samples, retrievals)
-            ]
 
-    retriever = build_retriever(retriever_name, index_path, device=device)
-    retrievals = []
-    for position, sample in enumerate(samples, start=1):
-        result = retriever.retrieve(str(sample["question"]))
-        retrievals.append(
-            {
-                "context": result.get("context", "") or "",
-                "context_id": result.get("context_id", "none"),
-                "retrieval_score": float(result.get("score", 0.0) or 0.0),
-                "retrieval_source": (
-                    result.get("source")
-                    if result.get("source") in {"local", "web", "none"}
-                    else "local"
-                    if retriever_name.startswith("context_")
-                    else "none"
-                ),
-                "retrieval_type": result.get(
-                    "retrieval",
-                    "local" if retriever_name.startswith("context_") else "unknown",
-                ),
-                "retrieval_sources": result.get("sources", []),
-                "retrieval_margin": result.get("margin"),
-            }
-        )
-        if position % 25 == 0 or position == len(samples):
-            print(
-                f"Retrieval {retriever_name} ({split}): "
-                f"{position}/{len(samples)}",
-                flush=True,
+    if len(retrievals) != len(needs_retrieval):
+        retriever = build_retriever(retriever_name, index_path, device=device)
+        retrievals = []
+        for position, sample_index in enumerate(needs_retrieval, start=1):
+            sample = samples[sample_index]
+            result = retriever.retrieve(str(sample["question"]))
+            retrievals.append(
+                {
+                    "context": result.get("context", "") or "",
+                    "context_id": result.get("context_id", "none"),
+                    "retrieval_score": float(result.get("score", 0.0) or 0.0),
+                    "retrieval_source": (
+                        result.get("source")
+                        if result.get("source") in {"local", "web", "none"}
+                        else "local"
+                        if retriever_name.startswith("context_")
+                        else "none"
+                    ),
+                    "retrieval_type": result.get(
+                        "retrieval",
+                        "local" if retriever_name.startswith("context_") else "unknown",
+                    ),
+                    "retrieval_sources": result.get("sources", []),
+                    "retrieval_margin": result.get("margin"),
+                }
             )
+            if position % 25 == 0 or position == len(needs_retrieval):
+                print(
+                    f"Retrieval {retriever_name} ({split}): "
+                    f"{position}/{len(needs_retrieval)}",
+                    flush=True,
+                )
 
-    payload = {
-        "retriever": retriever_name,
-        "split": split,
-        "index_sha256": index_hash,
-        "question_sha256": question_hash,
-        "questions": questions,
-        "retrieved_at": datetime.now(timezone.utc).isoformat(),
-        "retrievals": retrievals,
-    }
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    return [{**sample, **retrieval} for sample, retrieval in zip(samples, retrievals)]
+        payload = {
+            "retriever": retriever_name,
+            "split": split,
+            "policy": policy,
+            "index_sha256": index_hash,
+            "question_sha256": question_hash,
+            "questions": questions,
+            "retrieved_at": datetime.now(timezone.utc).isoformat(),
+            "retrievals": retrievals,
+        }
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
 
+    by_index = dict(zip(needs_retrieval, retrievals))
+    enriched = []
+    for i, sample in enumerate(samples):
+        if i in by_index:
+            enriched.append({**sample, **by_index[i]})
+        else:
+            # Do not overwrite or retrieve a non-empty dataset context during FIT.
+            enriched.append({
+                **sample,
+                "context_id": sample.get("context_id", "dataset"),
+                "retrieval_score": None,
+                "retrieval_source": "original",
+                "retrieval_type": "original_context",
+                "retrieval_sources": [],
+                "retrieval_margin": None,
+            })
+    return enriched
 
 
 def save_retrieval_stats(
@@ -346,7 +377,7 @@ def save_retrieval_stats(
         total = len(samples)
         source_counts = {
             source: sources.get(source, 0)
-            for source in ("local", "web", "none")
+            for source in ("original", "local", "web", "none")
         }
         return {
             "total": total,

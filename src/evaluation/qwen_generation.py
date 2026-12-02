@@ -74,6 +74,9 @@ def evaluate_generation(
     metrics["max_new_tokens"] = max_new_tokens
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "test_predictions.json").write_text(json.dumps(predictions, ensure_ascii=False, indent=2), encoding="utf-8")
-    (output_dir / "test_metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+    (output_dir / "test_metrics.json").write_text(
+        json.dumps(metrics, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
     print("Métricas TEST: " + json.dumps(metrics, ensure_ascii=False), flush=True)
     return metrics

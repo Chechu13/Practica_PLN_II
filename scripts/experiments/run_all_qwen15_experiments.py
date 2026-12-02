@@ -19,62 +19,94 @@ RUNS_DIR = ROOT / "results" / "all_qwen15_experiments"
 SUMMARY_JSON = RUNS_DIR / "summary.json"
 SUMMARY_CSV = RUNS_DIR / "summary.csv"
 
-# All entries use Qwen2.5-1.5B-Instruct. The 7B and 9B experiments are
-# intentionally excluded by the <3B parameter limit.
-EXPERIMENTS = [
-    {
-        "name": "lora_zero",
-        "command": ["scripts/experiments/train_qwen15_controlled_prompt.py", "--prompt", "zero"],
-        "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_zero",
-        "test_metrics": "results/prompt_training_controlled_qwen15/zero/evaluation/test_metrics.json",
-    },
-    {
-        "name": "lora_one",
-        "command": ["scripts/experiments/train_qwen15_controlled_prompt.py", "--prompt", "one"],
-        "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_one",
-        "test_metrics": "results/prompt_training_controlled_qwen15/one/evaluation/test_metrics.json",
-    },
-    {
-        "name": "lora_few",
-        "command": ["scripts/experiments/train_qwen15_controlled_prompt.py", "--prompt", "few"],
-        "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_few",
-        "test_metrics": "results/prompt_training_controlled_qwen15/few/evaluation/test_metrics.json",
-    },
-    {
-        "name": "reasoning_zero",
-        "command": ["scripts/experiments/train_qwen_reasoning_prompt.py", "--prompt", "zero_reasoning"],
-        "output": "models/prompt_training_reasoning/qwen25_1.5b_lora_zero_reasoning",
-        "test_metrics": "results/prompt_training_reasoning/zero_reasoning/evaluation/test_metrics.json",
-    },
-    {
-        "name": "reasoning_one",
-        "command": ["scripts/experiments/train_qwen_reasoning_prompt.py", "--prompt", "one_reasoning"],
-        "output": "models/prompt_training_reasoning/qwen25_1.5b_lora_one_reasoning",
-        "test_metrics": "results/prompt_training_reasoning/one_reasoning/evaluation/test_metrics.json",
-    },
-    {
-        "name": "reasoning_few",
-        "command": ["scripts/experiments/train_qwen_reasoning_prompt.py", "--prompt", "few_reasoning"],
-        "output": "models/prompt_training_reasoning/qwen25_1.5b_lora_few_reasoning",
-        "test_metrics": "results/prompt_training_reasoning/few_reasoning/evaluation/test_metrics.json",
-    },
-    {
-        "name": "grpo",
-        "command": ["src/training/train_grpo.py", "--output", "models/grpo_qwen15_all"],
-        "output": "models/grpo_qwen15_all",
-        "test_metrics": "models/grpo_qwen15_all/evaluation/test_metrics.json",
-    },
-    {
-        "name": "grpo_rag",
-        "command": [
-            "src/training/train_grpo_rag.py",
-            "--output", "models/grpo_rag_qwen15_all",
-            "--overwrite",
-        ],
-        "output": "models/grpo_rag_qwen15_all/adapter",
-        "test_metrics": "models/grpo_rag_qwen15_all/evaluation/test_metrics.json",
-    },
+# All runs use the same Qwen2.5-1.5B-Instruct base model, seed and FIT/DEV/TEST
+# partitions. Every prompt strategy is crossed with the four retriever variants.
+RETRIEVERS = [
+    "context_current",
+    "context_legacy",
+    "fallback_current",
+    "fallback_legacy",
 ]
+
+CONTROLLED_PROMPTS = ("zero", "one", "few")
+REASONING_PROMPTS = (
+    "zero_reasoning",
+    "one_reasoning",
+    "few_reasoning",
+)
+
+
+def build_experiments() -> list[dict]:
+    experiments = []
+    for prompt in CONTROLLED_PROMPTS:
+        for retriever in RETRIEVERS:
+            name = f"lora_{prompt}__{retriever}"
+            result_dir = f"results/prompt_training_controlled_qwen15/{prompt}/{retriever}"
+            adapter = f"models/prompt_training_controlled_qwen15/qwen15_lora_controlled_{prompt}_{retriever}"
+            experiments.append({
+                "name": name,
+                "retriever": retriever,
+                "command": [
+                    "scripts/experiments/train_qwen15_controlled_prompt.py",
+                    "--prompt", prompt,
+                    "--retriever", retriever,
+                ],
+                "output": adapter,
+                "test_metrics": f"{result_dir}/evaluation/test_metrics.json",
+            })
+
+    for prompt in REASONING_PROMPTS:
+        for retriever in RETRIEVERS:
+            name = f"reasoning_{prompt.removesuffix('_reasoning')}__{retriever}"
+            result_dir = f"results/prompt_training_reasoning/{prompt}/{retriever}"
+            adapter = (
+                "models/prompt_training_reasoning/"
+                f"qwen25_1.5b_lora_{prompt}_{retriever}"
+            )
+            experiments.append({
+                "name": name,
+                "retriever": retriever,
+                "command": [
+                    "scripts/experiments/train_qwen_reasoning_prompt.py",
+                    "--prompt", prompt,
+                    "--retriever", retriever,
+                ],
+                "output": adapter,
+                "test_metrics": f"{result_dir}/evaluation/test_metrics.json",
+            })
+
+    # No-retrieval GRPO remains the control condition.
+    experiments.append({
+        "name": "grpo_no_retrieval",
+        "retriever": "none",
+        "command": [
+            "src/training/train_grpo.py",
+            "--output", "models/grpo_qwen15_no_retrieval",
+        ],
+        "output": "models/grpo_qwen15_no_retrieval",
+        "test_metrics": (
+            "models/grpo_qwen15_no_retrieval/evaluation/test_metrics.json"
+        ),
+    })
+
+    for retriever in RETRIEVERS:
+        output = f"models/grpo_rag_qwen15_{retriever}"
+        experiments.append({
+            "name": f"grpo_rag__{retriever}",
+            "retriever": retriever,
+            "command": [
+                "src/training/train_grpo_rag.py",
+                "--output", output,
+                "--retriever", retriever,
+                "--overwrite",
+            ],
+            "output": f"{output}/adapter",
+            "test_metrics": f"{output}/evaluation/test_metrics.json",
+        })
+    return experiments
+
+
+EXPERIMENTS = build_experiments()
 
 
 def extract_losses(log_text: str) -> dict:
@@ -130,6 +162,7 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
         )
         result = {
             "name": name,
+            "retriever": experiment.get("retriever", "none"),
             "status": "success" if completed.returncode == 0 else "failed",
             "return_code": completed.returncode,
             "duration_seconds": round(elapsed, 2),
@@ -153,6 +186,7 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
         elapsed = time.perf_counter() - started
         return {
             "name": name,
+            "retriever": experiment.get("retriever", "none"),
             "status": "failed",
             "return_code": None,
             "duration_seconds": round(elapsed, 2),
@@ -174,6 +208,8 @@ def write_summary(results: list[dict]) -> None:
         "parameter_count_billion": 1.5,
         "epochs": 3,
         "sequential_execution": True,
+        "retriever_variants": RETRIEVERS,
+        "comparison_design": "6 prompt strategies x 4 retrievers + GRPO no-retrieval control + 4 GRPO-RAG variants",
         "total_experiments": len(results),
         "successful": sum(item["status"] == "success" for item in results),
         "failed": sum(item["status"] == "failed" for item in results),
@@ -187,7 +223,7 @@ def write_summary(results: list[dict]) -> None:
         encoding="utf-8",
     )
     columns = [
-        "name", "status", "duration_seconds", "final_loss",
+        "name", "retriever", "status", "duration_seconds", "final_loss",
         "test_exact_match", "test_f1_score", "test_bleu_score", "test_rouge_score",
         "epochs", "model_id", "output", "log",
     ]
@@ -208,7 +244,7 @@ def write_summary(results: list[dict]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Orquesta todos los experimentos Qwen2.5 de menos de 3B."
+        description="Compara los cuatro recuperadores en todas las variantes Qwen2.5-1.5B."
     )
     parser.add_argument(
         "--only",
@@ -241,7 +277,7 @@ def main() -> int:
 
     print(
         f"Se ejecutarán {len(selected)} experimentos secuencialmente "
-        "con Qwen2.5-1.5B-Instruct y 3 épocas.",
+        "con Qwen2.5-1.5B-Instruct, 3 épocas y las variantes de retrieval seleccionadas.",
         flush=True,
     )
     results = []

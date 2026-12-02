@@ -8,7 +8,9 @@ from src.evaluate import evaluate_predictions
 ROOT = Path(__file__).resolve().parents[2]
 RANKINGS_PATH = ROOT / "results" / "rag_audit_2026-10-29" / "rankings.jsonl"
 
-def load_frozen_splits(dataset: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+def load_frozen_splits(
+    dataset: list[dict],
+) -> tuple[list[dict], list[dict], list[dict]]:
     """Reuse the stratified FIT/DEV/TEST split produced by audit_retrieval.py."""
     if not RANKINGS_PATH.exists():
         raise FileNotFoundError(f"No existe {RANKINGS_PATH}. Ejecuta primero scripts/experiments/audit_retrieval.py.")
@@ -31,11 +33,21 @@ def load_frozen_splits(dataset: list[dict]) -> tuple[list[dict], list[dict], lis
         raise ValueError("FIT, DEV y TEST deben contener ejemplos.")
     return splits["fit"], splits["dev"], splits["test"]
 
-def evaluate_generation(model: Any, tokenizer: Any, prompts_and_references: list[dict[str, str]], output_dir: Path, *, max_new_tokens: int = 96, max_input_tokens: int = 384) -> dict:
+def evaluate_generation(
+    model: Any,
+    tokenizer: Any,
+    prompts_and_references: list[dict[str, str]],
+    output_dir: Path,
+    *,
+    max_new_tokens: int = 96,
+    max_input_tokens: int = 384,
+) -> dict:
     """Greedy-decode each TEST prompt and persist predictions plus aggregate metrics."""
     if not prompts_and_references:
         raise ValueError("No hay ejemplos de TEST para evaluar.")
     device = next(model.parameters()).device
+    old_truncation_side = tokenizer.truncation_side
+    tokenizer.truncation_side = "left"
     was_training = model.training
     model.eval()
     old_use_cache = getattr(model.config, "use_cache", None)
@@ -56,6 +68,7 @@ def evaluate_generation(model: Any, tokenizer: Any, prompts_and_references: list
         if old_use_cache is not None:
             model.config.use_cache = old_use_cache
         model.train(was_training)
+        tokenizer.truncation_side = old_truncation_side
     metrics = evaluate_predictions(predictions)
     metrics["decoding"] = "greedy"
     metrics["max_new_tokens"] = max_new_tokens

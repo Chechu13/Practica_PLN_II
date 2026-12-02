@@ -373,13 +373,20 @@ def main() -> None:
         for sample in test_samples:
             messages = [
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": "Context:\n{}\n\nQuestion: {}".format(sample["context"], sample["question"])},
+                {
+                    "role": "user",
+                    "content": "Context:\n{}\n\nQuestion: {}".format(
+                        sample["context"], sample["question"]
+                    ),
+                },
             ]
             evaluation_inputs.append({
                 "prompt": tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True),
                 "reference": sample.get("answer") or "",
             })
-        test_metrics = evaluate_generation(model, tokenizer, evaluation_inputs, experiment_dir / 'evaluation')
+        test_metrics = evaluate_generation(
+            model, tokenizer, evaluation_inputs, experiment_dir / 'evaluation'
+        )
         adapter_dir.mkdir(parents=True, exist_ok=True)
         model.save_pretrained(adapter_dir)
         tokenizer.save_pretrained(adapter_dir)

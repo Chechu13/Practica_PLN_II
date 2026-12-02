@@ -29,6 +29,7 @@ from src.evaluation.qwen_generation import evaluate_generation  # noqa: E402
 from src.retrieval.retriever_variants import (  # noqa: E402
     RETRIEVER_CHOICES,
     retrieve_samples_cached,
+    save_retrieval_stats,
 )
 
 SEED = 42
@@ -117,8 +118,16 @@ def load_frozen_splits():
 
 def retrieve_fit_contexts(records, retriever_name, split, device):
     """Attach cached retrieval results to FIT or TEST records."""
+    normalized_records = [
+        {
+            **row,
+            "reference": row.get("answer") or "",
+            "has_answer": bool(row.get("has_answer")),
+        }
+        for row in records
+    ]
     return retrieve_samples_cached(
-        records,
+        normalized_records,
         retriever_name,
         INDEX_PATH,
         split,
@@ -212,6 +221,9 @@ def main():
     )
     test_samples = retrieve_fit_contexts(
         test_records, args.retriever, "test", device
+    )
+    retrieval_stats = save_retrieval_stats(
+        train_samples, test_samples, args.output / "retrieval_stats.json"
     )
     gc.collect()
     if torch.cuda.is_available():
@@ -325,6 +337,7 @@ def main():
         "dev_used_for_training": False,
         "test_used_for_training": False,
         "retriever": args.retriever,
+        "retrieval_stats": retrieval_stats,
         "retrieval_top_k": RETRIEVAL_TOP_K,
         "retrieval_index": str(INDEX_PATH),
         "prompt": str(PROMPT_PATH),

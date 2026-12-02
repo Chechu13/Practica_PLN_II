@@ -53,6 +53,7 @@ def build_experiments() -> list[dict]:
                 ],
                 "output": adapter,
                 "test_metrics": f"{result_dir}/evaluation/test_metrics.json",
+                "retrieval_stats": f"{result_dir}/retrieval_stats.json",
             })
 
     for prompt in REASONING_PROMPTS:
@@ -73,6 +74,7 @@ def build_experiments() -> list[dict]:
                 ],
                 "output": adapter,
                 "test_metrics": f"{result_dir}/evaluation/test_metrics.json",
+                "retrieval_stats": f"{result_dir}/retrieval_stats.json",
             })
 
     # No-retrieval GRPO remains the control condition.
@@ -102,6 +104,7 @@ def build_experiments() -> list[dict]:
             ],
             "output": f"{output}/adapter",
             "test_metrics": f"{output}/evaluation/test_metrics.json",
+            "retrieval_stats": f"{output}/retrieval_stats.json",
         })
     return experiments
 
@@ -160,6 +163,19 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
             json.loads(metrics_path.read_text(encoding="utf-8"))
             if completed.returncode == 0 and metrics_path.exists() else None
         )
+        retrieval_stats_path = (
+            ROOT / experiment["retrieval_stats"]
+            if experiment.get("retrieval_stats") else None
+        )
+        retrieval_stats = (
+            json.loads(retrieval_stats_path.read_text(encoding="utf-8"))
+            if (
+                completed.returncode == 0
+                and retrieval_stats_path is not None
+                and retrieval_stats_path.exists()
+            )
+            else None
+        )
         result = {
             "name": name,
             "retriever": experiment.get("retriever", "none"),
@@ -168,6 +184,7 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
             "duration_seconds": round(elapsed, 2),
             "final_loss": losses["final_loss"],
             "test_metrics": test_metrics,
+            "retrieval_stats": retrieval_stats,
             "epoch_losses": losses["epoch_losses"],
             "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
             "epochs": 3,
@@ -193,6 +210,7 @@ def run_experiment(experiment: dict, index: int, total: int) -> dict:
             "final_loss": None,
             "epoch_losses": [],
             "test_metrics": None,
+            "retrieval_stats": None,
             "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
             "epochs": 3,
             "output": experiment["output"],
@@ -225,6 +243,8 @@ def write_summary(results: list[dict]) -> None:
     columns = [
         "name", "retriever", "status", "duration_seconds", "final_loss",
         "test_exact_match", "test_f1_score", "test_bleu_score", "test_rouge_score",
+        "fit_local_pct", "fit_web_pct", "fit_none_pct",
+        "test_local_pct", "test_web_pct", "test_none_pct",
         "epochs", "model_id", "output", "log",
     ]
     with SUMMARY_CSV.open("w", newline="", encoding="utf-8") as handle:
@@ -233,11 +253,20 @@ def write_summary(results: list[dict]) -> None:
         for item in results:
             metrics = item.get("test_metrics") or {}
             row = {key: item.get(key) for key in columns}
+            retrieval = item.get("retrieval_stats") or {}
+            fit_sources = retrieval.get("fit", {}).get("source_percentages", {})
+            test_sources = retrieval.get("test", {}).get("source_percentages", {})
             row.update({
                 "test_exact_match": metrics.get("exact_match"),
                 "test_f1_score": metrics.get("f1_score"),
                 "test_bleu_score": metrics.get("bleu_score"),
                 "test_rouge_score": metrics.get("rouge_score"),
+                "fit_local_pct": fit_sources.get("local"),
+                "fit_web_pct": fit_sources.get("web"),
+                "fit_none_pct": fit_sources.get("none"),
+                "test_local_pct": test_sources.get("local"),
+                "test_web_pct": test_sources.get("web"),
+                "test_none_pct": test_sources.get("none"),
             })
             writer.writerow(row)
 

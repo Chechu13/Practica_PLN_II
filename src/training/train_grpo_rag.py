@@ -26,7 +26,10 @@ sys.path.insert(0, str(ROOT))
 
 from src.evaluate import f1_score  # noqa: E402
 from src.evaluation.qwen_generation import evaluate_generation  # noqa: E402
-from src.retrieval.context_retriever import ContextRetriever  # noqa: E402
+from src.retrieval.retriever_variants import (  # noqa: E402
+    RETRIEVER_CHOICES,
+    retrieve_samples_cached,
+)
 
 SEED = 42
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
@@ -112,23 +115,16 @@ def load_frozen_splits():
     return splits["fit"], splits["dev"], splits["test"]
 
 
-def retrieve_fit_contexts(fit_records, retriever):
-    samples = []
-    for i, row in enumerate(fit_records, start=1):
-        results = retriever.search(row["question"], top_k=RETRIEVAL_TOP_K)
-        best = results[0] if results else {}
-        samples.append({
-            "index": int(row["index"]),
-            "question": row["question"],
-            "reference": row.get("answer") or "",
-            "context": best.get("context", ""),
-            "retrieved_context_id": best.get("context_id"),
-            "retrieval_score": best.get("score"),
-            "has_answer": bool(row.get("has_answer")),
-        })
-        if i % 25 == 0 or i == len(fit_records):
-            print(f"Contextos recuperados: {i}/{len(fit_records)}", flush=True)
-    return samples
+def retrieve_fit_contexts(records, retriever_name, split, device):
+    """Attach cached retrieval results to FIT or TEST records."""
+    return retrieve_samples_cached(
+        records,
+        retriever_name,
+        INDEX_PATH,
+        split,
+        device=device,
+        cache_root=ROOT / "results" / "retrieval_cache",
+    )
 
 
 def truncate_prompt(prompt, tokenizer):
@@ -181,6 +177,10 @@ def main():
         default="cuda" if torch.cuda.is_available() else "cpu",
     )
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument(
+        "--retriever", choices=RETRIEVER_CHOICES, default="context_current",
+        help="Variante de recuperación que se utilizará en GRPO-RAG.",
+    )
     args = parser.parse_args()
 
     if args.output.exists() and any(args.output.iterdir()) and not args.overwrite:
@@ -205,13 +205,14 @@ def main():
     )
     print("Solo FIT se utilizará para entrenar.")
 
-    # RAG: recuperar el contexto top-1 para cada pregunta de FIT.
-    print("Inicializando ContextRetriever...")
-    retriever = ContextRetriever(str(INDEX_PATH), device=str(device))
-    train_samples = retrieve_fit_contexts(fit_records, retriever)
-    print('Recuperando contextos locales de TEST...')
-    test_samples = retrieve_fit_contexts(test_records, retriever)
-    del retriever
+    # Retrieve once per split and persist snapshots for all later comparisons.
+    print(f"Inicializando recuperador: {args.retriever}")
+    train_samples = retrieve_fit_contexts(
+        fit_records, args.retriever, "fit", device
+    )
+    test_samples = retrieve_fit_contexts(
+        test_records, args.retriever, "test", device
+    )
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
@@ -323,7 +324,7 @@ def main():
         "test_size": len(test_records),
         "dev_used_for_training": False,
         "test_used_for_training": False,
-        "retriever": "ContextRetriever",
+        "retriever": args.retriever,
         "retrieval_top_k": RETRIEVAL_TOP_K,
         "retrieval_index": str(INDEX_PATH),
         "prompt": str(PROMPT_PATH),

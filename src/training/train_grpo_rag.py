@@ -357,13 +357,10 @@ def main():
         trainer.model, tokenizer, evaluation_inputs, args.output / 'evaluation',
         max_input_tokens=MAX_PROMPT_LENGTH, max_new_tokens=MAX_COMPLETION_LENGTH,
     )
-    save_json(args.output / 'experiment_config.json', {
-        "model_id": MODEL_ID, "seed": SEED, "num_train_epochs": 3,
-        "fit_size": len(fit_records), "dev_size": len(dev_records),
-        "test_size": len(test_records), "test_used_for_training": False,
-        "retriever": "ContextRetriever", "retrieval_top_k": RETRIEVAL_TOP_K,
-        "test_metrics": test_metrics, "training_seconds": training_seconds,
-    })
+    config_path = args.output / "experiment_config.json"
+    experiment_config = json.loads(config_path.read_text(encoding="utf-8"))
+    experiment_config["test_metrics"] = test_metrics
+    save_json(config_path, experiment_config)
 
 
 if __name__ == "__main__":

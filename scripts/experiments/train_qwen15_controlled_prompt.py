@@ -9,13 +9,13 @@ from pathlib import Path
 import numpy as np
 import torch
 from peft import LoraConfig, get_peft_model
-from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from src.preprocess.preprocess import prepare_dataset
+from src.evaluation.qwen_generation import evaluate_generation, load_frozen_splits
 from src.retrieval.context_retriever import ContextRetriever
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
@@ -304,14 +304,14 @@ def main():
         str(PROJECT_ROOT / "data" / "questions_train.json"),
         str(PROJECT_ROOT / "data" / "contexts.json"),
     )
-    train_data, test_data = train_test_split(
-        dataset, test_size=0.2, random_state=SEED
-    )
-    print(f"Train: {len(train_data)} | Test reservado: {len(test_data)}")
+    train_data, dev_data, test_data = load_frozen_splits(dataset)
+    print(f"FIT: {len(train_data)} | DEV: {len(dev_data)} | TEST reservado: {len(test_data)}")
 
     retriever = ContextRetriever(str(INDEX_PATH), device=DEVICE)
     print("\nRecuperando contextos locales de train...")
     train_samples = retrieve_samples(train_data, retriever)
+    print('Recuperando contextos locales de TEST...')
+    test_samples = retrieve_samples(test_data, retriever)
 
     if prompt_name == "zero":
         examples = []
@@ -336,6 +336,7 @@ def main():
         {
             "seed": SEED,
             "train_size": len(train_data),
+            "dev_size": len(dev_data),
             "test_size": len(test_data),
             "test_used_for_training": False,
             "prompt_strategy": prompt_name,
@@ -350,6 +351,17 @@ def main():
         model = load_finetunable_model()
         print("\nIniciando fine-tuning...")
         train_model(model, train_samples, tokenizer, system_prompt)
+        evaluation_inputs = []
+        for sample in test_samples:
+            messages = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": "Context:\n{}\n\nQuestion: {}".format(sample["context"], sample["question"])},
+            ]
+            evaluation_inputs.append({
+                "prompt": tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True),
+                "reference": sample.get("answer") or "",
+            })
+        test_metrics = evaluate_generation(model, tokenizer, evaluation_inputs, RESULTS_DIR / prompt_name / 'evaluation')
 
         adapter_name = ADAPTER_NAMES[prompt_name]
         output_dir = MODELS_DIR / adapter_name
@@ -375,8 +387,10 @@ def main():
             "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
             "retriever": "ContextRetriever (local only)",
             "train_size": len(train_data),
+            "dev_size": len(dev_data),
             "test_size": len(test_data),
             "test_used_for_training": False,
+            "test_metrics": test_metrics,
         }
         save_json(output_dir / "metadata.json", metadata)
         print(f"\nAdaptador guardado en: {output_dir}")

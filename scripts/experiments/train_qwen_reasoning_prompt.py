@@ -286,7 +286,7 @@ def train_model(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Entrena Qwen2.5-7B con prompts de razonamiento estructurado."
+        description="Entrena Qwen2.5-1.5B con prompts de razonamiento estructurado."
     )
     parser.add_argument(
         "--prompt",

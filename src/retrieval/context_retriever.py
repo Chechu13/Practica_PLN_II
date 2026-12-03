@@ -200,7 +200,7 @@ class ContextRetriever:
         if not candidates:
             return []
 
-        if not self.use_cross_encoder:
+        if not getattr(self, "use_cross_encoder", False):
             return candidates
 
         pairs = [
@@ -299,9 +299,15 @@ class ContextRetriever:
         scores = semantic_scores + lexical_bonus
 
         # 5. Determinar cuántos candidatos recuperar.
+        use_cross_encoder = getattr(
+            self,
+            "use_cross_encoder",
+            False,
+        )
+
         retrieval_k = (
             candidate_k
-            if self.use_cross_encoder
+            if use_cross_encoder
             else top_k
         )
 

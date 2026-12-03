@@ -35,6 +35,7 @@ class FallbackRetriever:
         device,
         threshold=None,
         margin=None,
+        use_cross_encoder=True,
     ):
         self.local_retriever = ContextRetriever(
             index_path,

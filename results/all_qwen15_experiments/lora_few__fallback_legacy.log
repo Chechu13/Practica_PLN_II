@@ -1,0 +1,38 @@
+W1202 11:30:10.697000 168524 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Traceback (most recent call last):
+  File "C:\Users\chech\Practica_PLN_II\scripts\experiments\train_qwen15_controlled_prompt.py", line 12, in <module>
+    from sklearn.model_selection import train_test_split
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\sklearn\__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\sklearn\base.py", line 20, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\sklearn\utils\__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\sklearn\utils\_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\sklearn\utils\validation.py", line 24, in <module>
+    from sklearn.utils._array_api import (
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\sklearn\utils\_array_api.py", line 23, in <module>
+    from sklearn.utils.fixes import parse_version
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\sklearn\utils\fixes.py", line 19, in <module>
+    import pandas as pd
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\pandas\__init__.py", line 56, in <module>
+    import pandas.core.config_init  # pyright: ignore[reportUnusedImport] # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\pandas\core\config_init.py", line 31, in <module>
+    from pandas.errors import Pandas4Warning
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\pandas\errors\__init__.py", line 12, in <module>
+    from pandas._libs.tslibs import (
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\pandas\_libs\__init__.py", line 18, in <module>
+    from pandas._libs.interval import Interval
+  File "pandas/_libs/interval.pyx", line 1, in init pandas._libs.interval
+  File "pandas/_libs/hashtable.pyx", line 1, in init pandas._libs.hashtable
+  File "pandas/_libs/missing.pyx", line 1, in init pandas._libs.missing
+  File "C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\pandas\_libs\tslibs\__init__.py", line 42, in <module>
+    from pandas._libs.tslibs.conversion import localize_pydatetime
+  File "pandas/_libs/tslibs/conversion.pyx", line 1, in init pandas._libs.tslibs.conversion
+  File "<frozen importlib._bootstrap>", line 645, in parent
+KeyboardInterrupt

@@ -1,0 +1,32 @@
+W1202 10:32:39.768000 164640 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1202 10:32:41.113000 164640 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Dispositivo: cuda
+Modelo: Qwen/Qwen2.5-1.5B-Instruct
+Particiones: FIT=224, DEV=56, TEST=70
+Solo FIT se utilizará para entrenar.
+Inicializando ContextRetriever...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 5024.46it/s]
+Contextos recuperados: 25/224
+Contextos recuperados: 50/224
+Contextos recuperados: 75/224
+Contextos recuperados: 100/224
+Contextos recuperados: 125/224
+Contextos recuperados: 150/224
+Contextos recuperados: 175/224
+Contextos recuperados: 200/224
+Traceback (most recent call last):
+  File "C:\Users\chech\Practica_PLN_II\src\training\train_grpo_rag.py", line 367, in <module>
+    "prompt": tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True),
+^^
+  File "C:\Users\chech\Practica_PLN_II\src\training\train_grpo_rag.py", line 211, in main
+    print(
+           
+  File "C:\Users\chech\Practica_PLN_II\src\training\train_grpo_rag.py", line 118, in retrieve_fit_contexts
+    
+  File "C:\Users\chech\Practica_PLN_II\src\retrieval\context_retriever.py", line 172, in search
+    set(re.findall(r"[a-zA-ZÀ-ÿ]{4,}", context.lower()))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chech\AppData\Local\Python\pythoncore-3.12-64\Lib\re\__init__.py", line 217, in findall
+    return _compile(pattern, flags).findall(string)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

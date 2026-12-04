@@ -11,11 +11,11 @@
   {
     "question": "What is Apple's typeface called?",
     "answer": "Last Resort",
-    "context": "Apple did not develop the iPod software entirely in-house, instead using PortalPlayer's reference platform based on two ARM cores. The platform had rudimentary software running on a commercial microkernel embedded operating system. PortalPlayer had previously been working on an IBM-branded MP3 player with Bluetooth headphones. Apple contracted another company, Pixo, to help design and implement the user interface under the direct supervision of Steve Jobs. As development progressed, Apple continued to refine the software's look and feel. Starting with the iPod Mini, the Chicago font was replaced with Espy Sans. Later iPods switched fonts again to Podium Sans—a font similar to Apple's corporate font, Myriad. iPods with color displays then adopted some Mac OS X themes like Aqua progress bars, and brushed metal meant to evoke a combination lock. In 2007, Apple modified the iPod interface again with the introduction of the sixth-generation iPod Classic and third-generation iPod Nano by changing the font to Helvetica and, in most cases, splitting the screen in half by displaying the menus on the left and album artwork, photos, or videos on the right (whichever was appropriate for the selected item).",
+    "context": "The Macintosh (/ˈmækᵻntɒʃ/ MAK-in-tosh; branded as Mac since 1997) is a series of personal computers (PCs) designed, developed, and marketed by Apple Inc. Steve Jobs introduced the original Macintosh computer on January 24, 1984. This was the first mass-market personal computer featuring an integral graphical user interface and mouse. This first model was later renamed to \"Macintosh 128k\" for uniqueness amongst a populous family of subsequently updated models which are also based on Apple's same proprietary architecture. Since 1998, Apple has largely phased out the Macintosh name in favor of \"Mac\", though the product family has been nicknamed \"Mac\" or \"the Mac\" since the development of the first model.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c00227",
-    "retrieval_score": 0.47358179092407227
+    "context_id": "c06544",
+    "retrieval_score": 0.44389423727989197
   },
   {
     "question": "What street marks the dividing line between Harlem and Washington Heights?",
@@ -38,11 +38,11 @@
   {
     "question": "When did data collection for the Oakland Growth Study end?",
     "answer": "1981",
-    "context": "A new index was released on December 18, 2008. This so-called \"statistical update\" covered the period up to 2006 and was published without an accompanying Human Development Report. The update is relevant due to newly released estimates of purchasing power parities (PPP), implying substantial adjustments for many countries, resulting in changes in HDI values and, in many cases, HDI ranks.",
+    "context": "Jean Macfarlane founded the University of California, Berkeley's Institute of Human Development, formerly called the Institute of Child Welfare, in 1927. The Institute was instrumental in initiating studies of healthy development, in contrast to previous work that had been dominated by theories based on pathological personalities. The studies looked at human development during the Great Depression and World War II, unique historical circumstances under which a generation of children grew up. The Oakland Growth Study, initiated by Harold Jones and Herbert Stolz in 1931, aimed to study the physical, intellectual, and social development of children in the Oakland area. Data collection began in 1932 and continued until 1981, allowing the researchers to gather longitudinal data on the individuals that extended past adolescence into adulthood. Jean Macfarlane launched the Berkeley Guidance Study, which examined the development of children in terms of their socioeconomic and family backgrounds. These studies provided the background for Glen Elder in the 1960s, to propose a life-course perspective of adolescent development. Elder formulated several descriptive principles of adolescent development. The principle of historical time and place states that an individual's development is shaped by the period and location in which they grow up. The principle of the importance of timing in one's life refers to the different impact that life events have on development based on when in one's life they occur. The idea of linked lives states that one's development is shaped by the interconnected network of relationships of which one is a part; and the principle of human agency asserts that one's life course is constructed via the choices and actions of an individual within the context of their historical period and social network.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c01724",
-    "retrieval_score": 0.45205703377723694
+    "context_id": "c06834",
+    "retrieval_score": 0.43093955516815186
   },
   {
     "question": "What was the name of the King of Normandy with whom Victoria and Albert stayed in 1843 and 1845?",
@@ -56,29 +56,29 @@
   {
     "question": "What text-to-image model was released by Stability AI in 2022?",
     "answer": "Stable Diffusion",
-    "context": "In 2011 a new, improved version of the Wayback Machine, with an updated interface and fresher index of archived content, was made available for public testing.",
+    "context": "A reference simulation software implementation, written in the C language and later known as ISO 11172-5, was developed (in 1991–1996) by the members of the ISO MPEG Audio committee in order to produce bit compliant MPEG Audio files (Layer 1, Layer 2, Layer 3). It was approved as a committee draft of ISO/IEC technical report in March 1994 and printed as document CD 11172-5 in April 1994. It was approved as a draft technical report (DTR/DIS) in November 1994, finalized in 1996 and published as international standard ISO/IEC TR 11172-5:1998 in 1998. The reference software in C language was later published as a freely available ISO standard. Working in non-real time on a number of operating systems, it was able to demonstrate the first real time hardware decoding (DSP based) of compressed audio. Some other real time implementation of MPEG Audio encoders were available for the purpose of digital broadcasting (radio DAB, television DVB) towards consumer receivers and set top boxes.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c01410",
-    "retrieval_score": 0.39377614855766296
+    "context_id": "c05269",
+    "retrieval_score": 0.3474556803703308
   },
   {
     "question": "Which country overtook China as the world's most populous in 2023?",
     "answer": "India",
-    "context": "China is the country with the largest population of Buddhists, approximately 244 million or 18.2% of its total population.[web 1] They are mostly followers of Chinese schools of Mahayana, making this the largest body of Buddhist traditions. Mahayana, also practiced in broader East Asia, is followed by over half of world Buddhists.[web 1]",
+    "context": "Sichuan was China's most populous province before Chongqing became a directly-controlled municipality; it is currently the fourth most populous, after Guangdong, Shandong and Henan. As of 1832, Sichuan was the most populous of the 18 provinces in China, with an estimated population at that time of 21 million. It was the third most populous sub-national entity in the world, after Uttar Pradesh, India and the Russian Soviet Federative Socialist Republic until 1991, when the Soviet Union was dissolved. It is also one of the only six to ever reach 100 million people (Uttar Pradesh, Russian RSFSR, Maharashtra, Sichuan, Bihar and Punjab). It is currently 10th.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c00894",
-    "retrieval_score": 0.5177102088928223
+    "context_id": "c12023",
+    "retrieval_score": 0.49767810106277466
   },
   {
     "question": "Which mission returned samples from the far side of the Moon in 2024?",
     "answer": "Chang'e 6",
-    "context": "The American Lunar Module was finally ready for a successful piloted test flight in low Earth orbit on Apollo 9 in March 1969. The next mission, Apollo 10, conducted a \"dress rehearsal\" for the first landing in May 1969, flying the LM in lunar orbit as close as 47,400 feet (14.4 km) above the surface, the point where the powered descent to the surface would begin. With the LM proven to work well, the next step was to attempt the actual landing.",
+    "context": "In 1958, Korolev upgraded the R-7 to be able to launch a 400-kilogram (880 lb) payload to the Moon. Three secret 1958 attempts to launch Luna E-1-class impactor probes failed. The fourth attempt, Luna 1, launched successfully on January 2, 1959, but missed the Moon. The fifth attempt on June 18 also failed at launch. The 390-kilogram (860 lb) Luna 2 successfully impacted the Moon on September 14, 1959. The 278.5-kilogram (614 lb) Luna 3 successfully flew by the Moon and sent back pictures of its far side on October 6, 1959.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c02737",
-    "retrieval_score": 0.5339146852493286
+    "context_id": "c02702",
+    "retrieval_score": 0.499886691570282
   },
   {
     "question": "Who developed the Weston film-speed ratings?",
@@ -92,20 +92,20 @@
   {
     "question": "What electric pickup truck did Tesla begin delivering in 2023?",
     "answer": "Cybertruck",
-    "context": "In 1824, the French physicist François Arago formulated the existence of rotating magnetic fields, termed Arago's rotations, which, by manually turning switches on and off, Walter Baily demonstrated in 1879 as in effect the first primitive induction motor.  In the 1880s, many inventors were trying to develop workable AC motors because AC's advantages in long-distance high-voltage transmission were counterbalanced by the inability to operate motors on AC. The first alternating-current commutatorless induction motors were independently invented by Galileo Ferraris and Nikola Tesla, a working motor model having been demonstrated by the former in 1885 and by the latter in 1887. In 1888, the Royal Academy of Science of Turin published Ferraris' research detailing the foundations of motor operation while however concluding that \"the apparatus based on that principle could not be of any commercial importance as motor.\" In 1888, Tesla presented his paper A New System for Alternating Current Motors and Transformers to the AIEE that described three patented two-phase four-stator-pole motor types: one with a four-pole rotor forming a non-self-starting reluctance motor, another with a wound rotor forming a self-starting induction motor, and the third a true synchronous motor with separately excited DC supply to rotor winding. One of the patents Tesla filed in 1887, however, also described a shorted-winding-rotor induction motor. George Westinghouse promptly bought Tesla's patents, employed Tesla to develop them, and assigned C. F. Scott to help Tesla, Tesla left for other pursuits in 1889.  The constant speed AC induction motor was found not to be suitable for street cars but Westinghouse engineers successfully adapted it to power a mining operation in Telluride, Colorado in 1891. Steadfast in his promotion of three-phase development, Mikhail Dolivo-Dobrovolsky invented the three-phase cage-rotor induction motor in 1889 and the three-limb transformer in 1890. This type of motor is now used for the vast majority of commercial applications. However, he claimed that Tesla's motor was not practical because of two-phase pulsations, which prompted him to persist in his three-phase work. Although Westinghouse achieved its first practical induction motor in 1892 and developed a line of polyphase 60 hertz induction motors in 1893, these early Westinghouse motors were two-phase motors with wound rotors until B. G. Lamme developed a rotating bar winding rotor. The General Electric Company began developing three-phase induction motors in 1891. By 1896, General Electric and Westinghouse signed a cross-licensing agreement for the bar-winding-rotor design, later called the squirrel-cage rotor. Induction motor improvements flowing from these inventions and innovations were such that a 100 horsepower (HP) induction motor currently has the same mounting dimensions as a 7.5 HP motor in 1897.",
+    "context": "Compact trucks were introduced, such as the Toyota Hilux and the Datsun Truck, followed by the Mazda Truck (sold as the Ford Courier), and the Isuzu-built Chevrolet LUV. Mitsubishi rebranded its Forte as the Dodge D-50 a few years after the oil crisis. Mazda, Mitsubishi and Isuzu had joint partnerships with Ford, Chrysler, and GM, respectively. Later the American makers introduced their domestic replacements (Ford Ranger, Dodge Dakota and the Chevrolet S10/GMC S-15), ending their captive import policy.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c10175",
-    "retrieval_score": 0.5280994176864624
+    "context_id": "c19356",
+    "retrieval_score": 0.3821478486061096
   },
   {
     "question": "Over how many categories of federal crime does the FBI exercise jurisdiction?",
     "answer": "200",
-    "context": "The FBI's chief tool against organized crime is the Racketeer Influenced and Corrupt Organizations (RICO) Act. The FBI is also charged with the responsibility of enforcing compliance of the United States Civil Rights Act of 1964 and investigating violations of the act in addition to prosecuting such violations with the United States Department of Justice (DOJ). The FBI also shares concurrent jurisdiction with the Drug Enforcement Administration (DEA) in the enforcement of the Controlled Substances Act of 1970.",
+    "context": "The Federal Bureau of Investigation (FBI) is the domestic intelligence and security service of the United States, which simultaneously serves as the nation's prime federal law enforcement organization. Operating under the jurisdiction of the U.S. Department of Justice, FBI is concurrently a member of the U.S. Intelligence Community and reports to both the Attorney General and the Director of National Intelligence. A leading U.S. counterterrorism, counterintelligence, and criminal investigative organization, FBI has jurisdiction over violations of more than 200 categories of federal crimes.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c06331",
-    "retrieval_score": 0.6657341122627258
+    "context_id": "c06324",
+    "retrieval_score": 0.6474366784095764
   },
   {
     "question": "What brought about the downfall of the Garamantes civilization?",
@@ -137,11 +137,11 @@
   {
     "question": "Which studio developed Baldur's Gate 3?",
     "answer": "Larian Studios",
-    "context": "The India Gate built in 1931 was inspired by the Arc de Triomphe in Paris. It is the national monument of India commemorating the 90,000 soldiers of the Indian Army who lost their lives while fighting for the British Raj in World War I and the Third Anglo-Afghan War.",
+    "context": "Sony officially unveiled PlayStation 3 (then marketed as PLAYSTATION 3) to the public on May 16, 2005, at E3 2005, along with a 'boomerang' shaped prototype design of the Sixaxis controller. A functional version of the system was not present there, nor at the Tokyo Game Show in September 2005, although demonstrations (such as Metal Gear Solid 4: Guns of the Patriots) were held at both events on software development kits and comparable personal computer hardware. Video footage based on the predicted PlayStation 3 specifications was also shown (notably a Final Fantasy VII tech demo).",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c05116",
-    "retrieval_score": 0.4252249002456665
+    "context_id": "c12831",
+    "retrieval_score": 0.3915216624736786
   },
   {
     "question": "What is the windborne movement of pesticides into unintended areas called?",
@@ -164,29 +164,29 @@
   {
     "question": "And the other?",
     "answer": "",
-    "context": "After they each performed, both were deemed equal until Apollo decreed they play and sing at the same time. As Apollo played the lyre, this was easy to do. Marsyas could not do this, as he only knew how to use the flute and could not sing at the same time. Apollo was declared the winner because of this. Apollo flayed Marsyas alive in a cave near Celaenae in Phrygia for his hubris to challenge a god. He then nailed Marsyas' shaggy skin to a nearby pine-tree. Marsyas' blood turned into the river Marsyas.",
+    "context": "Two chains of DNA twist around each other to form a DNA double helix with the phosphate-sugar backbone spiralling around the outside, and the bases pointing inwards with adenine base pairing to thymine and guanine to cytosine. The specificity of base pairing occurs because adenine and thymine align form two hydrogen bonds, whereas cytosine and guanine form three hydrogen bonds. The two strands in a double helix must therefore be complementary, with their sequence of bases matching such that the adenines of one strand are paired with the thymines of the other strand, and so on.:4.1",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c13695",
-    "retrieval_score": 0.27889785170555115
+    "context_id": "c04249",
+    "retrieval_score": 0.26648613810539246
   },
   {
     "question": "-",
     "answer": "",
-    "context": "In 2010 there was an attempt to register a 51st State Party with the New Zealand Electoral Commission. The party advocates New Zealand becoming the 51st state of the United States of America. The party's secretary is Paulus Telfer, a former Christchurch mayoral candidate. On February 5, 2010, the party applied to register a logo with the Electoral Commission. The logo – a US flag with 51 stars – was rejected by the Electoral Commission on the grounds that it was likely to cause confusion or mislead electors. As of 2014[update], the party remains unregistered and cannot appear on a ballot.",
+    "context": "Since the 2010 election, the government has embarked on a series of reforms to direct the country towards liberal democracy, a mixed economy, and reconciliation, although doubts persist about the motives that underpin such reforms. The series of reforms includes the release of pro-democracy leader Aung San Suu Kyi from house arrest, the establishment of the National Human Rights Commission, the granting of general amnesties for more than 200 political prisoners, new labour laws that permit labour unions and strikes, a relaxation of press censorship, and the regulation of currency practices.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c15795",
-    "retrieval_score": 0.26478463411331177
+    "context_id": "c09521",
+    "retrieval_score": 0.2501569390296936
   },
   {
     "question": "What is my name?",
     "answer": "",
-    "context": "Several famous people have Ashkenazi as a surname, such as Vladimir Ashkenazy. However, most people with this surname hail from within Sephardic communities, particularly from the Syrian Jewish community. The Sephardic carriers of the surname would have some Ashkenazi ancestors since the surname was adopted by families who were initially of Ashkenazic origins who moved to Sephardi countries and joined those communities. Ashkenazi would be formally adopted as the family surname having started off as a nickname imposed by their adopted communities. Some have shortened the name to Ash.",
+    "context": "Pub names are used to identify and differentiate each pub. Modern names are sometimes a marketing ploy or attempt to create \"brand awareness\", frequently using a comic theme thought to be memorable, Slug and Lettuce for a pub chain being an example. Interesting origins are not confined to old or traditional names, however. Names and their origins can be broken up into a relatively small number of categories.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c07582",
-    "retrieval_score": 0.4127127528190613
+    "context_id": "c02417",
+    "retrieval_score": 0.38073694705963135
   },
   {
     "question": "Which country hosted the 2023 BRICS summit?",
@@ -254,11 +254,11 @@
   {
     "question": "Which film won the Palme d'Or at the 2024 Cannes Film Festival?",
     "answer": "Anora",
-    "context": "After the Revolution of 1979, as the new government imposed new laws and standards, a new age in Iranian cinema emerged, starting with Viva... by Khosrow Sinai and followed by many other directors, such as Abbas Kiarostami and Jafar Panahi. Kiarostami, an admired Iranian director, planted Iran firmly on the map of world cinema when he won the Palme d'Or for Taste of Cherry in 1997. The continuous presence of Iranian films in prestigious international festivals, such as the Cannes Film Festival, the Venice Film Festival, and the Berlin International Film Festival, attracted world attention to Iranian masterpieces. In 2006, six Iranian films, of six different styles, represented Iranian cinema at the Berlin International Film Festival. Critics considered this a remarkable event in the history of Iranian cinema.",
+    "context": "Cacoyannis also directed Zorba the Greek with Anthony Quinn which received Best Director, Best Adapted Screenplay and Best Film nominations. Finos Film also contributed to this period with movies such as Λατέρνα, Φτώχεια και Φιλότιμο, Madalena, Η Θεία από το Σικάγο, Το ξύλο βγήκε από τον Παράδεισο and many more. During the 1970s and 1980s Theo Angelopoulos directed a series of notable and appreciated movies. His film Eternity and a Day won the Palme d'Or and the Prize of the Ecumenical Jury at the 1998 Cannes Film Festival.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c16652",
-    "retrieval_score": 0.723671555519104
+    "context_id": "c08531",
+    "retrieval_score": 0.640622615814209
   },
   {
     "question": "In 1962, what proportion of Egyptian business was owned by the government?",
@@ -272,11 +272,11 @@
   {
     "question": "What is Montana's overall area?",
     "answer": "147,040 square miles",
-    "context": "Montana has 56 counties with the United States Census Bureau stating Montana's contains 364 \"places\", broken down into 129 incorporated places and 235 census-designated places. Incorporated places consist of 52 cities, 75 towns, and two consolidated city-counties. Montana has one city, Billings, with a population over 100,000; and two cities with populations over 50,000, Missoula and Great Falls. These three communities are considered the centers of Montana's three Metropolitan Statistical Areas.",
+    "context": "With a total area of 147,040 square miles (380,800 km2), Montana is slightly larger than Japan. It is the fourth largest state in the United States after Alaska, Texas, and California; the largest landlocked U.S. state; and the 56th largest national state/province subdivision in the world. To the north, Montana shares a 545-mile (877 km) border with three Canadian provinces: British Columbia, Alberta, and Saskatchewan, the only state to do so. It borders North Dakota and South Dakota to the east, Wyoming to the south and Idaho to the west and southwest.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c18725",
-    "retrieval_score": 0.6750063896179199
+    "context_id": "c18727",
+    "retrieval_score": 0.6171655654907227
   },
   {
     "question": "When did Richard Tappin Claridge obtain a patent for using asphalt in pavement?",
@@ -290,20 +290,20 @@
   {
     "question": "When was the RhB system first tested in a trial?",
     "answer": "1913",
-    "context": "IBM started working on a prototype system loosely based on Codd's concepts as System R in the early 1970s. The first version was ready in 1974/5, and work then started on multi-table systems in which the data could be split so that all of the data for a record (some of which is optional) did not have to be stored in a single large \"chunk\". Subsequent multi-user versions were tested by customers in 1978 and 1979, by which time a standardized query language – SQL[citation needed] – had been added. Codd's ideas were establishing themselves as both workable and superior to CODASYL, pushing IBM to develop a true production version of System R, known as SQL/DS, and, later, Database 2 (DB2).",
+    "context": "High-voltage AC overhead systems are not only for standard gauge national networks. The meter gauge Rhaetian Railway (RhB) and the neighbouring Matterhorn Gotthard Bahn (MGB) operate on 11 kV at 16.7 Hz frequency. Practice has proven that both Swiss and German 15 kV trains can operate under these lower voltages. The RhB started trials of the 11 kV system in 1913 on the Engadin line (St. Moritz-Scuol/Tarasp). The MGB constituents Furka-Oberalp-Bahn (FO) and Brig-Visp-Zermatt Bahn (BVZ) introduced their electric services in 1941 and 1929 respectively, adopting the already proven RhB system.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c16073",
-    "retrieval_score": 0.4527820646762848
+    "context_id": "c15264",
+    "retrieval_score": 0.41707438230514526
   },
   {
     "question": "How much did she pay for them?",
     "answer": "",
-    "context": "Elizabeth's personal fortune has been the subject of speculation for many years. Jock Colville, who was her former private secretary and a director of her bank, Coutts, estimated her wealth in 1971 at £2 million (equivalent to about £25 million today). In 1993, Buckingham Palace called estimates of £100 million \"grossly overstated\". She inherited an estimated £70 million estate from her mother in 2002. The Sunday Times Rich List 2015 estimated her private wealth at £340 million, making her the 302nd richest person in the UK.",
+    "context": "Beginning in April 1985, Madonna embarked on her first concert tour in North America, The Virgin Tour, with the Beastie Boys as her opening act. She progressed from playing CBGB and the Mudd Club to playing large sporting arenas. At that time she released two more hit singles from the album, \"Angel\" and \"Dress You Up\". In July, Penthouse and Playboy magazines published a number of nude photos of Madonna, taken in New York in 1978. She had posed for the photographs as she needed money at the time, and was paid as little as $25 a session. The publication of the photos caused a media uproar, but Madonna remained \"unapologetic and defiant\". The photographs were ultimately sold for up to $100,000. She referred to these events at the 1985 outdoor Live Aid charity concert, saying that she would not take her jacket off because \"[the media] might hold it against me ten years from now.\"",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c07072",
-    "retrieval_score": 0.4384179413318634
+    "context_id": "c09409",
+    "retrieval_score": 0.3591647446155548
   },
   {
     "question": "Which founder of Milton, Massachusetts, also helped formulate Canadian football's rules?",
@@ -371,11 +371,11 @@
   {
     "question": "Under which category of imperialism would colonial rule fall?",
     "answer": "\"Formal imperialism\"",
-    "context": "The term \"imperialism\" is often conflated with \"colonialism\", however many scholars have argued that each have their own distinct definition. Imperialism and colonialism have been used in order to describe one's superiority, domination and influence upon a person or group of people. Robert Young writes that while imperialism operates from the center, is a state policy and is developed for ideological as well as financial reasons, colonialism is simply the development for settlement or commercial intentions. Colonialism in modern usage also tends to imply a degree of geographic separation between the colony and the imperial power. Particularly, Edward Said distinguishes the difference between imperialism and colonialism by stating; \"imperialism involved 'the practice, the theory and the attitudes of a dominating metropolitan center ruling a distant territory', while colonialism refers to the 'implanting of settlements on a distant territory.' Contiguous land empires such as the Russian or Ottoman are generally excluded from discussions of colonialism.:116 Thus it can be said that imperialism includes some form of colonialism, but colonialism itself does not automatically imply imperialism, as it lacks a political focus.[further explanation needed]",
+    "context": "Imperialism is defined as \"A policy of extending a country’s power and influence through diplomacy or military force.\" Imperialism is particularly focused on the control that one group, often a state power, has on another group of people. This is often through various forms of \"othering\" (see other) based on racial, religious, or cultural stereotypes. There are \"formal\" or \"informal\" imperialisms. \"Formal imperialism\" is defined as \"physical control or full-fledged colonial rule\". \"Informal imperialism\" is less direct; however, it is still a powerful form of dominance.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c20060",
-    "retrieval_score": 0.6373143196105957
+    "context_id": "c20057",
+    "retrieval_score": 0.616307258605957
   },
   {
     "question": "Who won Mexico's 2024 presidential election?",
@@ -389,11 +389,11 @@
   {
     "question": "Which of my earlier questions did you get wrong?",
     "answer": "",
-    "context": "In an interrogative main clause the usual word order is: conjugated verb followed by subject; other verbs in final position: \"Kun jij je pen niet vinden?\" (literally \"Can you your pen not find?\") \"Can't you find your pen?\"\nIn the Dutch equivalent of a wh-question the word order is: interrogative pronoun (or expression) + conjugated verb + subject; other verbs in final position: \"Waarom kun jij je pen niet vinden?\" (\"Why can you your pen not find?\") \"Why can't you find your pen?\"\"\nIn a tag question the word order is the same as in a declarative clause: \"Jij kunt je pen niet vinden?\" (\"You can your pen not find?\") \"You can't find your pen?\"\"\nA subordinate clause does not change its word order: \"Kun jij je pen niet vinden omdat het veel te donker is?\" (\"Can you your pen not find because it far too dark is?\") \"Can you not find your pen because it's too dark?\"\"",
+    "context": "Prior to the one-drop rule, different states had different laws regarding color. More importantly, social acceptance often played a bigger role in how a person was perceived and how identity was construed than any law. In frontier areas, there were fewer questions about origins. The community looked at how people performed, whether they served in the militia and voted, which were the responsibilities and signs of free citizens. When questions about racial identity arose because of inheritance issues, for instance, litigation outcomes often were based on how people were accepted by neighbors.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c08147",
-    "retrieval_score": 0.24968406558036804
+    "context_id": "c07517",
+    "retrieval_score": 0.2479812502861023
   },
   {
     "question": "Researchers date the oldest known full-body impression of a flying insect to which period?",
@@ -416,11 +416,11 @@
   {
     "question": "What colour is the year before jealousy?",
     "answer": "",
-    "context": "Red is the color most commonly associated with joy and well being. It is the color of celebration and ceremony. A red carpet is often used to welcome distinguished guests. Red is also the traditional color of seats in opera houses and theaters. Scarlet academic gowns are worn by new Doctors of Philosophy at degree ceremonies at Oxford University and other schools. In China, it is considered the color of good fortune and prosperity, and it is the color traditionally worn by brides. In Christian countries, it is the color traditionally worn at Christmas by Santa Claus, because in the 4th century the historic Saint Nicholas was the Greek Christian Bishop of Myra, in modern-day Turkey, and bishops then dressed in red.",
+    "context": "In surveys made in Europe and the United States, green is the color most commonly associated with nature, life, health, youth, spring, hope and envy. In Europe and the U.S. green is sometimes associated with death (green has several seemingly contrary associations), sickness, or the devil, but in China its associations are very positive, as the symbol of fertility and happiness. In the Middle Ages and Renaissance, when the color of clothing showed the owner's social status, green was worn by merchants, bankers and the gentry, while red was the color of the nobility. The Mona Lisa by Leonardo da Vinci wears green, showing she is not from a noble family; the benches in the British House of Commons are green, while those in the House of Lords are red. Green is also the traditional color of safety and permission; a green light means go ahead, a green card permits permanent residence in the United States. It is the most important color in Islam. It was the color of the banner of Muhammad, and is found in the flags of nearly all Islamic countries, and represents the lush vegetation of Paradise. It is also often associated with the culture of Gaelic Ireland, and is a color of the flag of Ireland. Because of its association with nature, it is the color of the environmental movement. Political groups advocating environmental protection and social justice describe themselves as part of the Green movement, some naming themselves Green parties. This has led to similar campaigns in advertising, as companies have sold green, or environmentally friendly, products.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c17563",
-    "retrieval_score": 0.35919445753097534
+    "context_id": "c13979",
+    "retrieval_score": 0.3585659861564636
   },
   {
     "question": "Which charter is regarded as the first to establish academic freedom at a university?",
@@ -443,38 +443,38 @@
   {
     "question": "Just checking something.",
     "answer": "",
-    "context": "The SASO consists of 12 questions. Six of these questions assess sexual attraction, four assess sexual behavior, and two assess sexual orientation identity. For each question on the scale that measures homosexuality there is a corresponding question that measures heterosexuality giving six matching pairs of questions. Taken all together, the six pairs of questions and responses provide a profile of an individual's sexual orientation. However, results can be further simplified into four summaries that look specifically at responses that correspond to either homosexuality, heterosexuality, bisexuality or asexuality.",
+    "context": "C trigraphs were created to solve this problem for ANSI C, although their late introduction and inconsistent implementation in compilers limited their use. Many programmers kept their computers on US-ASCII, so plain-text in Swedish, German etc. (for example, in e-mail or Usenet) contained \"{, }\" and similar variants in the middle of words, something those programmers got used to. For example, a Swedish programmer mailing another programmer asking if they should go for lunch, could get \"N{ jag har sm|rg}sar.\" as the answer, which should be \"Nä jag har smörgåsar.\" meaning \"No I've got sandwiches.\"",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c07136",
-    "retrieval_score": 0.2615390121936798
+    "context_id": "c06187",
+    "retrieval_score": 0.23161107301712036
   },
   {
     "question": "In which direction from Saint-Barthélemy is Puerto Rico located?",
     "answer": "west",
-    "context": "Saint-Barthélemy (French: Saint-Barthélemy, French pronunciation: ​[sɛ̃baʁtelemi]), officially the Territorial collectivity of Saint-Barthélemy (French: Collectivité territoriale de Saint-Barthélemy), is an overseas collectivity of France. Often abbreviated to Saint-Barth in French, or St. Barts or St. Barths in English, the indigenous people called the island Ouanalao. St. Barthélemy lies about 35 kilometres (22 mi) southeast of St. Martin and north of St. Kitts. Puerto Rico is 240 kilometres (150 mi) to the west in the Greater Antilles.",
+    "context": "Located approximately 250 kilometres (160 mi) east of Puerto Rico and the nearer Virgin Islands, St. Barthélemy lies immediately southeast of the islands of Saint Martin and Anguilla. It is one of the Renaissance Islands. St. Barthélemy is separated from Saint Martin by the Saint-Barthélemy Channel. It lies northeast of Saba and St Eustatius, and north of St Kitts. Some small satellite islets belong to St. Barthélemy including Île Chevreau (Île Bonhomme), Île Frégate, Île Toc Vers, Île Tortue and Gros Îlets (Îlots Syndare). A much bigger islet, Île Fourchue, lies on the north of the island, in the Saint-Barthélemy Channel. Other rocky islets which include Coco, the Roques (or little Turtle rocks), the Goat, and the Sugarloaf.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c18562",
-    "retrieval_score": 0.7049050331115723
+    "context_id": "c18565",
+    "retrieval_score": 0.6913816928863525
   },
   {
     "question": "Who characterizes the leadership of Jehovah's Witnesses as totalitarian?",
     "answer": "Alan Rogerson",
-    "context": "Jehovah's Witnesses are organized hierarchically, in what the leadership calls a \"theocratic organization\", reflecting their belief that it is God's \"visible organization\" on earth. The organization is led by the Governing Body—an all-male group that varies in size, but since early 2014 has comprised seven members,[note 1] all of whom profess to be of the \"anointed\" class with a hope of heavenly life—based in the Watch Tower Society's Brooklyn headquarters. There is no election for membership; new members are selected by the existing body. Until late 2012, the Governing Body described itself as the representative and \"spokesman\" for God's \"faithful and discreet slave class\" (approximately 10,000 self-professed \"anointed\" Jehovah's Witnesses). At the 2012 Annual Meeting of the Watch Tower Society, the \"faithful and discreet slave\" was defined as referring to the Governing Body only. The Governing Body directs several committees that are responsible for administrative functions, including publishing, assembly programs and evangelizing activities. It appoints all branch committee members and traveling overseers, after they have been recommended by local branches, with traveling overseers supervising circuits of congregations within their jurisdictions. Traveling overseers appoint local elders and ministerial servants, and while branch offices may appoint regional committees for matters such as Kingdom Hall construction or disaster relief.",
+    "context": "Sociologist James A. Beckford, in his 1975 study of Jehovah's Witnesses, classified the religion's organizational structure as Totalizing, characterized by an assertive leadership, specific and narrow objectives, control over competing demands on members' time and energy, and control over the quality of new members. Other characteristics of the classification include likelihood of friction with secular authorities, reluctance to co-operate with other religious organizations, a high rate of membership turnover, a low rate of doctrinal change, and strict uniformity of beliefs among members. Beckford identified the religion's chief characteristics as historicism (identifying historical events as relating to the outworking of God's purpose), absolutism (conviction that Jehovah's Witness leaders dispense absolute truth), activism (capacity to motivate members to perform missionary tasks), rationalism (conviction that Witness doctrines have a rational basis devoid of mystery), authoritarianism (rigid presentation of regulations without the opportunity for criticism) and world indifference (rejection of certain secular requirements and medical treatments).",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c18087",
-    "retrieval_score": 0.681300938129425
+    "context_id": "c18108",
+    "retrieval_score": 0.6253106594085693
   },
   {
     "question": "Which widely followed sport was played in Namibia for the first time in 1995?",
     "answer": "Inline hockey",
-    "context": "There are many lodges and reserves to accommodate eco-tourists. Sport hunting is also a large, and growing component of the Namibian economy, accounting for 14% of total tourism in the year 2000, or $19.6 million US dollars, with Namibia boasting numerous species sought after by international sport hunters. In addition, extreme sports such as sandboarding, skydiving and 4x4ing have become popular, and many cities have companies that provide tours.[citation needed] The most visited places include the capital city of Windhoek, Caprivi Strip, Fish River Canyon, Sossusvlei, the Skeleton Coast Park, Sesriem, Etosha Pan and the coastal towns of Swakopmund, Walvis Bay and Lüderitz.",
+    "context": "Inline hockey was first played in 1995 and has also become more and more popular in the last years. The Women's inline hockey National Team participated in the 2008 FIRS World Championships. Namibia is the home for one of the toughest footraces in the world, the Namibian ultra marathon. The most famous athlete from Namibia is Frankie Fredericks, sprinter (100 and 200 m). He won four Olympic silver medals (1992, 1996) and also has medals from several World Athletics Championships. He is also known for humanitarian activities in Namibia and beyond.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c17169",
-    "retrieval_score": 0.6217136979103088
+    "context_id": "c17176",
+    "retrieval_score": 0.5998884439468384
   },
   {
     "question": "The second one.",
@@ -488,11 +488,11 @@
   {
     "question": "Which bank acquired Credit Suisse in 2023?",
     "answer": "UBS",
-    "context": "During their investigation of Noriega, Kerry's staff found reason to believe that the Pakistan-based Bank of Credit and Commerce International (BCCI) had facilitated Noriega's drug trafficking and money laundering. This led to a separate inquiry into BCCI, and as a result, banking regulators shut down BCCI in 1991. In December 1992, Kerry and Senator Hank Brown, a Republican from Colorado, released The BCCI Affair, a report on the BCCI scandal. The report showed that the bank was crooked and was working with terrorists, including Abu Nidal. It blasted the Department of Justice, the Department of the Treasury, the Customs Service, the Federal Reserve Bank, as well as influential lobbyists and the CIA.",
+    "context": "This credit freeze brought the global financial system to the brink of collapse. The response of the Federal Reserve, the European Central Bank, the Bank of England and other central banks was immediate and dramatic. During the last quarter of 2008, these central banks purchased US$2.5 trillion of government debt and troubled private assets from banks. This was the largest liquidity injection into the credit market, and the largest monetary policy action, in world history. Following a model initiated by the United Kingdom bank rescue package, the governments of European nations and the USA guaranteed the debt issued by their banks and raised the capital of their national banking systems, ultimately purchasing $1.5 trillion newly issued preferred stock in their major banks. In October 2010, Nobel laureate Joseph Stiglitz explained how the U.S. Federal Reserve was implementing another monetary policy —creating currency— as a method to combat the liquidity trap. By creating $600 billion and inserting[clarification needed] this directly into banks, the Federal Reserve intended to spur banks to finance more domestic loans and refinance mortgages. However, banks instead were spending the money in more profitable areas by investing internationally in emerging markets. Banks were also investing in foreign currencies, which Stiglitz and others point out may lead to currency wars while China redirects its currency holdings away from the United States.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c14588",
-    "retrieval_score": 0.501731276512146
+    "context_id": "c18341",
+    "retrieval_score": 0.4555356502532959
   },
   {
     "question": "Which additional varieties of petrel reproduce on Phillip Island?",
@@ -533,11 +533,11 @@
   {
     "question": "How much prairie land does the \"Buffalo Commons\" proposal seek to restore?",
     "answer": "139,000 square miles",
-    "context": "In the early 1900s, James J. Hill of the Great Northern began promoting settlement in the Montana prairie to fill his trains with settlers and goods. Other railroads followed suit. In 1902, the Reclamation Act was passed, allowing irrigation projects to be built in Montana's eastern river valleys. In 1909, Congress passed the Enlarged Homestead Act that expanded the amount of free land from 160 to 320 acres (0.6 to 1.3 km2) per family and in 1912 reduced the time to \"prove up\" on a claim to three years. In 1916, the Stock-Raising Homestead Act allowed homesteads of 640 acres in areas unsuitable for irrigation.  This combination of advertising and changes in the Homestead Act drew tens of thousands of homesteaders, lured by free land, with World War I bringing particularly high wheat prices. In addition, Montana was going through a temporary period of higher-than-average precipitation. Homesteaders arriving in this period were known as \"Honyockers\", or \"scissorbills.\" Though the word \"honyocker\", possibly derived from the ethnic slur \"hunyak,\" was applied in a derisive manner at homesteaders as being \"greenhorns\", \"new at his business\" or \"unprepared\", the reality was that a majority of these new settlers had previous farming experience, though there were also many who did not.",
+    "context": "The rural Plains have lost a third of their population since 1920. Several hundred thousand square miles (several hundred thousand square kilometers) of the Great Plains have fewer than 6 inhabitants per square mile (2.3 inhabitants per square kilometer)—the density standard Frederick Jackson Turner used to declare the American frontier \"closed\" in 1893. Many have fewer than 2 inhabitants per square mile (0.77 inhabitants per square kilometer). There are more than 6,000 ghost towns in the state of Kansas alone, according to Kansas historian Daniel Fitzgerald. This problem is often exacerbated by the consolidation of farms and the difficulty of attracting modern industry to the region. In addition, the smaller school-age population has forced the consolidation of school districts and the closure of high schools in some communities. The continuing population loss has led some to suggest that the current use of the drier parts of the Great Plains is not sustainable, and there has been a proposal - the \"Buffalo Commons\" - to return approximately 139,000 square miles (360,000 km2) of these drier parts to native prairie land.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c18761",
-    "retrieval_score": 0.5280107259750366
+    "context_id": "c06122",
+    "retrieval_score": 0.5123567581176758
   },
   {
     "question": "Who stated that \"countries that aspire to strategic international influence have aircraft carriers\"?",
@@ -551,11 +551,11 @@
   {
     "question": "What share of the total population did the szlachta constitute in 1791?",
     "answer": "8%",
-    "context": "The sovereignty of szlachta was ended in 1795 by Partitions of Poland, and until 1918 their legal status was dependent on policies of the Russian Empire, the Kingdom of Prussia or the Habsburg Monarchy.",
+    "context": "Poland's nobility were also more numerous than those of all other European countries, constituting some 10–12% of the total population of historic Polish–Lithuanian Commonwealth also some 10–12% among ethnic Poles on ethnic Polish lands (part of Commonwealth), but up to 25% of all Poles worldwide (szlachta could dispose more of resources to travels and/or conquering), while in some poorer regions (e.g., Mazowsze, the area centred on Warsaw) nearly 30%. However, according to  szlachta comprised around 8% of the total population in 1791 (up from 6.6% in the 16th century), and no more than 16% of the Roman Catholic (mostly ethnically Polish) population. It should be noted, though, that Polish szlachta usually incorporated most local nobility from the areas that were absorbed by Poland–Lithuania (Ruthenian boyars, Livonian nobles, etc.) By contrast, the nobilities of other European countries, except for Spain, amounted to a mere 1–3%, however the era of sovereign rules of Polish nobility ended earlier than in other countries (excluding France) yet in 1795 (see: Partitions of Poland), since then their legitimation and future fate depended on legislature and procedures of Russian Empire, Kingdom of Prussia or Habsburg Monarchy. Gradually their privileges were under further limitations to be completely dissolved by March Constitution of Poland in 1921.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c04116",
-    "retrieval_score": 0.6521190404891968
+    "context_id": "c04119",
+    "retrieval_score": 0.5779824256896973
   },
   {
     "question": "When was UNFPA placed under the authority of the United Nations General Assembly?",
@@ -578,11 +578,11 @@
   {
     "question": "Which city became Indonesia's planned new capital?",
     "answer": "Nusantara",
-    "context": "The first settlement is defined as Paleapolis (Παλεάπολις), the Ancient Greek world for \"old city\", in order to distinguish it from a second settlement built during the 5th century BC, called Neapolis (Νεάπολις), \"new city\". The neapolis was erected towards the east and along with it, monumental walls around the whole settlement were built to prevent attacks from foreign threats. Some part of this structure can still be seen in the Cassaro district. This district was named after the walls themselves; the word Cassaro deriving from the Arab al-qsr (castle, stronghold). Along the walls there were few doors to access and exit the city, suggesting that trade even toward the inner part of the island occurred frequently. Moreover, according to some studies, it may be possible that there were some walls that divided the old city from the new one too. The colony developed around a central street (decumanus), cut perpendicularly by minor streets. This street today has become the Corso Vittorio Emanuele.",
+    "context": "Brasília (Portuguese pronunciation: [bɾaˈziljɐ]) is the federal capital of Brazil and seat of government of the Federal District. The city is located atop the Brazilian highlands in the country's center-western region. It was founded on April 21, 1960, to serve as the new national capital. Brasília and its metro (encompassing the whole of the Federal District) had a population of 2,556,149 in 2011, making it the 4th most populous city in Brazil. Among major Latin American cities, Brasília has the highest GDP per capita at R$61,915 (US$36,175).",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c13960",
-    "retrieval_score": 0.4377686381340027
+    "context_id": "c17967",
+    "retrieval_score": 0.4151431918144226
   },
   {
     "question": "Which single brought dub and reggae into the house sound?",
@@ -596,11 +596,11 @@
   {
     "question": "Where does the smell of the number four live?",
     "answer": "",
-    "context": "The plan stated that the following numbers of species of different groups had been recorded from Egypt: algae (1483 species), animals (about 15,000 species of which more than 10,000 were insects), fungi (more than 627 species), monera (319 species), plants (2426 species), protozoans (371 species). For some major groups, for example lichen-forming fungi and nematode worms, the number was not known. Apart from small and well-studied groups like amphibians, birds, fish, mammals and reptiles, the many of those numbers are likely to increase as further species are recorded from Egypt. For the fungi, including lichen-forming species, for example, subsequent work has shown that over 2200 species have been recorded from Egypt, and the final figure of all fungi actually occurring in the country is expected to be much higher.",
+    "context": "Her fourth studio album 4 was released on June 28, 2011 in the US. 4 sold 310,000 copies in its first week and debuted atop the Billboard 200 chart, giving Beyoncé her fourth consecutive number-one album in the US. The album was preceded by two of its singles \"Run the World (Girls)\" and \"Best Thing I Never Had\", which both attained moderate success. The fourth single \"Love on Top\" was a commercial success in the US. 4 also produced four other singles; \"Party\", \"Countdown\", \"I Care\" and \"End of Time\". \"Eat, Play, Love\", a cover story written by Beyoncé for Essence that detailed her 2010 career break, won her a writing award from the New York Association of Black Journalists. In late 2011, she took the stage at New York's Roseland Ballroom for four nights of special performances: the 4 Intimate Nights with Beyoncé concerts saw the performance of her 4 album to a standing room only.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c17605",
-    "retrieval_score": 0.320484459400177
+    "context_id": "c00020",
+    "retrieval_score": 0.28193578124046326
   },
   {
     "question": "What name do Tibetans give to traditional idealistic paintings?",
@@ -623,20 +623,20 @@
   {
     "question": "Repeat what you said at the beginning.",
     "answer": "",
-    "context": "Interestingly, research has revealed that asking individuals to repeatedly imagine actions that they have never performed or events that they have never experienced could result in false memories. For instance, Goff and Roediger (1998) asked participants to imagine that they performed an act (e.g., break a toothpick) and then later asked them whether they had done such a thing. Findings revealed that those participants who repeatedly imagined performing such an act were more likely to think that they had actually performed that act during the first session of the experiment. Similarly, Garry and her colleagues (1996) asked college students to report how certain they were that they experienced a number of events as children (e.g., broke a window with their hand) and then two weeks later asked them to imagine four of those events. The researchers found that one-fourth of the students asked to imagine the four events reported that they had actually experienced such events as children. That is, when asked to imagine the events they were more confident that they experienced the events.",
+    "context": "\"At 11 am Petrus Canisius Van Lierde as Papal Sacristan was at the bedside of the dying pope, ready to anoint him. The pope began to speak for the very last time: \"I had the great grace to be born into a Christian family, modest and poor, but with the fear of the Lord. My time on earth is drawing to a close. But Christ lives on and continues his work in the Church. Souls, souls, ut omnes unum sint.\"[c] Van Lierde then anointed his eyes, ears, mouth, hands and feet. Overcome by emotion, Van Lierde forgot the right order of anointing. John XXIII gently helped him before bidding those present a last farewell.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c07497",
-    "retrieval_score": 0.25658929347991943
+    "context_id": "c12674",
+    "retrieval_score": 0.2490781545639038
   },
   {
     "question": "Who played Joel in HBO's The Last of Us?",
     "answer": "Pedro Pascal",
-    "context": "Fox announced on May 11, 2015 that the fifteenth season would be the final season of American Idol; as such, the season is expected to have an additional focus on the program's alumni. Ryan Seacrest returns as host, with Harry Connick Jr., Keith Urban, and Jennifer Lopez all returning for their respective third, fourth, and fifth seasons as judges.",
+    "context": "The main cast was revealed in December 2014 at the 007 Stage at Pinewood Studios. Daniel Craig returned for his fourth appearance as James Bond, while Ralph Fiennes, Naomie Harris and Ben Whishaw reprised their roles as M, Eve Moneypenny and Q respectively, having been established in Skyfall. Rory Kinnear also reprised his role as Bill Tanner in his third appearance in the series.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c01008",
-    "retrieval_score": 0.41238850355148315
+    "context_id": "c00326",
+    "retrieval_score": 0.3875219225883484
   },
   {
     "question": "On what date did the Grand Canyon mid-air collision occur?",
@@ -686,11 +686,11 @@
   {
     "question": "How many kilometres does a Tuesday cost?",
     "answer": "",
-    "context": "In conjunction with the system of months there is a system of weeks. A physical or electronic calendar provides conversion from a given date to the weekday, and shows multiple dates for a given weekday and month. Calculating the day of the week is not very simple, because of the irregularities in the Gregorian system. When the Gregorian calendar was adopted by each country, the weekly cycle continued uninterrupted. For example, in the case of the few countries that adopted the reformed calendar on the date proposed by Gregory XIII for the calendar's adoption, Friday, 15 October 1582, the preceding date was Thursday, 4 October 1582 (Julian calendar).",
+    "context": "In 2003, a congestion charge was introduced to reduce traffic volumes in the city centre. With a few exceptions, motorists are required to pay £10 per day to drive within a defined zone encompassing much of central London. Motorists who are residents of the defined zone can buy a greatly reduced season pass. London government initially expected the Congestion Charge Zone to increase daily peak period Underground and bus users by 20,000 people, reduce road traffic by 10 to 15 per cent, increase traffic speeds by 10 to 15 per cent, and reduce queues by 20 to 30 per cent. Over the course of several years, the average number of cars entering the centre of London on a weekday was reduced from 195,000 to 125,000 cars – a 35-per-cent reduction of vehicles driven per day.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c06019",
-    "retrieval_score": 0.3960593640804291
+    "context_id": "c12190",
+    "retrieval_score": 0.37082624435424805
   },
   {
     "question": "In what are the causes of the Franco-Prussian War deeply rooted?",
@@ -758,11 +758,11 @@
   {
     "question": "When does the number nine taste like Wednesday?",
     "answer": "",
-    "context": "The top ten (eleven in season ten) toured at the end of every season. In the season twelve tour a semi-finalist who won a sing-off was also added to the tour. Kellogg's Pop-Tarts was the sponsor for the first seven seasons, and Guitar Hero was added for the season seven tour. M&M's Pretzel Chocolate Candies was a sponsor of the season nine tour. The season five tour was the most successful tour with gross of over $35 million.",
+    "context": "In season ten, the total viewer numbers for the first week of shows fell 12–13%, and by up to 23% in the 18–49 demo compared to season nine. Later episodes, however, retained viewers better, and the season ended on a high with a significant increase in viewership for the finale – up 12% for the adults 18–49 demo and a 21% increase in total viewers from the season nine finale. While the overall viewer number has increased this season, its viewer demographics have continued to age year on year – the median age this season was 47.2 compared to a median age of 32.1 in its first season. By the time of the 2010–11 television season, Fox was in its seventh consecutive season of victory overall in the 18–49 demographic ratings in the United States.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c01042",
-    "retrieval_score": 0.3641774654388428
+    "context_id": "c01021",
+    "retrieval_score": 0.3516826033592224
   },
   {
     "question": "What was the first malaria vaccine recommended by the WHO?",
@@ -839,11 +839,11 @@
   {
     "question": "What fund for vulnerable countries was operationalized at COP28?",
     "answer": "Loss and Damage Fund",
-    "context": "In 1993, the newly formed government of Namibia received funding from the United States Agency for International Development (USAID) through its Living in a Finite Environment (LIFE) Project. The Ministry of Environment and Tourism with the financial support from organisations such as USAID, Endangered Wildlife Trust, WWF, and Canadian Ambassador's Fund, together form a Community Based Natural Resource Management (CBNRM) support structure. The main goal of this project is promote sustainable natural resource management by giving local communities rights to wildlife management and tourism.",
+    "context": "UNFPA began operations in 1969 as the United Nations Fund for Population Activities (the name was changed in 1987) under the administration of the United Nations Development Fund. In 1971 it was placed under the authority of the United Nations General Assembly.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c17163",
-    "retrieval_score": 0.49657726287841797
+    "context_id": "c02232",
+    "retrieval_score": 0.42462265491485596
   },
   {
     "question": "What kind of artwork is produced by Chesley Trott?",
@@ -902,20 +902,20 @@
   {
     "question": "At what location did Carl Menger and Friedrich von Wieser influence Hayek?",
     "answer": "University of Vienna",
-    "context": "Initially sympathetic to Wieser's democratic socialism, Hayek's economic thinking shifted away from socialism and toward the classical liberalism of Carl Menger after reading von Mises' book Socialism. It was sometime after reading Socialism that Hayek began attending von Mises' private seminars, joining several of his university friends, including Fritz Machlup, Alfred Schutz, Felix Kaufmann, and Gottfried Haberler, who were also participating in Hayek's own, more general, private seminar. It was during this time that he also encountered and befriended noted political philosopher Eric Voegelin, with whom he retained a long-standing relationship.",
+    "context": "During Hayek's years at the University of Vienna, Carl Menger's work on the explanatory strategy of social science and Friedrich von Wieser's commanding presence in the classroom left a lasting influence on him. Upon the completion of his examinations, Hayek was hired by Ludwig von Mises on the recommendation of Wieser as a specialist for the Austrian government working on the legal and economic details of the Treaty of Saint Germain. Between 1923 and 1924 Hayek worked as a research assistant to Prof. Jeremiah Jenks of New York University, compiling macroeconomic data on the American economy and the operations of the US Federal Reserve.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c14357",
-    "retrieval_score": 0.8348337411880493
+    "context_id": "c14356",
+    "retrieval_score": 0.7809845209121704
   },
   {
     "question": "!!",
     "answer": "",
-    "context": "Having initially announced a new album entitled So Help Me God slated for a 2014 release, in March 2015 West announced that the album would instead be tentatively called SWISH. Later that month, West was awarded an honorary doctorate by the School of the Art Institute of Chicago for his contributions to music, fashion, and popular culture, officially making him an honorary DFA. The next month, West headlined at the Glastonbury Festival in the UK, despite a petition signed by almost 135,000 people against his appearance. At one point, he told the audience: \"You are now watching the greatest living rock star on the planet.\" Media outlets, including social media sites such as Twitter, were sharply divided on his performance. NME stated, \"The decision to book West for the slot has proved controversial since its announcement, and the show itself appeared to polarise both Glastonbury goers and those who tuned in to watch on their TVs.\" The publication added that \"he's letting his music speak for and prove itself.\" The Guardian said that \"his set has a potent ferocity – but there are gaps and stutters, and he cuts a strangely lone figure in front of the vast crowd.\"",
+    "context": "The Red Lion in Parliament Square is close to the Palace of Westminster and is consequently used by political journalists and members of parliament. The pub is equipped with a Division bell that summons MPs back to the chamber when they are required to take part in a vote. The Punch Bowl, Mayfair was at one time jointly owned by Madonna and Guy Ritchie. The Coleherne public house in Earls Court was a well-known gay pub from the 1950s. It attracted many well-known patrons, such as Freddie Mercury, Kenny Everett and Rudolph Nureyev. It was used by the serial-killer Colin Ireland to pick up victims.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c00723",
-    "retrieval_score": 0.2574584484100342
+    "context_id": "c02441",
+    "retrieval_score": 0.24557939171791077
   },
   {
     "question": "At what place did Eisenhower acquire his smoking habit?",
@@ -938,20 +938,20 @@
   {
     "question": "Which kind of relationship is harmful to both organisms involved?",
     "answer": "Synnecrosis",
-    "context": "Symbiotic relationships include those associations in which one organism lives on another (ectosymbiosis, such as mistletoe), or where one partner lives inside the other (endosymbiosis, such as lactobacilli and other bacteria in humans or Symbiodinium in corals). Symbiosis is also classified by physical attachment of the organisms; symbiosis in which the organisms have bodily union is called conjunctive symbiosis, and symbiosis in which they are not in union is called disjunctive symbiosis.",
+    "context": "Commensal relationships may involve one organism using another for transportation (phoresy) or for housing (inquilinism), or it may also involve one organism using something another created, after its death (metabiosis). Examples of metabiosis are hermit crabs using gastropod shells to protect their bodies and spiders building their webs on plants.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c01451",
-    "retrieval_score": 0.584628701210022
+    "context_id": "c01463",
+    "retrieval_score": 0.5485877394676208
   },
   {
     "question": "What is the branch of theology devoted to Mary called?",
     "answer": "Mariology",
-    "context": "Mary had been venerated since Early Christianity, and is considered by millions to be the most meritorious saint of the religion. The Eastern and Oriental Orthodox, Roman Catholic, Anglican, and Lutheran Churches believe that Mary, as Mother of Jesus, is the Mother of God and the Theotokos, literally \"Giver of birth to God\". There is significant diversity in the Marian beliefs and devotional practices of major Christian traditions. The Roman Catholic Church holds distinctive Marian dogmas; namely her status as the mother of God; her Immaculate Conception; her perpetual virginity; and her Assumption into heaven. Many Protestants minimize Mary's role within Christianity, based on the argued brevity of biblical references. Mary (Maryam) also has a revered position in Islam, where a whole chapter of the Qur'an is devoted to her, also describing the birth of Jesus.",
+    "context": "The views of the Church Fathers still play an important role in the shaping of Orthodox Marian perspective. However, the Orthodox views on Mary are mostly doxological, rather than academic: they are expressed in hymns, praise, liturgical poetry and the veneration of icons. One of the most loved Orthodox Akathists (i.e. standing hymns) is devoted to Mary and it is often simply called the Akathist Hymn. Five of the twelve Great Feasts in Orthodoxy are dedicated to Mary. The Sunday of Orthodoxy directly links the Virgin Mary's identity as Mother of God with icon veneration. A number of Orthodox feasts are connected with the miraculous icons of the Theotokos.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c06367",
-    "retrieval_score": 0.5941298007965088
+    "context_id": "c06371",
+    "retrieval_score": 0.5866000652313232
   },
   {
     "question": "What new name did SBVT adopt?",
@@ -992,11 +992,11 @@
   {
     "question": "What represented 1.1% of browser usage in April 2011?",
     "answer": "Opera-mini version",
-    "context": "The most recent major entrant to the browser market is Chrome, first released in September 2008. Chrome's take-up has increased significantly year by year, by doubling its usage share from 8% to 16% by August 2011. This increase seems largely to be at the expense of Internet Explorer, whose share has tended to decrease from month to month. In December 2011, Chrome overtook Internet Explorer 8 as the most widely used web browser but still had lower usage than all versions of Internet Explorer combined. Chrome's user-base continued to grow and in May 2012, Chrome's usage passed the usage of all versions of Internet Explorer combined. By April 2014, Chrome's usage had hit 45%.",
+    "context": "Opera debuted in 1996; it has never achieved widespread use, having less than 2% browser usage share as of February 2012 according to Net Applications. Its Opera-mini version has an additive share, in April 2011 amounting to 1.1% of overall browser use, but focused on the fast-growing mobile phone web browser market, being preinstalled on over 40 million phones. It is also available on several other embedded systems, including Nintendo's Wii video game console.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c02762",
-    "retrieval_score": 0.7119895219802856
+    "context_id": "c02759",
+    "retrieval_score": 0.4777078628540039
   },
   {
     "question": "Which PlayStation 3 game can use a connected PlayStation Portable as a rear-view mirror?",
@@ -1019,20 +1019,20 @@
   {
     "question": "Good morning.",
     "answer": "",
-    "context": "The undergraduates have a number of traditions: Painting The Rock (originally a fountain donated by the Class of 1902) is a way to advertise, for example, campus organizations, events in Greek life, student groups, and university-wide events. Dance Marathon, a 30-hour philanthropic event, has raised more than 13 million dollars in its history for various children's charities. Primal Scream is held at 9 p.m. on the Sunday before finals week every quarter; students lean out of windows or gather in courtyards and scream. Armadillo Day, or, more popularly, Dillo Day, a day of music and food, is held on Northwestern's Lakefill every Spring on the weekend after Memorial Day. And in one of the University's newer traditions, every year during freshman orientation, known as Wildcat Welcome, freshmen and transfer students pass through Weber Arch to the loud huzzahs of upperclassmen and the music of the University Marching Band.",
+    "context": "J'ouvert, or \"Dirty Mas\", takes place before dawn on the Monday (known as Carnival Monday) before Ash Wednesday. It means \"\"opening of the day\". Revelers dress in costumes embodying puns on current affairs, especially political and social events. \"Clean Mud\" (clay mud), oil paint and body paint are familiar during J'ouvert. A common character is \"Jab-jabs\" (devils, blue, black or red) complete with pitchfork, pointed horns and tails. A King and Queen of J'ouvert are chosen, based on their witty political/social messages.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c12372",
-    "retrieval_score": 0.25577977299690247
+    "context_id": "c11188",
+    "retrieval_score": 0.25300928950309753
   },
   {
     "question": "Who arranged a treaty with the Makoko people?",
     "answer": "Pierre de Brazza",
-    "context": "A German trading company, the Jaluit Gesellschaft, administered the islands from 1887 until 1905. They conscripted the islanders as laborers and mistreated them. After the German–Spanish Treaty of 1899, in which Germany acquired the Carolines, Palau, and the Marianas from Spain, Germany placed all of its Micronesian islands, including the Marshalls, under the governor of German New Guinea.",
+    "context": "The area north of the Congo River came under French sovereignty in 1880 as a result of Pierre de Brazza's treaty with Makoko of the Bateke. This Congo Colony became known first as French Congo, then as Middle Congo in 1903. In 1908, France organized French Equatorial Africa (AEF), comprising Middle Congo, Gabon, Chad, and Oubangui-Chari (the modern Central African Republic). The French designated Brazzaville as the federal capital. Economic development during the first 50 years of colonial rule in Congo centered on natural-resource extraction. The methods were often brutal: construction of the Congo–Ocean Railroad following World War I has been estimated to have cost at least 14,000 lives.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c04028",
-    "retrieval_score": 0.5094414949417114
+    "context_id": "c01254",
+    "retrieval_score": 0.489207923412323
   },
   {
     "question": "Which asteroid moon did NASA's DART spacecraft strike in 2022?",
@@ -1055,11 +1055,11 @@
   {
     "question": "When did Tito introduce the self-management system that distinguished Yugoslavia from other socialist countries?",
     "answer": "1951",
-    "context": "Tito was the chief architect of the second Yugoslavia, a socialist federation that lasted from 1943 to 1991–92. Despite being one of the founders of Cominform, soon he became the first Cominform member to defy Soviet hegemony and the only one to manage to leave Cominform and begin with its own socialist program. Tito was a backer of independent roads to socialism (sometimes referred to as \"national communism\"). In 1951 he implemented a self-management system that differentiated Yugoslavia from other socialist countries. A turn towards a model of market socialism brought economic expansion in the 1950s and 1960s and a decline during the 1970s. His internal policies included the suppression of nationalist sentiment and the promotion of the \"brotherhood and unity\" of the six Yugoslav nations. After Tito's death in 1980, tensions between the Yugoslav republics emerged and in 1991 the country disintegrated and went into a series of wars and unrest that lasted the rest of the decade, and which continue to impact most of the former Yugoslav republics. He remains a very controversial figure in the Balkans.",
+    "context": "On 26 June 1950, the National Assembly supported a crucial bill written by Milovan Đilas and Tito about \"self-management\" (samoupravljanje): a type of cooperative independent socialist experiment that introduced profit sharing and workplace democracy in previously state-run enterprises which then became the direct social ownership of the employees. On 13 January 1953, they established that the law on self-management was the basis of the entire social order in Yugoslavia. Tito also succeeded Ivan Ribar as the President of Yugoslavia on 14 January 1953. After Stalin's death Tito rejected the USSR's invitation for a visit to discuss normalization of relations between two nations. Nikita Khrushchev and Nikolai Bulganin visited Tito in Belgrade in 1955 and apologized for wrongdoings by Stalin's administration. Tito visited the USSR in 1956, which signaled to the world that animosity between Yugoslavia and USSR was easing. However, the relationship between the USSR and Yugoslavia would reach another low in the late 1960s. Commenting on the crisis, Tito concluded that:",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c03951",
-    "retrieval_score": 0.7611052393913269
+    "context_id": "c03974",
+    "retrieval_score": 0.7382140755653381
   },
   {
     "question": "What phenomenon refers to the French having less heart disease despite consuming more animal fat?",
@@ -1217,11 +1217,11 @@
   {
     "question": "What is on my screen right now?",
     "answer": "",
-    "context": "The system displays the What's New screen by default instead of the [Games] menu (or [Video] menu, if a movie was inserted) when starting up. What's New has four sections: \"Our Pick\", \"Recently Played\", latest information and new content available in PlayStation Store. There are four kinds of content the What's New screen displays and links to, on the sections. \"Recently Played\" displays the user's recently played games and online services only, whereas, the other sections can contain website links, links to play videos and access to selected sections of the PlayStation Store.",
+    "context": "A vertical toolbar known as the charms (accessed by swiping from the right edge of a touchscreen, or pointing the cursor at hotspots in the right corners of a screen) provides access to system and app-related functions, such as search, sharing, device management, settings, and a Start button. The traditional desktop environment for running desktop applications is accessed via a tile on the Start screen. The Start button on the taskbar from previous versions of Windows has been converted into a hotspot in the lower-left corner of the screen, which displays a large tooltip displaying a thumbnail of the Start screen. Swiping from the left edge of a touchscreen or clicking in the top-left corner of the screen allows one to switch between apps and Desktop. Pointing the cursor in the top-left corner of the screen and moving down reveals a thumbnail list of active apps. Aside from the removal of the Start button and the replacement of the Aero Glass theme with a flatter and solid-colored design, the desktop interface on Windows 8 is similar to that of Windows 7.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c12856",
-    "retrieval_score": 0.40832945704460144
+    "context_id": "c16863",
+    "retrieval_score": 0.3670879602432251
   },
   {
     "question": "When did Banks mediate negotiations between the king and the East India Company for 700 tons of saltpetre?",
@@ -1334,11 +1334,11 @@
   {
     "question": "Which country approved same-sex marriage in a 2021 referendum?",
     "answer": "Switzerland",
-    "context": "The New York metropolitan area is home to a self-identifying gay and bisexual community estimated at 568,903 individuals, the largest in the United States and one of the world's largest. Same-sex marriages in New York were legalized on June 24, 2011 and were authorized to take place beginning 30 days thereafter.",
+    "context": "Seattle is widely considered one of the most liberal cities in the United States, even surpassing its neighbor, Portland, Oregon. Support for issues such as same-sex marriage and reproductive rights are largely taken for granted in local politics. In the 2012 U.S. general election, an overwhelming majority of Seattleites voted to approve Referendum 74 and legalize gay marriage in Washington state. In the same election, an overwhelming majority of Seattleites also voted to approve the legalization of the recreational use of cannabis in the state. Like much of the Pacific Northwest (which has the lowest rate of church attendance in the United States and consistently reports the highest percentage of atheism), church attendance, religious belief, and political influence of religious leaders are much lower than in other parts of America.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c00497",
-    "retrieval_score": 0.4850272834300995
+    "context_id": "c07456",
+    "retrieval_score": 0.4227909445762634
   },
   {
     "question": "Which character did Madonna portray in A League of Their Own?",
@@ -1370,11 +1370,11 @@
   {
     "question": "Who was summoned to oversee the 2004 presidential election?",
     "answer": "the Organization for Security and Cooperation in Europe (OSCE) sent a team of observers to monitor the presidential elections in 2004",
-    "context": "In June 2005, presidential elections were held for the first time since the coup that deposed Ialá. Ialá returned as the candidate for the PRS, claiming to be the legitimate president of the country, but the election was won by former president João Bernardo Vieira, deposed in the 1999 coup. Vieira beat Malam Bacai Sanhá in a runoff election. Sanhá initially refused to concede, claiming that tampering and electoral fraud occurred in two constituencies including the capital, Bissau.",
+    "context": "At the invitation of the United States government, the Organization for Security and Cooperation in Europe (OSCE) sent a team of observers to monitor the presidential elections in 2004. It was the first time the OSCE had sent observers to a U.S. presidential election, although they had been invited in the past. In September 2004 the OSCE issued a report on U.S. electoral processes and the election final report. The report reads: \"The November 2, 2004 elections in the United States mostly met the OSCE commitments included in the 1990 Copenhagen Document. They were conducted in an environment that reflects a long-standing democratic tradition, including institutions governed by the rule of law, free and generally professional media, and a civil society intensively engaged in the election process. There was exceptional public interest in the two leading presidential candidates and the issues raised by their respective campaigns, as well as in the election process itself.\"",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c04308",
-    "retrieval_score": 0.543777346611023
+    "context_id": "c13731",
+    "retrieval_score": 0.5313087701797485
   },
   {
     "question": "Who maintained that Old Norse influence made English clearer, stronger, and more direct?",
@@ -1397,20 +1397,20 @@
   {
     "question": "Who told them about the change?",
     "answer": "",
-    "context": "Intended torchbearer Lin Hatfield Dodds withdrew from the event, explaining that she wished to express concern about China's human rights record. Foreign Minister Stephen Smith said her decision was \"a very good example of peacefully making a point\".",
+    "context": "In January 2015, a customer named Ricardo Brown received a bill from Comcast with his name changed to \"Asshole Brown\". Brown's wife, Lisa, believed a Comcast employee changed the name in response to the Browns' request to cancel their cable service, an incident in which she was refused a cancellation unless she paid a $60 fee and instead was routed to a retention specialist. Comcast refused to correct the name on their bill after bringing it to the attention of numerous customer service outlets for the company by explaining that Ricardo is the legal name of the customer, so the Browns turned to consumer advocate Christopher Elliott. Elliott posted the facts of the incident, along with a copy of the bill, on his blog. Shortly thereafter, Elliott contacted Comcast and Comcast offered the Browns an apology, a $60 refund, and a promise to track down and fire the responsible employee. The Browns instead requested a full refund for their negative experience and Comcast agreed to refund the family the last two years of service and provide the next two years of service at no charge. Comcast released a statement explaining: \"We have spoken with our customer and apologized for this completely unacceptable and inappropriate name change. We have zero tolerance for this type of disrespectful behavior and are conducting a thorough investigation to determine what happened. We are working with our customer to make this right and will take appropriate steps to prevent this from happening again.\" ",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c01168",
-    "retrieval_score": 0.4359388053417206
+    "context_id": "c10945",
+    "retrieval_score": 0.40386080741882324
   },
   {
     "question": "Both, I think.",
     "answer": "",
-    "context": "The first favours a primordialist approach which takes the sense of self and belonging to a collective group as a fixed thing, defined by objective criteria such as common ancestry and common biological characteristics. The second, rooted in social constructionist theory, takes the view that identity is formed by a predominantly political choice of certain characteristics. In so doing, it questions the idea that identity is a natural given, characterised by fixed, supposedly objective criteria. Both approaches need to be understood in their respective political and historical contexts, characterised by debate on issues of class, race and ethnicity. While they have been criticized, they continue to exert an influence on approaches to the conceptualisation of identity today.",
+    "context": "The most notable difference between both standards is some tonic ⟨e⟩ accentuation, for instance: francès, anglès (IEC) – francés, anglés (AVL). Nevertheless, AVL's standard keeps the grave accent ⟨è⟩, without pronouncing this ⟨e⟩ as /ɛ/, in some words like: què ('what'), or València. Other divergences include the use of ⟨tl⟩ (AVL) in some words instead of ⟨tll⟩ like in ametla/ametlla ('almond'), espatla/espatlla ('back'), the use of elided demonstratives (este 'this', eixe 'that') in the same level as reinforced ones (aquest, aqueix) or the use of many verbal forms common in Valencian, and some of these common in the rest of Western Catalan too, like subjunctive mood or inchoative conjugation in -ix- at the same level as -eix- or the priority use of -e morpheme in 1st person singular in present indicative (-ar verbs): jo compre instead of jo compro ('I buy').",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c05561",
-    "retrieval_score": 0.28738459944725037
+    "context_id": "c02912",
+    "retrieval_score": 0.27748599648475647
   },
   {
     "question": "How prevalent is vitamin A deficiency among children worldwide?",
@@ -1442,11 +1442,11 @@
   {
     "question": "When did New Jersey voters approve casino gambling in Atlantic City through a referendum?",
     "answer": "1976",
-    "context": "In the wake of the closures and declining revenue from casinos, Governor Christie said in September 2014 that the state would consider a 2015 referendum to end the 40-year-old monopoly that Atlantic City holds on casino gambling and allowing gambling in other municipalities. With casino revenue declining from $5.2 billion in 2006 to $2.9 billion in 2013, the state saw a drop in money from its 8% tax on those earnings, which is used to fund programs for senior citizens and the disabled.",
+    "context": "In an effort at revitalizing the city, New Jersey voters in 1976 passed a referendum, approving casino gambling for Atlantic City; this came after a 1974 referendum on legalized gambling failed to pass. Immediately after the legislation passed, the owners of the Chalfonte-Haddon Hall Hotel began converting it into the Resorts International. It was the first legal casino in the eastern United States when it opened on May 26, 1978. Other casinos were soon constructed along the Boardwalk and, later, in the marina district for a total of eleven today. The introduction of gambling did not, however, quickly eliminate many of the urban problems that plagued Atlantic City. Many people have suggested that it only served to exacerbate those problems, as attested to by the stark contrast between tourism intensive areas and the adjacent impoverished working-class neighborhoods. In addition, Atlantic City has been less popular than Las Vegas, as a gambling city in the United States. Donald Trump helped bring big name boxing bouts to the city to attract customers to his casinos. The boxer Mike Tyson had most of his fights in Atlantic City in the 1980s, which helped Atlantic City achieve nationwide attention as a gambling resort. Numerous highrise condominiums were built for use as permanent residences or second homes. By end of the decade it was one of the most popular tourist destinations in the United States.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c05208",
-    "retrieval_score": 0.7214359641075134
+    "context_id": "c05203",
+    "retrieval_score": 0.7165043354034424
   },
   {
     "question": "By what local name is Hokkien known in the Philippines?",
@@ -1478,11 +1478,11 @@
   {
     "question": "Probably not.",
     "answer": "",
-    "context": "Having initially announced a new album entitled So Help Me God slated for a 2014 release, in March 2015 West announced that the album would instead be tentatively called SWISH. Later that month, West was awarded an honorary doctorate by the School of the Art Institute of Chicago for his contributions to music, fashion, and popular culture, officially making him an honorary DFA. The next month, West headlined at the Glastonbury Festival in the UK, despite a petition signed by almost 135,000 people against his appearance. At one point, he told the audience: \"You are now watching the greatest living rock star on the planet.\" Media outlets, including social media sites such as Twitter, were sharply divided on his performance. NME stated, \"The decision to book West for the slot has proved controversial since its announcement, and the show itself appeared to polarise both Glastonbury goers and those who tuned in to watch on their TVs.\" The publication added that \"he's letting his music speak for and prove itself.\" The Guardian said that \"his set has a potent ferocity – but there are gaps and stutters, and he cuts a strangely lone figure in front of the vast crowd.\"",
+    "context": "The Daily Mail newspaper reported in 2012 that the UK government's benefits agency was checking claimants' \"Sky TV bills to establish if a woman in receipt of benefits as a single mother is wrongly claiming to be living alone\" – as, it claimed, subscription to sports channels would betray a man's presence in the household. In December, the UK’s parliament heard a claim that a subscription to BSkyB was ‘often damaging’, along with alcohol, tobacco and gambling. Conservative MP Alec Shelbrooke was proposing the payments of benefits and tax credits on a \"Welfare Cash Card\", in the style of the Supplemental Nutrition Assistance Program, that could be used to buy only \"essentials\".",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c00723",
-    "retrieval_score": 0.22398823499679565
+    "context_id": "c19176",
+    "retrieval_score": 0.21906955540180206
   },
   {
     "question": "Which city am I writing from?",
@@ -1496,20 +1496,20 @@
   {
     "question": "When did the Easy Listening and Hot 100 charts start to diverge?",
     "answer": "1965",
-    "context": "After 1965, differences between the Hot 100 chart and the Easy Listening chart became more pronounced. Better reflecting what middle of the road stations were actually playing, the composition of the chart changed dramatically. As rock music continued to harden, there was much less crossover between the Hot 100 and Easy Listening chart than there had been in the early half of the 1960s. Roger Miller, Barbra Streisand and Bobby Vinton were among the chart's most popular performers.",
+    "context": "The Hot 100 and Easy Listening charts became more similar again toward the end of the 1960s and into the early and mid-1970s, when the texture of much of the music played on Top 40 radio once more began to soften. The adult contemporary format began evolving into the sound that later defined it, with rock-oriented acts as Chicago, The Eagles, and Elton John becoming associated with the format.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c03130",
-    "retrieval_score": 0.7624160647392273
+    "context_id": "c03134",
+    "retrieval_score": 0.7286621928215027
   },
   {
     "question": "What type of copper is sensitive to shock?",
     "answer": "Copper(I) acetylide",
-    "context": "Copper-alloy touch surfaces have natural intrinsic properties to destroy a wide range of microorganisms (e.g., E. coli O157:H7, methicillin-resistant Staphylococcus aureus (MRSA), Staphylococcus, Clostridium difficile, influenza A virus, adenovirus, and fungi). Some 355 copper alloys were proven to kill more than 99.9% of disease-causing bacteria within just two hours when cleaned regularly. The United States Environmental Protection Agency (EPA) has approved the registrations of these copper alloys as \"antimicrobial materials with public health benefits,\" which allows manufacturers to legally make claims as to the positive public health benefits of products made with registered antimicrobial copper alloys. In addition, the EPA has approved a long list of antimicrobial copper products made from these alloys, such as bedrails, handrails, over-bed tables, sinks, faucets, door knobs, toilet hardware, computer keyboards, health club equipment, shopping cart handles, etc. (for a comprehensive list of products, see: Antimicrobial copper-alloy touch surfaces#Approved products). Copper doorknobs are used by hospitals to reduce the transfer of disease, and Legionnaires' disease is suppressed by copper tubing in plumbing systems. Antimicrobial copper alloy products are now being installed in healthcare facilities in the U.K., Ireland, Japan, Korea, France, Denmark, and Brazil[citation needed] and in the subway transit system in Santiago, Chile, where copper-zinc alloy handrails will be installed in some 30 stations between 2011–2014.",
+    "context": "The softness of copper partly explains its high electrical conductivity (59.6×106 S/m) and thus also high thermal conductivity, which are the second highest (to silver) among pure metals at room temperature. This is because the resistivity to electron transport in metals at room temperature mostly originates from scattering of electrons on thermal vibrations of the lattice, which are relatively weak for a soft metal. The maximum permissible current density of copper in open air is approximately 3.1×106 A/m2 of cross-sectional area, above which it begins to heat excessively. As with other metals, if copper is placed against another metal, galvanic corrosion will occur.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c05531",
-    "retrieval_score": 0.5470833778381348
+    "context_id": "c05536",
+    "retrieval_score": 0.5341606140136719
   },
   {
     "question": "Which university employed Hans Winkler when he coined the word genome?",
@@ -1559,20 +1559,20 @@
   {
     "question": "Which major honor did Padma Vibhushan E. Sreedharan receive for his contribution to the Delhi Metro?",
     "answer": "Legion of Honour",
-    "context": "India, while remaining an active member of the Commonwealth, chose as a republic to institute its own set of honours awarded by the President of India who holds a republican position some consider similar to that of the monarch in Britain. These are commonly referred to as the Padma Awards and consist of Padma Vibhushan, Padma Bhushan and Padma Shri in descending order. These do not carry any decoration or insignia that can be worn on the person and may not be used as titles along with individuals' names.",
+    "context": "Delhi Metro is being built and operated by the Delhi Metro Rail Corporation Limited (DMRC), a state-owned company with equal equity participation from Government of India and Government of National Capital Territory of Delhi. However, the organisation is under administrative control of Ministry of Urban Development, Government of India. Besides construction and operation of Delhi metro, DMRC is also involved in the planning and implementation of metro rail, monorail and high-speed rail projects in India and providing consultancy services to other metro projects in the country as well as abroad. The Delhi Metro project was spearheaded by Padma Vibhushan E. Sreedharan, the Managing Director of DMRC and popularly known as the \"Metro Man\" of India. He famously resigned from DMRC, taking moral responsibility for a metro bridge collapse which took five lives. Sreedharan was awarded with the prestigious Legion of Honour by the French Government for his contribution to Delhi Metro.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c07038",
-    "retrieval_score": 0.7204502820968628
+    "context_id": "c05107",
+    "retrieval_score": 0.705249547958374
   },
   {
     "question": "In which year did the",
     "answer": "",
-    "context": "Starting on 30 April 1916, Germany and its World War I ally Austria-Hungary were the first to use DST (German: Sommerzeit) as a way to conserve coal during wartime. Britain, most of its allies, and many European neutrals soon followed suit. Russia and a few other countries waited until the next year and the United States adopted it in 1918.",
+    "context": "The year used in dates during the Roman Republic and the Roman Empire was the consular year, which began on the day when consuls first entered office—probably 1 May before 222 BC, 15 March from 222 BC and 1 January from 153 BC. The Julian calendar, which began in 45 BC, continued to use 1 January as the first day of the new year. Even though the year used for dates changed, the civil year always displayed its months in the order January to December from the Roman Republican period until the present.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c03187",
-    "retrieval_score": 0.4448426365852356
+    "context_id": "c06018",
+    "retrieval_score": 0.4387683570384979
   },
   {
     "question": "In which chapel does King George's body currently lie?",
@@ -1586,20 +1586,20 @@
   {
     "question": "By 2002, what percentage of African Americans had ancestry from multiple races?",
     "answer": "over 75%",
-    "context": "One problem with these assignments is admixture. Many people have a highly varied ancestry. For example, in the United States, colonial and early federal history were periods of numerous interracial relationships, both outside and inside slavery. This has resulted in a majority of people who identify as African American having some European ancestors. Similarly, many people who identify as white have some African ancestors. In a survey in a northeastern U.S. university of college students who identified as \"white\", about 30% were estimated to have up to 10% African ancestry.",
+    "context": "By 1990, the Census Bureau included more than a dozen ethnic/racial categories on the census, reflecting not only changing social ideas about ethnicity, but the wide variety of immigrants who had come to reside in the United States due to changing historical forces and new immigration laws in the 1960s. With a changing society, more citizens have begun to press for acknowledging multiracial ancestry. The Census Bureau changed its data collection by allowing people to self-identify as more than one ethnicity. Some ethnic groups are concerned about the potential political and economic effects, as federal assistance to historically underserved groups has depended on Census data. According to the Census Bureau, as of 2002, over 75% of all African Americans had multiracial ancestries.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c13562",
-    "retrieval_score": 0.6463639736175537
+    "context_id": "c07501",
+    "retrieval_score": 0.6265242099761963
   },
   {
     "question": "What was your previous answer?",
     "answer": "",
-    "context": "After losing the 1970 general election, Labour returned to opposition, but retained Harold Wilson as Leader. Heath's government soon ran into trouble over Northern Ireland and a dispute with miners in 1973 which led to the \"three-day week\". The 1970s proved a difficult time to be in government for both the Conservatives and Labour due to the 1973 oil crisis which caused high inflation and a global recession. The Labour Party was returned to power again under Wilson a few weeks after the February 1974 general election, forming a minority government with the support of the Ulster Unionists. The Conservatives were unable to form a government alone as they had fewer seats despite receiving more votes numerically. It was the first general election since 1924 in which both main parties had received less than 40% of the popular vote and the first of six successive general elections in which Labour failed to reach 40% of the popular vote. In a bid to gain a majority, a second election was soon called for October 1974 in which Labour, still with Harold Wilson as leader, won a majority of three, gaining just 18 seats taking its total to 319.",
+    "context": "The king returned west but is said to have lost a significant part of his baggage train along the way. Roger of Wendover provides the most graphic account of this, suggesting that the king's belongings, including the Crown Jewels, were lost as he crossed one of the tidal estuaries which empties into the Wash, being sucked in by quicksand and whirlpools. Accounts of the incident vary considerably between the various chroniclers and the exact location of the incident has never been confirmed; the losses may have involved only a few of his pack-horses. Modern historians assert that by October 1216 John faced a \"stalemate\", \"a military situation uncompromised by defeat\".",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c13218",
-    "retrieval_score": 0.3446255922317505
+    "context_id": "c06489",
+    "retrieval_score": 0.28349125385284424
   },
   {
     "question": "What proportion of Kazakhstan's population speaks Russian as its primary language?",
@@ -1613,11 +1613,11 @@
   {
     "question": "What did he say about it?",
     "answer": "",
-    "context": "Myers spoke next and continued to read the script. Once it was West's turn to speak again, he said, \"George Bush doesn't care about black people.\" At this point, telethon producer Rick Kaplan cut off the microphone and then cut away to Chris Tucker, who was unaware of the cut for a few seconds. Still, West's comment reached much of the United States.",
+    "context": "At this point, Fox whispered that there was \"no loss of friendship\". \"I regret to say there is\", Burke replied, \"I have indeed made a great sacrifice; I have done my duty though I have lost my friend. There is something in the detested French constitution that envenoms every thing it touches\". This provoked a reply from Fox, yet he was unable to give his speech for some time since he was overcome with tears and emotion, he appealed to Burke to remember their inalienable friendship, but also repeated his criticisms of Burke and uttered \"unusually bitter sarcasms\". This only aggravated the rupture between the two men. Burke demonstrated his separation from the party on 5 June 1791 by writing to Fitzwilliam, declining money from him.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c00742",
-    "retrieval_score": 0.4627823233604431
+    "context_id": "c10072",
+    "retrieval_score": 0.3898971676826477
   },
   {
     "question": "In what year was Gelug granted the right to conduct the New Year's prayer?",
@@ -1631,29 +1631,29 @@
   {
     "question": "kjhgfdsa mnbvcxz",
     "answer": "",
-    "context": "KU is home to the Robert J. Dole Institute of Politics, the Beach Center on Disability, Lied Center of Kansas and radio stations KJHK, 90.7 FM, and KANU, 91.5 FM. The university is host to several museums including the University of Kansas Natural History Museum and the Spencer Museum of Art. The libraries of the University include the Watson Library, Spencer Research Library, and Anschutz Library, which commemorates the businessman Philip Anschutz, an alumnus of the University.",
+    "context": "The university houses the following public broadcasting stations: KJHK, a student-run campus radio station, KUJH-LP, an independent station that primarily broadcasts public affairs programs, and KANU, the NPR-affiliated radio station. Kansas Public Radio station KANU was one of the first public radio stations in the nation. KJHK, the campus radio has roots back to 1952 and is completely run by students.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c03329",
-    "retrieval_score": 0.36452269554138184
+    "context_id": "c03355",
+    "retrieval_score": 0.3513476252555847
   },
   {
     "question": "Which company released ChatGPT in November 2022?",
     "answer": "OpenAI",
-    "context": "After forming partnerships with multinational corporations such as Sprint, ITT and Telenor, these firms now offer the cheapest and clearest phone calls in Africa. These Somali telecommunication companies also provide services to every city, town and hamlet in Somalia. There are presently around 25 mainlines per 1,000 persons, and the local availability of telephone lines (tele-density) is higher than in neighboring countries; three times greater than in adjacent Ethiopia. Prominent Somali telecommunications companies include Somtel Network, Golis Telecom Group, Hormuud Telecom, Somafone, Nationlink, Netco, Telcom and Somali Telecom Group. Hormuud Telecom alone grosses about $40 million a year. Despite their rivalry, several of these companies signed an interconnectivity deal in 2005 that allows them to set prices, maintain and expand their networks, and ensure that competition does not get out of control.",
+    "context": "In December 2012, Hormuud Telecom launched its Tri-Band 3G service for internet and mobile clients. The first of its kind in the country, this third generation mobile telecommunications technology offers users a faster and more secure connection.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c02836",
-    "retrieval_score": 0.398211270570755
+    "context_id": "c02857",
+    "retrieval_score": 0.3821321725845337
   },
   {
     "question": "What international ocean agreement was adopted by the United Nations in 2023?",
     "answer": "High Seas Treaty",
-    "context": "One month later, the proposed European Treaty was rejected not only by supporters of the EDC but also by western opponents of the European Defense Community (like French Gaullist leader Palewski) who perceived it as \"unacceptable in its present form because it excludes the USA from participation in the collective security system in Europe\". The Soviets then decided to make a new proposal to the governments of the USA, UK and France stating to accept the participation of the USA in the proposed General European Agreement. And considering that another argument deployed against the Soviet proposal was that it was perceived by western powers as \"directed against the North Atlantic Pact and its liquidation\", the Soviets decided to declare their \"readiness to examine jointly with other interested parties the question of the participation of the USSR in the North Atlantic bloc\", specifying that \"the admittance of the USA into the General European Agreement should not be conditional on the three western powers agreeing to the USSR joining the North Atlantic Pact\".",
+    "context": "The UN ultimately created a Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies, which was signed by the United States, USSR, and the United Kingdom on January 27, 1967 and went into force the following October 10.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c02003",
-    "retrieval_score": 0.5550130605697632
+    "context_id": "c02728",
+    "retrieval_score": 0.5509815216064453
   },
   {
     "question": "During what period did Sindh's \"black power\" movement take place?",
@@ -1676,20 +1676,20 @@
   {
     "question": "Who became prime minister after the 2024 United Kingdom general election?",
     "answer": "Keir Starmer",
-    "context": "In February 1974, the British Prime Minister, Edward Heath, advised the Queen to call a general election in the middle of her tour of the Austronesian Pacific Rim, requiring her to fly back to Britain. The election resulted in a hung parliament; Heath's Conservatives were not the largest party, but could stay in office if they formed a coalition with the Liberals. Heath only resigned when discussions on forming a coalition foundered, after which the Queen asked the Leader of the Opposition, Labour's Harold Wilson, to form a government.",
+    "context": "On election day (6 May 2010), The Sun urged its readers to vote for David Cameron's \"modern and positive\" Conservatives in order to save Britain from \"disaster\" which the paper thought the country would face if the Labour government was re-elected. The election ended in the first hung parliament after an election for 36 years, with the Tories gaining the most seats and votes but being 20 seats short of an overall majority. They finally came to power on 11 May when Gordon Brown stepped down as prime minister, paving the way for David Cameron to become prime minister by forming a coalition with the Liberal Democrats.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c07093",
-    "retrieval_score": 0.6228116750717163
+    "context_id": "c09698",
+    "retrieval_score": 0.540880560874939
   },
   {
     "question": "???",
     "answer": "",
-    "context": "Typically, matches are staged between a protagonist (historically an audience favorite, known as a babyface, or \"the good guy\") and an antagonist (historically a villain with arrogance, a tendency to break rules, or other unlikable qualities, called a heel). In recent years, however, antiheroes have also become prominent in professional wrestling. There is also a less common role of a \"tweener\", who is neither fully face nor fully heel yet able to play either role effectively (case in point, Samoa Joe during his first run in TNA from June 2005 to November 2006).",
+    "context": "On August 30, 2015, West was presented with the Michael Jackson Video Vanguard Award at the MTV Video Music Awards. In his acceptance speech, he stated, \"Y'all might be thinking right now, 'I wonder did he smoke something before he came out here?' And the answer is: 'Yes, I rolled up a little something. I knocked the edge off.'\" At the end of his speech, he announced, \"I have decided in 2020 to run for president.\"",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c08684",
-    "retrieval_score": 0.22473379969596863
+    "context_id": "c00753",
+    "retrieval_score": 0.1935071349143982
   },
   {
     "question": "Between what latitudes do mountains generally retain permanent snow?",
@@ -1730,47 +1730,47 @@
   {
     "question": "Continue from there.",
     "answer": "",
-    "context": "For some species of waders, migration success depends on the availability of certain key food resources at stopover points along the migration route. This gives the migrants an opportunity to refuel for the next leg of the voyage. Some examples of important stopover locations are the Bay of Fundy and Delaware Bay.",
+    "context": "The Arctic tern holds the long-distance migration record for birds, travelling between Arctic breeding grounds and the Antarctic each year. Some species of tubenoses (Procellariiformes) such as albatrosses circle the earth, flying over the southern oceans, while others such as Manx shearwaters migrate 14,000 km (8,700 mi) between their northern breeding grounds and the southern ocean. Shorter migrations are common, including altitudinal migrations on mountains such as the Andes and Himalayas.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c05153",
-    "retrieval_score": 0.3053509294986725
+    "context_id": "c05132",
+    "retrieval_score": 0.27895718812942505
   },
   {
     "question": "Yes.",
     "answer": "",
-    "context": "On October 11, 2011, Doug Morris announced that Mel Lewinter had been named Executive Vice President of Label Strategy. Lewinter previously served as chairman and CEO of Universal Motown Republic Group. In January 2012, Dennis Kooker was named President of Global Digital Business and US Sales.",
+    "context": "Having initially announced a new album entitled So Help Me God slated for a 2014 release, in March 2015 West announced that the album would instead be tentatively called SWISH. Later that month, West was awarded an honorary doctorate by the School of the Art Institute of Chicago for his contributions to music, fashion, and popular culture, officially making him an honorary DFA. The next month, West headlined at the Glastonbury Festival in the UK, despite a petition signed by almost 135,000 people against his appearance. At one point, he told the audience: \"You are now watching the greatest living rock star on the planet.\" Media outlets, including social media sites such as Twitter, were sharply divided on his performance. NME stated, \"The decision to book West for the slot has proved controversial since its announcement, and the show itself appeared to polarise both Glastonbury goers and those who tuned in to watch on their TVs.\" The publication added that \"he's letting his music speak for and prove itself.\" The Guardian said that \"his set has a potent ferocity – but there are gaps and stutters, and he cuts a strangely lone figure in front of the vast crowd.\"",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c02103",
-    "retrieval_score": 0.25398868322372437
+    "context_id": "c00723",
+    "retrieval_score": 0.2315361201763153
   },
   {
     "question": "Which artist recorded the 2024 hit Espresso?",
     "answer": "Sabrina Carpenter",
-    "context": "Bon Jovi's third album, Slippery When Wet (1986), mixed hard rock with a pop sensitivity and spent a total of 8 weeks at the top of the Billboard 200 album chart, selling 12 million copies in the US while becoming the first hard rock album to spawn three top 10 singles — two of which reached number one. The album has been credited with widening the audiences for the genre, particularly by appealing to women as well as the traditional male dominated audience, and opening the door to MTV and commercial success for other bands at the end of the decade. The anthemic The Final Countdown (1986) by Swedish group Europe was an international hit, reaching number eight on the US charts while hitting the top 10 in nine other countries. This era also saw more glam-infused American hard rock bands come to the forefront, with both Poison and Cinderella releasing their multi-platinum début albums in 1986. Van Halen released 5150 (1986), their first album with Sammy Hagar on lead vocals, which was number one in the US for three weeks and sold over 6 million copies. By the second half of the decade, hard rock had become the most reliable form of commercial popular music in the United States.",
+    "context": "\"4 Minutes\" was released as the album's lead single and peaked at number three on the Billboard Hot 100. It was Madonna's 37th top-ten hit on the chart—it pushed Madonna past Elvis Presley as the artist with the most top-ten hits. In the UK she retained her record for the most number-one singles for a female artist; \"4 Minutes\" becoming her thirteenth. At the 23rd Japan Gold Disc Awards, Madonna received her fifth Artist of the Year trophy from Recording Industry Association of Japan, the most for any artist. To further promote the album, Madonna embarked on the Sticky & Sweet Tour; her first major venture with Live Nation. With a gross of $280 million, it became the highest-grossing tour by a solo artist then, surpassing the previous record Madonna set with the Confessions Tour; it was later surpassed by Roger Waters' The Wall Live. It was extended to the next year, adding new European dates, and after it ended, the total gross was $408 million.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c06094",
-    "retrieval_score": 0.49420759081840515
+    "context_id": "c09434",
+    "retrieval_score": 0.41499456763267517
   },
   {
     "question": "Around three or four.",
     "answer": "",
-    "context": "According to heraldic sources 1,600 is a total estimated number of all legal ennoblements throughout the history of Kingdom of Poland and Polish-Lithuanian Commonwealth from the 14th century onward (half of which were performed in the final years of the late 18th century).",
+    "context": "Season four premiered on January 18, 2005; this was the first season of the series to be aired in high definition, although the finale of season three was also aired in high definition. The number of those attending the auditions by now had increased to over 100,000 from the 10,000 of the first season. The age limit was raised to 28 in this season, and among those who benefited from this new rule were Constantine Maroulis and Bo Bice, the two rockers of the show.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c04094",
-    "retrieval_score": 0.3621877431869507
+    "context_id": "c00971",
+    "retrieval_score": 0.3459364175796509
   },
   {
     "question": "Who won the men's singles title at the 2024 Wimbledon Championships?",
     "answer": "Carlos Alcaraz",
-    "context": "The annual United States Open Tennis Championships is one of the world's four Grand Slam tennis tournaments and is held at the National Tennis Center in Flushing Meadows-Corona Park, Queens. The New York Marathon is one of the world's largest, and the 2004–2006 events hold the top three places in the marathons with the largest number of finishers, including 37,866 finishers in 2006. The Millrose Games is an annual track and field meet whose featured event is the Wanamaker Mile. Boxing is also a prominent part of the city's sporting scene, with events like the Amateur Boxing Golden Gloves being held at Madison Square Garden each year. The city is also considered the host of the Belmont Stakes, the last, longest and oldest of horse racing's Triple Crown races, held just over the city's border at Belmont Park on the first or second Sunday of June. The city also hosted the 1932 U.S. Open golf tournament and the 1930 and 1939 PGA Championships, and has been host city for both events several times, most notably for nearby Winged Foot Golf Club.",
+    "context": "Tennis player Marcos Baghdatis was ranked 8th in the world, was a finalist at the Australian Open, and reached the Wimbledon semi-final, all in 2006. High jumper Kyriakos Ioannou achieved a jump of 2.35 m at the 11th IAAF World Championships in Athletics in Osaka, Japan, in 2007, winning the bronze medal. He has been ranked third in the world. In motorsports, Tio Ellinas is a successful race car driver, currently racing in the GP3 Series for Marussia Manor Motorsport. There is also mixed martial artist Costas Philippou, who competes in the Ultimate Fighting Championship promotion's middleweight division. Costas holds a 6-3 record in UFC bouts, and recently defeated \"The Monsoon\" Lorenz Larkin with a Knockout in the 1st round.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c00542",
-    "retrieval_score": 0.43394696712493896
+    "context_id": "c15107",
+    "retrieval_score": 0.41724517941474915
   },
   {
     "question": "Who made public the CIA's 2005 budget?",
@@ -1829,20 +1829,20 @@
   {
     "question": "What is the area of the Alexandria Center for Life Science in square meters?",
     "answer": "65,000",
-    "context": "Tyson Research Center is a 2,000-acre (809 ha) field station located west of St. Louis on the Meramec River. Washington University obtained Tyson as surplus property from the federal government in 1963. It is used by the University as a biological field station and research/education center. In 2010 the Living Learning Center was named one of the first two buildings accredited nationwide as a \"living building\" under the Living Building Challenge, opened to serve as a biological research station and classroom for summer students.",
+    "context": "Athens retained its position as the most prestigious seat of higher education, especially in the domains of philosophy and rhetoric, with considerable libraries and philosophical schools. Alexandria had the monumental Museum (i.e. research center) and Library of Alexandria which was estimated to have had 700,000 volumes. The city of Pergamon also had a large library and became a major center of book production. The island of Rhodes had a library and also boasted a famous finishing school for politics and diplomacy. Libraries were also present in Antioch, Pella, and Kos. Cicero was educated in Athens and Mark Antony in Rhodes. Antioch was founded as a metropolis and center of Greek learning which retained its status into the era of Christianity. Seleucia replaced Babylon as the metropolis of the lower Tigris.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c15990",
-    "retrieval_score": 0.42284101247787476
+    "context_id": "c07953",
+    "retrieval_score": 0.3950458765029907
   },
   {
     "question": "What is the UNESCO-recognized portion of the Rhine Gorge named?",
     "answer": "Romantic Rhine",
-    "context": "Between Bingen and Bonn, the Middle Rhine flows through the Rhine Gorge, a formation which was created by erosion. The rate of erosion equaled the uplift in the region, such that the river was left at about its original level while the surrounding lands raised. The gorge is quite deep and is the stretch of the river which is known for its many castles and vineyards. It is a UNESCO World Heritage Site (2002) and known as \"the Romantic Rhine\", with more than 40 castles and fortresses from the Middle Ages and many quaint and lovely country villages.",
+    "context": "The dominant economic sectors in the Middle Rhine area are viniculture and tourism. The Rhine Gorge between Rüdesheim am Rhein and Koblenz is listed as a UNESCO World Heritage Site. Near Sankt Goarshausen, the Rhine flows around the famous rock Lorelei. With its outstanding architectural monuments, the slopes full of vines, settlements crowded on the narrow river banks and scores of castles lined up along the top of the steep slopes, the Middle Rhine Valley can be considered the epitome of the Rhine romanticism.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c19946",
-    "retrieval_score": 0.7505450248718262
+    "context_id": "c19948",
+    "retrieval_score": 0.6683942079544067
   },
   {
     "question": "What practice is followed by the She ethnic minority in Zhejiang?",
@@ -1901,11 +1901,11 @@
   {
     "question": "Based on 2010 data, what was BYU's ranking among universities producing the most startups through campus research?",
     "answer": "No. 3",
-    "context": "For 2016, U.S. News & World Report ranked BYU as tied for 66th for national universities in the United States. A 2013 Quarterly Journal of Economics study of where the nation's top high school students choose to enroll ranked BYU No. 21 in its peer-reviewed study. The Princeton Review has ranked BYU the best value for college in 2007, and its library is consistently ranked in the nation's top ten — No. 1 in 2004 and No. 4 in 2007. BYU is also ranked No. 19 in the U.S. News and World Report's \"Great Schools, Great Prices\" lineup, and No. 12 in lowest student-incurred debt. Due in part to the school's emphasis on undergraduate research, in rankings for 2008-2009, BYU was ranked No. 10 nationally for the number of students who go on to earn PhDs, No. 1 nationally for students who go on to dental school, No. 6 nationally for students who go on to law school, and No. 10 nationally for students who go on to medical school. BYU is designated as a research university with high research activity by the Carnegie Foundation for the Advancement of Teaching.]] Forbes Magazine ranked it as the No. 1 \"Top University to Work For in 2014\" and as the best college in Utah.",
+    "context": "In 2009, the university's Marriott School of Management received a No. 5 ranking by BusinessWeek for its undergraduate programs, and its MBA program was ranked by several sources: No. 22 ranking by BusinessWeek, No. 16 by Forbes, and No. 29 by U.S. News & World Report. Among regional schools the MBA program was ranked No. 1 by The Wall Street Journal's most recent ranking (2007), and it was ranked No. 92 among business schools worldwide in 2009 by Financial Times. For 2009, the university's School of Accountancy, which is housed within the Marriott School, received two No. 3 rankings for its undergraduate program—one by Public Accounting Report and the other by U.S. News & World Report. The same two reporting agencies also ranked the school's MAcc program No. 3 and No. 8 in the nation, respectively. In 2010, an article in the Wall Street Journal listing institutions whose graduates were the top-rated by recruiters ranked BYU No. 11. Using 2010 fiscal year data, the Association of University Technology Managers ranked BYU No. 3 in an evaluation of universities creating the most startup companies through campus research.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c08983",
-    "retrieval_score": 0.6870304346084595
+    "context_id": "c08984",
+    "retrieval_score": 0.6414151191711426
   },
   {
     "question": "What AI tutor did Khan Academy introduce in 2023?",
@@ -1928,11 +1928,11 @@
   {
     "question": "What was Brian May and Roger Taylor's pre-Queen band called?",
     "answer": "Smile",
-    "context": "Brian May and Roger Taylor performed together at several award ceremonies and charity concerts, sharing vocals with various guest singers. During this time, they were billed as Queen + followed by the guest singer's name. In 1998, the duo appeared at Luciano Pavarotti's benefit concert with May performing \"Too Much Love Will Kill You\" with Pavarotti, later playing \"Radio Ga Ga\", \"We Will Rock You\", and \"We Are the Champions\" with Zucchero. They again attended and performed at Pavarotti's benefit concert in Modena, Italy in May 2003. Several of the guest singers recorded new versions of Queen's hits under the Queen + name, such as Robbie Williams providing vocals for \"We Are the Champions\" for the soundtrack of A Knight's Tale (2001).",
+    "context": "Before forming Queen, Brian May and Roger Taylor had played together in a band named Smile. Freddie Mercury (then known by his birth name of Farrokh \"Freddie\" Bulsara) was a fan of Smile and encouraged them to experiment with more elaborate stage and recording techniques. Mercury joined the band in 1970, suggested \"Queen\" as a new band name, and adopted his familiar stage name. John Deacon was recruited prior to recording their eponymous debut album in 1973. Queen first charted in the UK with their second album, Queen II, in 1974, but it was the release of Sheer Heart Attack later that year and A Night at the Opera in 1975 which brought them international success. The latter featured \"Bohemian Rhapsody\", which stayed at number one in the UK for nine weeks and popularised the music video. Their 1977 album, News of the World, contained \"We Will Rock You\" and \"We Are the Champions\", which have become anthems at sporting events. By the early 1980s, Queen were one of the biggest stadium rock bands in the world. Their performance at 1985's Live Aid is ranked among the greatest in rock history by various music publications, with a 2005 industry poll ranking it the best. In 1991, Mercury died of bronchopneumonia, a complication of AIDS, and Deacon retired in 1997. Since then, May and Taylor have occasionally performed together, including with Paul Rodgers (2004–09) and with Adam Lambert (since 2011). In November 2014, Queen released a new album, Queen Forever, featuring vocals from the late Mercury.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c09139",
-    "retrieval_score": 0.6885350942611694
+    "context_id": "c09106",
+    "retrieval_score": 0.6414536237716675
   },
   {
     "question": "Who was the first to sell one million copies in CD format?",
@@ -1964,11 +1964,11 @@
   {
     "question": "Who was awarded the inaugural Nobel Prize in Physics?",
     "answer": "Wilhelm Conrad Röntgen",
-    "context": "Many Nobel prizes have been awarded to Swiss scientists, for example to the world-famous physicist Albert Einstein in the field of physics who developed his Special relativity while working in Bern. More recently Vladimir Prelog, Heinrich Rohrer, Richard Ernst, Edmond Fischer, Rolf Zinkernagel and Kurt Wüthrich received Nobel prizes in the sciences. In total, 113 Nobel Prize winners in all fields stand in relation to Switzerland[note 11] and the Nobel Peace Prize has been awarded nine times to organisations residing in Switzerland.",
+    "context": "The work of David Hilbert and Max Planck was crucial to the foundation of modern physics, which Werner Heisenberg and Erwin Schrödinger developed further. They were preceded by such key physicists as Hermann von Helmholtz, Joseph von Fraunhofer, and Gabriel Daniel Fahrenheit, among others. Wilhelm Conrad Röntgen discovered X-rays, an accomplishment that made him the first winner of the Nobel Prize in Physics in 1901. The Walhalla temple for \"laudable and distinguished Germans\", features a number of scientists, and is located east of Regensburg, in Bavaria.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c10254",
-    "retrieval_score": 0.6682337522506714
+    "context_id": "c08933",
+    "retrieval_score": 0.5588666200637817
   },
   {
     "question": "To which area of the brain do reticular neurons send signals?",
@@ -1982,11 +1982,11 @@
   {
     "question": "When did the Infectious Diseases Society of America state that new antibiotic production was failing to match the growth of resistance?",
     "answer": "2013",
-    "context": "A Federal Trade Commission report issued in 1958 attempted to quantify the effect of antibiotic development on American public health. The report found that over the period 1946-1955, there was a 42% drop in the incidence of diseases for which antibiotics were effective and only a 20% drop in those for which antibiotics were not effective. The report concluded that \"it appears that the use of antibiotics, early diagnosis, and other factors have limited the epidemic spread and thus the number of these diseases which have occurred\". The study further examined mortality rates for eight common diseases for which antibiotics offered effective therapy (syphilis, tuberculosis, dysentery, scarlet fever, whooping cough, meningococcal infections, and pneumonia), and found a 56% decline over the same period. Notable among these was a 75% decline in deaths due to tuberculosis.",
+    "context": "The emergence of antibiotic resistance has prompted restrictions on their use in the UK in 1970 (Swann report 1969), and the EU has banned the use of antibiotics as growth-promotional agents since 2003. Moreover, several organizations (e.g., The American Society for Microbiology (ASM), American Public Health Association (APHA) and the American Medical Association (AMA)) have called for restrictions on antibiotic use in food animal production and an end to all nontherapeutic uses.[citation needed] However, commonly there are delays in regulatory and legislative actions to limit the use of antibiotics, attributable partly to resistance against such regulation by industries using or selling antibiotics, and to the time required for research to test causal links between their use and resistance to them. Two federal bills (S.742 and H.R. 2562) aimed at phasing out nontherapeutic use of antibiotics in US food animals were proposed, but have not passed. These bills were endorsed by public health and medical organizations, including the American Holistic Nurses' Association, the American Medical Association, and the American Public Health Association (APHA).",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c07607",
-    "retrieval_score": 0.7009590864181519
+    "context_id": "c16826",
+    "retrieval_score": 0.6073596477508545
   },
   {
     "question": "Daniel Elazar of the Jerusalem Center for Public Affairs estimated that Sephardim comprised what percentage of world Jewry at the end of the 11th century?",
@@ -2000,11 +2000,11 @@
   {
     "question": "When did passage of the Trade Disputes Act occur?",
     "answer": "1913",
-    "context": "At this time, Britain and France became bitter rivals. Frequent skirmishes between them took place for control of colonial possessions. In 1742, fearing the monetary consequences of a war, the British government agreed to extend the deadline for the licensed exclusive trade by the company in India until 1783, in return for a further loan of £1 million. Between 1756 and 1763, the Seven Years' War diverted the state's attention towards consolidation and defence of its territorial possessions in Europe and its colonies in North America.",
+    "context": "The 1910 election saw 42 Labour MPs elected to the House of Commons, a significant victory since, a year before the election, the House of Lords had passed the Osborne judgment ruling that Trades Unions in the United Kingdom could no longer donate money to fund the election campaigns and wages of Labour MPs. The governing Liberals were unwilling to repeal this judicial decision with primary legislation. The height of Liberal compromise was to introduce a wage for Members of Parliament to remove the need to involve the Trade Unions. By 1913, faced with the opposition of the largest Trades Unions, the Liberal government passed the Trade Disputes Act to allow Trade Unions to fund Labour MPs once more.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c08610",
-    "retrieval_score": 0.5381083488464355
+    "context_id": "c13197",
+    "retrieval_score": 0.44780707359313965
   },
   {
     "question": "Which Sicilian cathedral provided the first display of pointed-arch use?",
@@ -2045,11 +2045,11 @@
   {
     "question": "Who won the 2024 Nobel Prize in Literature?",
     "answer": "Han Kang",
-    "context": "Many Nobel prizes have been awarded to Swiss scientists, for example to the world-famous physicist Albert Einstein in the field of physics who developed his Special relativity while working in Bern. More recently Vladimir Prelog, Heinrich Rohrer, Richard Ernst, Edmond Fischer, Rolf Zinkernagel and Kurt Wüthrich received Nobel prizes in the sciences. In total, 113 Nobel Prize winners in all fields stand in relation to Switzerland[note 11] and the Nobel Peace Prize has been awarded nine times to organisations residing in Switzerland.",
+    "context": "In the 20th century, the Paris literary community was dominated by Colette, André Gide, François Mauriac, André Malraux, Albert Camus, and, after World War II, by Simone de Beauvoir and Jean-Paul Sartre; Between the wars it was the home of many important expatriate writers, including Ernest Hemingway, Samuel Beckett, and, in the 1970s, Milan Kundera. The winner of the 2014 Nobel Prize in Literature, Patrick Modiano–who lives in Paris–, based most of his literary work on the depiction of the city during World War II and the 1960s-1970s.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c10254",
-    "retrieval_score": 0.5531572699546814
+    "context_id": "c13626",
+    "retrieval_score": 0.5512308478355408
   },
   {
     "question": "Which country won the 2023 Cricket World Cup?",
@@ -2108,20 +2108,20 @@
   {
     "question": "What word describes the sense of energy or enervation produced by an emotional experience?",
     "answer": "arousal",
-    "context": "Emotion, in everyday speech, is any relatively brief conscious experience characterized by intense mental activity and a high degree of pleasure or displeasure. Scientific discourse has drifted to other meanings and there is no consensus on a definition. Emotion is often intertwined with mood, temperament, personality, disposition, and motivation. In some theories, cognition is an important aspect of emotion. Those acting primarily on emotion may seem as if they are not thinking, but mental processes are still essential, particularly in the interpretation of events. For example, the realization of danger and subsequent arousal of the nervous system (e.g. rapid heartbeat and breathing, sweating, muscle tension) is integral to the experience of fear. Other theories, however, claim that emotion is separate from and can precede cognition.",
+    "context": "Through the use of multidimensional scaling, psychologists can map out similar emotional experiences, which allows a visual depiction of the \"emotional distance\" between experiences. A further step can be taken by looking at the map's dimensions of the emotional experiences. The emotional experiences are divided into two dimensions known as valence (how negative or positive the experience feels) and arousal (how energized or enervated the experience feels). These two dimensions can be depicted on a 2D coordinate map. This two-dimensional map was theorized to capture one important component of emotion called core affect. Core affect is not the only component to emotion, but gives the emotion its hedonic and felt energy.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c05829",
-    "retrieval_score": 0.589523434638977
+    "context_id": "c05844",
+    "retrieval_score": 0.5726257562637329
   },
   {
     "question": "What is considered the earliest mechanical analog computer?",
     "answer": "The Antikythera mechanism",
-    "context": "Mechanical analog computers started appearing in the first century and were later used in the medieval era for astronomical calculations. In World War II, mechanical analog computers were used for specialized military applications such as calculating torpedo aiming. During this time the first electronic digital computers were developed. Originally they were the size of a large room, consuming as much power as several hundred modern personal computers (PCs).",
+    "context": "The Antikythera mechanism is believed to be the earliest mechanical analog \"computer\", according to Derek J. de Solla Price. It was designed to calculate astronomical positions. It was discovered in 1901 in the Antikythera wreck off the Greek island of Antikythera, between Kythera and Crete, and has been dated to circa 100 BC. Devices of a level of complexity comparable to that of the Antikythera mechanism would not reappear until a thousand years later.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c04885",
-    "retrieval_score": 0.783865749835968
+    "context_id": "c04890",
+    "retrieval_score": 0.7336150407791138
   },
   {
     "question": "On what date was part of Eastchester annexed by New York City?",
@@ -2171,20 +2171,20 @@
   {
     "question": "Which of the following?",
     "answer": "",
-    "context": "The complete list of ten precepts may be observed by laypeople for short periods. For the complete list, the seventh precept is partitioned into two, and a tenth added:",
+    "context": "In the eight precepts, the third precept on sexual misconduct is made more strict, and becomes a precept of celibacy. The three additional precepts are:",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c00841",
-    "retrieval_score": 0.2921171188354492
+    "context_id": "c00840",
+    "retrieval_score": 0.28325188159942627
   },
   {
     "question": "What is based at Yeovilton?",
     "answer": "The Royal Naval Air Station in Yeovilton, is one of Britain's two active Fleet Air Arm bases and is home to the Royal Navy's Lynx helicopters",
-    "context": "Somerset is an important supplier of defence equipment and technology. A Royal Ordnance Factory, ROF Bridgwater was built at the start of the Second World War, between the villages of Puriton and Woolavington, to manufacture explosives. The site was decommissioned and closed in July 2008. Templecombe has Thales Underwater Systems, and Taunton presently has the United Kingdom Hydrographic Office and Avimo, which became part of Thales Optics. It has been announced twice, in 2006 and 2007, that manufacturing is to end at Thales Optics' Taunton site, but the trade unions and Taunton Deane District Council are working to reverse or mitigate these decisions. Other high-technology companies include the optics company Gooch and Housego, at Ilminster. There are Ministry of Defence offices in Bath, and Norton Fitzwarren is the home of 40 Commando Royal Marines. The Royal Naval Air Station in Yeovilton, is one of Britain's two active Fleet Air Arm bases and is home to the Royal Navy's Lynx helicopters and the Royal Marines Commando Westland Sea Kings. Around 1,675 service and 2,000 civilian personnel are stationed at Yeovilton and key activities include training of aircrew and engineers and the Royal Navy's Fighter Controllers and surface-based aircraft controllers.",
+    "context": "Bath Rugby play at the Recreation Ground in Bath, and the Somerset County Cricket Club are based at the County Ground in Taunton. The county gained its first Football League club in 2003, when Yeovil Town won promotion to Division Three as Football Conference champions. They had achieved numerous FA Cup victories over football League sides in the past 50 years, and since joining the elite they have won promotion again—as League Two champions in 2005. They came close to yet another promotion in 2007, when they reached the League One playoff final, but lost to Blackpool at the newly reopened Wembley Stadium. Yeovil achieved promotion to the Championship in 2013 after beating Brentford in the playoff final. Horse racing courses are at Taunton and Wincanton.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c09751",
-    "retrieval_score": 0.6281391978263855
+    "context_id": "c09766",
+    "retrieval_score": 0.3940470218658447
   },
   {
     "question": "At which university was Europe's first botanical garden established?",
@@ -2225,20 +2225,20 @@
   {
     "question": "Which work by von Neumann came out in 1944?",
     "answer": "Theory of Games and Economic Behavior",
-    "context": "Von Neumann's mathematical analysis of the structure of self-replication preceded the discovery of the structure of DNA. In a short list of facts about his life he submitted to the National Academy of Sciences, he stated \"The part of my work I consider most essential is that on quantum mechanics, which developed in Göttingen in 1926, and subsequently in Berlin in 1927–1929. Also, my work on various forms of operator theory, Berlin 1930 and Princeton 1935–1939; on the ergodic theorem, Princeton, 1931–1932.\"",
+    "context": "Von Neumann was a founding figure in computing. Donald Knuth cites von Neumann as the inventor, in 1945, of the merge sort algorithm, in which the first and second halves of an array are each sorted recursively and then merged. Von Neumann wrote the sorting program for the EDVAC in ink, being 23 pages long; traces can still be seen on the first page of the phrase \"TOP SECRET\", which was written in pencil and later erased. He also worked on the philosophy of artificial intelligence with Alan Turing when the latter visited Princeton in the 1930s.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c12769",
-    "retrieval_score": 0.6199952363967896
+    "context_id": "c12818",
+    "retrieval_score": 0.6193385124206543
   },
   {
     "question": "What AI video-generation model did OpenAI announce in 2024?",
     "answer": "Sora",
-    "context": "In 2006, IBM launched Secure Blue, encryption hardware that can be built into microprocessors. A year later, IBM unveiled Project Big Green, a re-direction of $1 billion per year across its businesses to increase energy efficiency. On November 2008, IBM’s CEO, Sam Palmisano, during a speech at the Council on Foreign Relations, outlined a new agenda for building a Smarter Planet. On March 1, 2011, IBM announced the Smarter Computing framework to support Smarter Planet. On Aug 18, 2011, as part of its effort in cognitive computing, IBM has produced chips that imitate neurons and synapses. These microprocessors do not use von Neumann architecture, and they consume less memory and power.",
+    "context": "YouTube offered the public a beta test of the site in May 2005. The first video to reach one million views was a Nike advertisement featuring Ronaldinho in September 2005. Following a $3.5 million investment from Sequoia Capital in November, the site launched officially on December 15, 2005, by which time the site was receiving 8 million views a day. The site grew rapidly, and in July 2006 the company announced that more than 65,000 new videos were being uploaded every day, and that the site was receiving 100 million video views per day. According to data published by market research company comScore, YouTube is the dominant provider of online video in the United States, with a market share of around 43% and more than 14 billion views of videos in May 2010.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c14170",
-    "retrieval_score": 0.373140811920166
+    "context_id": "c17819",
+    "retrieval_score": 0.36659902334213257
   },
   {
     "question": "Which was the first compact Mac to include both a 20 MB internal hard drive and an expansion slot?",
@@ -2288,11 +2288,11 @@
   {
     "question": "Was my last question clear?",
     "answer": "",
-    "context": "After losing the 1970 general election, Labour returned to opposition, but retained Harold Wilson as Leader. Heath's government soon ran into trouble over Northern Ireland and a dispute with miners in 1973 which led to the \"three-day week\". The 1970s proved a difficult time to be in government for both the Conservatives and Labour due to the 1973 oil crisis which caused high inflation and a global recession. The Labour Party was returned to power again under Wilson a few weeks after the February 1974 general election, forming a minority government with the support of the Ulster Unionists. The Conservatives were unable to form a government alone as they had fewer seats despite receiving more votes numerically. It was the first general election since 1924 in which both main parties had received less than 40% of the popular vote and the first of six successive general elections in which Labour failed to reach 40% of the popular vote. In a bid to gain a majority, a second election was soon called for October 1974 in which Labour, still with Harold Wilson as leader, won a majority of three, gaining just 18 seats taking its total to 319.",
+    "context": "The Qing dynasty (Chinese: 清朝; pinyin: Qīng Cháo; Wade–Giles: Ch'ing Ch'ao; IPA: [tɕʰíŋ tʂʰɑ̌ʊ̯]), officially the Great Qing (Chinese: 大清; pinyin: Dà Qīng), also called the Empire of the Great Qing, or the Manchu dynasty, was the last imperial dynasty of China, ruling from 1644 to 1912 with a brief, abortive restoration in 1917. It was preceded by the Ming dynasty and succeeded by the Republic of China. The Qing multi-cultural empire lasted almost three centuries and formed the territorial base for the modern Chinese state.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c13218",
-    "retrieval_score": 0.25661876797676086
+    "context_id": "c17396",
+    "retrieval_score": 0.2376221865415573
   },
   {
     "question": "In which Armenian city does Russia maintain a military base?",
@@ -2324,11 +2324,11 @@
   {
     "question": "How many teams competed in the 2026 FIFA World Cup?",
     "answer": "48",
-    "context": "The number of entrants has increased greatly in recent years. In the 2004–05 season, 660 clubs entered the competition, beating the long-standing record of 656 from the 1921–22 season. In 2005–06 this increased to 674 entrants, in 2006–07 to 687, in 2007–08 to 731 clubs, and for the 2008–09 and 2009–10 competitions it reached 762. The number has varied slightly but remained roughly stable since then, with 759 clubs participating in 2010–11, a record 763 in 2011–12, 758 for 2012–13, 737 for 2013–14 and 736 for 2014–15. By comparison, the other major English domestic cup, the League Cup, involves only the 92 members of the Premier League and Football League.",
+    "context": "After the World Cup, the most important international football competitions are the continental championships, which are organised by each continental confederation and contested between national teams. These are the European Championship (UEFA), the Copa América (CONMEBOL), African Cup of Nations (CAF), the Asian Cup (AFC), the CONCACAF Gold Cup (CONCACAF) and the OFC Nations Cup (OFC). The FIFA Confederations Cup is contested by the winners of all six continental championships, the current FIFA World Cup champions and the country which is hosting the Confederations Cup. This is generally regarded as a warm-up tournament for the upcoming FIFA World Cup and does not carry the same prestige as the World Cup itself. The most prestigious competitions in club football are the respective continental championships, which are generally contested between national champions, for example the UEFA Champions League in Europe and the Copa Libertadores in South America. The winners of each continental competition contest the FIFA Club World Cup.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c11033",
-    "retrieval_score": 0.45941686630249023
+    "context_id": "c16717",
+    "retrieval_score": 0.407742977142334
   },
   {
     "question": "Which country became NATO's 31st member in 2023?",
@@ -2342,20 +2342,20 @@
   {
     "question": "What colour is the mug on my desk?",
     "answer": "",
-    "context": "Green is the color for green parties, Islamist parties, Nordic agrarian parties and Irish republican parties. Orange is sometimes a color of nationalism, such as in the Netherlands, in Israel with the Orange Camp or with Ulster Loyalists in Northern Ireland; it is also a color of reform such as in Ukraine. In the past, Purple was considered the color of royalty (like white), but today it is sometimes used for feminist parties. White also is associated with nationalism. \"Purple Party\" is also used as an academic hypothetical of an undefined party, as a Centrist party in the United States (because purple is created from mixing the main parties' colors of red and blue) and as a highly idealistic \"peace and love\" party—in a similar vein to a Green Party, perhaps. Black is generally associated with fascist parties, going back to Benito Mussolini's blackshirts, but also with Anarchism. Similarly, brown is sometimes associated with Nazism, going back to the Nazi Party's tan-uniformed storm troopers.",
+    "context": "Red is the color at the end of the spectrum of visible light next to orange and opposite violet. Red color has a predominant light wavelength of roughly 620–740 nanometres. Red is one of the additive primary colors of visible light, along with green and blue, which in Red Green Blue (RGB) color systems are combined to create all the colors on a computer monitor or television screen. Red is also one of the subtractive primary colors, along with yellow and blue, of the RYB color space and traditional color wheel used by painters and artists.",
     "has_answer": false,
     "has_context": false,
-    "context_id": "c11740",
-    "retrieval_score": 0.43003422021865845
+    "context_id": "c17533",
+    "retrieval_score": 0.4213505983352661
   },
   {
     "question": "Whose writing contains the earliest known use of 'Armenians'?",
     "answer": "Hecataeus of Miletus",
-    "context": "Armenian literature dates back to 400 AD, when Mesrop Mashtots first invented the Armenian alphabet. This period of time is often viewed as the Golden Age of Armenian literature. Early Armenian literature was written by the \"father of Armenian history\", Moses of Chorene, who authored The History of Armenia. The book covers the time-frame from the formation of the Armenian people to the fifth century AD. The nineteenth century beheld a great literary movement that was to give rise to modern Armenian literature. This period of time, during which Armenian culture flourished, is known as the Revival period (Zartonki sherchan). The Revivalist authors of Constantinople and Tiflis, almost identical to the Romanticists of Europe, were interested in encouraging Armenian nationalism. Most of them adopted the newly created Eastern or Western variants of the Armenian language depending on the targeted audience, and preferred them over classical Armenian (grabar). This period ended after the Hamidian massacres, when Armenians experienced turbulent times. As Armenian history of the 1920s and of the Genocide came to be more openly discussed, writers like Paruyr Sevak, Gevork Emin, Silva Kaputikyan and Hovhannes Shiraz began a new era of literature.",
+    "context": "Historically, the name Armenian has come to internationally designate this group of people. It was first used by neighbouring countries of ancient Armenia. The earliest attestations of the exonym Armenia date around the 6th century BC. In his trilingual Behistun Inscription dated to 517 BC, Darius I the Great of Persia refers to Urashtu (in Babylonian) as Armina (in Old Persian; Armina (    ) and Harminuya (in Elamite). In Greek, Αρμένιοι \"Armenians\" is attested from about the same time, perhaps the earliest reference being a fragment attributed to Hecataeus of Miletus (476 BC). Xenophon, a Greek general serving in some of the Persian expeditions, describes many aspects of Armenian village life and hospitality in around 401 BC. He relates that the people spoke a language that to his ear sounded like the language of the Persians.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c18066",
-    "retrieval_score": 0.7227059602737427
+    "context_id": "c18051",
+    "retrieval_score": 0.6948807835578918
   },
   {
     "question": "Who founded the Royal School of Mines?",
@@ -2378,11 +2378,11 @@
   {
     "question": "Which city hosted the Eurovision Song Contest 2026?",
     "answer": "Vienna",
-    "context": "Estonia won the Eurovision Song Contest in 2001 with the song \"Everybody\" performed by Tanel Padar and Dave Benton. In 2002, Estonia hosted the event. Maarja-Liis Ilus has competed for Estonia on two occasions (1996 and 1997), while Eda-Ines Etti, Koit Toome and Evelin Samuel owe their popularity partly to the Eurovision Song Contest. Lenna Kuurmaa is a very popular singer in Europe[citation needed], with her band Vanilla Ninja. \"Rändajad\" by Urban Symphony, was the first ever song in Estonian to chart in the UK, Belgium, and Switzerland.",
+    "context": "Greece participated in the Eurovision Song Contest 35 times after its debut at the 1974 Contest. In 2005, Greece won with the song \"My Number One\", performed by Greek-Swedish singer Elena Paparizou. The song received 230 points with 10 sets of 12 points from Belgium, Bulgaria, Hungary, the United Kingdom, Turkey, Albania, Cyprus, Serbia & Montenegro, Sweden and Germany and also became a smash hit in different countries and especially in Greece. The 51st Eurovision Song Contest was held in Athens at the Olympic Indoor Hall of the Athens Olympic Sports Complex in Maroussi, with hosted by Maria Menounos and Sakis Rouvas.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c13297",
-    "retrieval_score": 0.7367687225341797
+    "context_id": "c08541",
+    "retrieval_score": 0.7062580585479736
   },
   {
     "question": "Who won the 2023 Nobel Prize in Economic Sciences?",
@@ -2396,11 +2396,11 @@
   {
     "question": "In what year did Beyoncé first work as a model for Tom Ford?",
     "answer": "2010",
-    "context": "Beyoncé has stated that she is personally inspired by US First Lady Michelle Obama, saying \"She proves you can do it all\" and she has described Oprah Winfrey as \"the definition of inspiration and a strong woman\". She has also discussed how Jay Z is a continuing inspiration to her, both with what she describes as his lyrical genius and in the obstacles he has overcome in his life. Beyoncé has expressed admiration for the artist Jean-Michel Basquiat, posting in a letter \"what I find in the work of Jean-Michel Basquiat, I search for in every day in music... he is lyrical and raw\". In February 2013, Beyoncé said that Madonna inspired her to take control of her own career. She commented: \"I think about Madonna and how she took all of the great things she achieved and started the label and developed other artists. But there are not enough of those women.\".",
+    "context": "In September 2010, Beyoncé made her runway modelling debut at Tom Ford's Spring/Summer 2011 fashion show. She was named \"World's Most Beautiful Woman\" by People and the \"Hottest Female Singer of All Time\" by Complex in 2012. In January 2013, GQ placed her on its cover, featuring her atop its \"100 Sexiest Women of the 21st Century\" list. VH1 listed her at number 1 on its 100 Sexiest Artists list. Several wax figures of Beyoncé are found at Madame Tussauds Wax Museums in major cities around the world, including New York, Washington, D.C., Amsterdam, Bangkok, Hollywood and Sydney.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c00041",
-    "retrieval_score": 0.4879358410835266
+    "context_id": "c00046",
+    "retrieval_score": 0.44777578115463257
   },
   {
     "question": "How much gold was produced in Victoria between 1851 and 1860?",
@@ -2423,29 +2423,29 @@
   {
     "question": "Which two countries were struck by the major earthquakes of 6 February 2023?",
     "answer": "Turkey and Syria",
-    "context": "(The Ms 6.1 earthquake on August 30, 2008 in southern Sichuan was not part of this series because it was caused by a different fault. See 2008 Panzhihua earthquake for details.)",
+    "context": "On Thursday, September 19, 1985, at 7:19 am local time, Mexico City was struck by an earthquake of magnitude 8.1 on the Richter scale. Although this earthquake was not as deadly or destructive as many similar events in Asia and other parts of Latin America, it proved to be a disaster politically for the one-party government. The government was paralyzed by its own bureaucracy and corruption, forcing ordinary citizens to create and direct their own rescue efforts and to reconstruct much of the housing that was lost as well.",
     "has_answer": true,
     "has_context": false,
-    "context_id": "c00365",
-    "retrieval_score": 0.6255587339401245
+    "context_id": "c08752",
+    "retrieval_score": 0.5524337291717529
   },
   {
     "question": "What is regarded as the finest surviving house exemplifying the Georgian period and style?",
     "answer": "Hammond-Harwood House",
-    "context": "Georgian architecture is characterized by its proportion and balance; simple mathematical ratios were used to determine the height of a window in relation to its width or the shape of a room as a double cube. Regularity, as with ashlar (uniformly cut) stonework, was strongly approved, imbuing symmetry and adherence to classical rules: the lack of symmetry, where Georgian additions were added to earlier structures remaining visible, was deeply felt as a flaw, at least before Nash began to introduce it in a variety of styles. Regularity of housefronts along a street was a desirable feature of Georgian town planning. Until the start of the Gothic Revival in the early 19th century, Georgian designs usually lay within the Classical orders of architecture and employed a decorative vocabulary derived from ancient Rome or Greece.",
+    "context": "Georgian architecture is the name given in most English-speaking countries to the set of architectural styles current between 1714 and 1830. It is eponymous for the first four British monarchs of the House of Hanover—George I, George II, George III, and George IV—who reigned in continuous succession from August 1714 to June 1830. The style was revived in the late 19th century in the United States as Colonial Revival architecture and in the early 20th century in Great Britain as Neo-Georgian architecture; in both it is also called Georgian Revival architecture. In America the term \"Georgian\" is generally used to describe all building from the period, regardless of style; in Britain it is generally restricted to buildings that are \"architectural in intention\", and have stylistic characteristics that are typical of the period, though that covers a wide range.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c16726",
-    "retrieval_score": 0.6759042739868164
+    "context_id": "c16720",
+    "retrieval_score": 0.6391138434410095
   },
   {
     "question": "What settlement contains the pub called The Vine?",
     "answer": "Brierley Hill",
-    "context": "It was the pub that first introduced the concept of the bar counter being used to serve the beer. Until that time beer establishments used to bring the beer out to the table or benches, as remains the practice in (for example) beer gardens and other drinking establishments in Germany. A bar might be provided for the manager to do paperwork while keeping an eye on his or her customers, but the casks of ale were kept in a separate taproom. When the first pubs were built, the main room was the public room with a large serving bar copied from the gin houses, the idea being to serve the maximum number of people in the shortest possible time. It became known as the public bar[citation needed]. The other, more private, rooms had no serving bar—they had the beer brought to them from the public bar. There are a number of pubs in the Midlands or the North which still retain this set up but these days the beer is fetched by the customer from the taproom or public bar. One of these is The Vine, known locally as The Bull and Bladder, in Brierley Hill near Birmingham, another the Cock at Broom, Bedfordshire a series of small rooms served drinks and food by waiting staff. In the Manchester district the public bar was known as the \"vault\", other rooms being the lounge and snug as usual elsewhere. By the early 1970s there was a tendency to change to one large drinking room and breweries were eager to invest in interior design and theming.",
+    "context": "A pub /pʌb/, or public house is, despite its name, a private house, but is called a public house because it is licensed to sell alcohol to the general public. It is a drinking establishment in Britain, Ireland, New Zealand, Australia, Canada, Denmark and New England. In many places, especially in villages, a pub can be the focal point of the community. The writings of Samuel Pepys describe the pub as the heart of England.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c02397",
-    "retrieval_score": 0.542912483215332
+    "context_id": "c02360",
+    "retrieval_score": 0.49177441000938416
   },
   {
     "question": "What is meant by wound colonization?",
@@ -2477,11 +2477,11 @@
   {
     "question": "Which former managing director of Goldman Sachs's international division serves as president of the European Central Bank?",
     "answer": "Mario Draghi",
-    "context": "The Executive Board is responsible for the implementation of monetary policy (defined by the Governing Council) and the day-to-day running of the bank. It can issue decisions to national central banks and may also exercise powers delegated to it by the Governing Council. It is composed of the President of the Bank (currently Mario Draghi), the Vice-President (currently Vitor Constâncio) and four other members. They are all appointed for non-renewable terms of eight years. They are appointed \"from among persons of recognised standing and professional experience in monetary or banking matters by common accord of the governments of the Member States at the level of Heads of State or Government, on a recommendation from the Council, after it has consulted the European Parliament and the Governing Council of the ECB\". The Executive Board normally meets every Tuesday.",
+    "context": "The European Central Bank (ECB) is the central bank for the euro and administers monetary policy of the Eurozone, which consists of 19 EU member states and is one of the largest currency areas in the world. It is one of the world's most important central banks and is one of the seven institutions of the European Union (EU) listed in the Treaty on European Union (TEU). The capital stock of the bank is owned by the central banks of all 28 EU member states.[dated info] The Treaty of Amsterdam established the bank in 1998, and it is headquartered in Frankfurt, Germany. As of 2015[update] the President of the ECB is Mario Draghi, former governor of the Bank of Italy, former member of the World Bank, and former managing director of the Goldman Sachs international division (2002–2005). The bank primarily occupied the Eurotower prior to, and during, the construction of the new headquarters.",
     "has_answer": true,
     "has_context": true,
-    "context_id": "c12714",
-    "retrieval_score": 0.6202060580253601
+    "context_id": "c12708",
+    "retrieval_score": 0.59711754322052
   },
   {
     "question": "Which ancient author led later generations to believe that cotton might grow as a tree?",

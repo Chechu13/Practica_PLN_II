@@ -1,5 +1,5 @@
 import torch
-import torch.nn.functional as functional
+from torch.nn import functional
 from transformers import AutoModel, AutoTokenizer
 
 
@@ -90,3 +90,4 @@ class Embedder:
                 )
 
         return torch.cat(outputs)
+    

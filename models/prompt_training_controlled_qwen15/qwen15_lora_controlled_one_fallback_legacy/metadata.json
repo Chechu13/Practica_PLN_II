@@ -1,0 +1,81 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prompt_strategy": "one",
+  "prompt_file": "controlled_one.md",
+  "adapter": "qwen15_lora_controlled_one_fallback_legacy",
+  "seed": 42,
+  "epochs": 3,
+  "learning_rate": 0.0002,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "max_length": 512,
+  "max_target_length": 96,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "retriever": "fallback_legacy",
+  "retrieval_stats": {
+    "fit": {
+      "total": 224,
+      "source_counts": {
+        "original": 158,
+        "local": 30,
+        "web": 36,
+        "none": 0
+      },
+      "source_percentages": {
+        "original": 70.54,
+        "local": 13.39,
+        "web": 16.07,
+        "none": 0.0
+      },
+      "retrieval_type_counts": {
+        "original_context": 158,
+        "local_fallback_after_web_miss": 22,
+        "web": 36,
+        "local": 8
+      },
+      "mean_score": 0.7902925556356256
+    },
+    "test": {
+      "total": 70,
+      "source_counts": {
+        "original": 0,
+        "local": 55,
+        "web": 15,
+        "none": 0
+      },
+      "source_percentages": {
+        "original": 0.0,
+        "local": 78.57,
+        "web": 21.43,
+        "none": 0.0
+      },
+      "retrieval_type_counts": {
+        "local": 45,
+        "web": 15,
+        "local_fallback_after_web_miss": 10
+      },
+      "mean_score": 0.8353280114276068
+    }
+  },
+  "train_size": 224,
+  "dev_size": 56,
+  "test_size": 70,
+  "test_used_for_training": false,
+  "test_metrics": {
+    "exact_match": 57.14,
+    "f1_score": 65.22,
+    "bleu_score": 61.76,
+    "rouge_score": 67.23,
+    "total_evaluated": 70,
+    "decoding": "greedy",
+    "max_new_tokens": 64
+  }
+}

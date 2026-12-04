@@ -1,0 +1,67 @@
+W1202 11:08:30.491000 167320 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Dispositivo: cuda
+Estrategia: zero
+Modelo base: Qwen/Qwen2.5-1.5B-Instruct
+Épocas: 3
+FIT: 224 | DEV: 56 | TEST reservado: 70
+Recuperador: context_legacy
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 5280.76it/s]
+Retrieval context_legacy (fit): 25/66
+Retrieval context_legacy (fit): 50/66
+Retrieval context_legacy (fit): 66/66
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 3955.37it/s]
+Retrieval context_legacy (test): 25/70
+Retrieval context_legacy (test): 50/70
+Retrieval context_legacy (test): 70/70
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Zero-shot: no se incluyen ejemplos.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|#1        | 39/338 [00:00<00:00, 384.19it/s]Loading weights:  23%|##3       | 78/338 [00:00<00:00, 328.11it/s]Loading weights:  37%|###7      | 126/338 [00:00<00:00, 347.00it/s]Loading weights:  49%|####8     | 164/338 [00:00<00:00, 348.90it/s]Loading weights:  59%|#####9    | 200/338 [00:00<00:00, 318.45it/s]Loading weights:  69%|######9   | 234/338 [00:00<00:00, 311.48it/s]Loading weights:  80%|#######9  | 269/338 [00:00<00:00, 297.23it/s]Loading weights:  89%|########8 | 300/338 [00:00<00:00, 289.59it/s]Loading weights: 100%|##########| 338/338 [00:01<00:00, 333.93it/s]
+W1202 11:09:12.326000 167320 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\transformers\modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 2,179,072 || all params: 1,545,893,376 || trainable%: 0.1410
+
+Iniciando fine-tuning...
+Epoch 1/3 | Paso 25/224 | Loss: 0.0801
+Epoch 1/3 | Paso 50/224 | Loss: 0.0274
+Epoch 1/3 | Paso 75/224 | Loss: 7.0467
+Epoch 1/3 | Paso 100/224 | Loss: 0.0497
+Epoch 1/3 | Paso 125/224 | Loss: 0.9877
+Epoch 1/3 | Paso 150/224 | Loss: 0.8748
+Epoch 1/3 | Paso 175/224 | Loss: 0.0671
+Epoch 1/3 | Paso 200/224 | Loss: 0.0726
+Epoch 1/3 | Paso 224/224 | Loss: 1.2690
+Epoch 1 | Loss media: 1.4581
+Epoch 2/3 | Paso 25/224 | Loss: 0.0081
+Epoch 2/3 | Paso 50/224 | Loss: 0.0046
+Epoch 2/3 | Paso 75/224 | Loss: 0.0079
+Epoch 2/3 | Paso 100/224 | Loss: 0.0020
+Epoch 2/3 | Paso 125/224 | Loss: 1.6017
+Epoch 2/3 | Paso 150/224 | Loss: 0.5994
+Epoch 2/3 | Paso 175/224 | Loss: 0.0004
+Epoch 2/3 | Paso 200/224 | Loss: 0.2188
+Epoch 2/3 | Paso 224/224 | Loss: 0.0024
+Epoch 2 | Loss media: 0.3461
+Epoch 3/3 | Paso 25/224 | Loss: 0.0062
+Epoch 3/3 | Paso 50/224 | Loss: 0.0030
+Epoch 3/3 | Paso 75/224 | Loss: 0.0045
+Epoch 3/3 | Paso 100/224 | Loss: 0.0663
+Epoch 3/3 | Paso 125/224 | Loss: 0.0023
+Epoch 3/3 | Paso 150/224 | Loss: 0.0074
+Epoch 3/3 | Paso 175/224 | Loss: 0.0003
+Epoch 3/3 | Paso 200/224 | Loss: 0.0018
+Epoch 3/3 | Paso 224/224 | Loss: 0.0109
+Epoch 3 | Loss media: 0.2289
+Evaluación TEST: 10/70
+Evaluación TEST: 20/70
+Evaluación TEST: 30/70
+Evaluación TEST: 40/70
+Evaluación TEST: 50/70
+Evaluación TEST: 60/70
+Evaluación TEST: 70/70
+Métricas TEST: {"exact_match": 57.14, "f1_score": 63.92, "bleu_score": 61.39, "rouge_score": 65.4, "total_evaluated": 70, "decoding": "greedy", "max_new_tokens": 64}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Adaptador guardado en: C:\Users\chech\Practica_PLN_II\models\prompt_training_controlled_qwen15\qwen15_lora_controlled_zero_context_legacy
+Metadatos guardados en: C:\Users\chech\Practica_PLN_II\models\prompt_training_controlled_qwen15\qwen15_lora_controlled_zero_context_legacy\metadata.json

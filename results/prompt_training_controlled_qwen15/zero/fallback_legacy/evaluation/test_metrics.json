@@ -1,0 +1,9 @@
+{
+  "exact_match": 58.57,
+  "f1_score": 65.88,
+  "bleu_score": 62.97,
+  "rouge_score": 68.02,
+  "total_evaluated": 70,
+  "decoding": "greedy",
+  "max_new_tokens": 64
+}

@@ -1,0 +1,77 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prompt_strategy": "zero",
+  "prompt_file": "controlled_zero.md",
+  "adapter": "qwen15_lora_controlled_zero_context_current",
+  "seed": 42,
+  "epochs": 3,
+  "learning_rate": 0.0002,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "max_length": 512,
+  "max_target_length": 96,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "retriever": "context_current",
+  "retrieval_stats": {
+    "fit": {
+      "total": 224,
+      "source_counts": {
+        "original": 158,
+        "local": 66,
+        "web": 0,
+        "none": 0
+      },
+      "source_percentages": {
+        "original": 70.54,
+        "local": 29.46,
+        "web": 0.0,
+        "none": 0.0
+      },
+      "retrieval_type_counts": {
+        "original_context": 158,
+        "local": 66
+      },
+      "mean_score": 0.42929155040871014
+    },
+    "test": {
+      "total": 70,
+      "source_counts": {
+        "original": 0,
+        "local": 70,
+        "web": 0,
+        "none": 0
+      },
+      "source_percentages": {
+        "original": 0.0,
+        "local": 100.0,
+        "web": 0.0,
+        "none": 0.0
+      },
+      "retrieval_type_counts": {
+        "local": 70
+      },
+      "mean_score": 0.6210407244307654
+    }
+  },
+  "train_size": 224,
+  "dev_size": 56,
+  "test_size": 70,
+  "test_used_for_training": false,
+  "test_metrics": {
+    "exact_match": 58.57,
+    "f1_score": 66.12,
+    "bleu_score": 63.42,
+    "rouge_score": 67.59,
+    "total_evaluated": 70,
+    "decoding": "greedy",
+    "max_new_tokens": 64
+  }
+}

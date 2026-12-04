@@ -34,9 +34,11 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts.experiments.train_qwen_controlled_prompt import DEVICE
 from src.preprocess.preprocess import prepare_dataset
-from src.retrieval.context_retriever import ContextRetriever
-
+#from src.retrieval.context_retriever import ContextRetriever
+from src.retrieval.v2.fallback_retriever import FallbackRetriever
+from src.retrieval.v2.context_retriever import ContextRetriever
 
 MODEL_ID = "Qwen/Qwen3.5-9B"
 SEED = 42
@@ -470,7 +472,15 @@ def main() -> None:
     train_data, test_data = train_test_split(
         dataset, test_size=0.2, random_state=SEED
     )
-    retriever = ContextRetriever(str(INDEX_PATH), device="cuda")
+    
+    retriever = retriever = FallbackRetriever(
+        str(INDEX_PATH),
+        device=DEVICE,
+        threshold=0.60,
+        margin=0.03,
+    )
+    
+    #retriever = ContextRetriever(str(INDEX_PATH), device="cuda")
     train_samples = retrieve_samples(train_data, retriever)
     examples = [] if prompt_name == "zero" else select_examples(train_samples)
     system_prompt = build_system_prompt(prompt_name, examples)

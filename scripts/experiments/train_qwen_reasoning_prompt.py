@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from src.preprocess.preprocess import prepare_dataset
-from src.retrieval.context_retriever import ContextRetriever
+from src.retrieval.v2.context_retriever import ContextRetriever
+from src.retrieval.v2.fallback_retriever import FallbackRetriever
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 SEED = 42
@@ -335,7 +336,15 @@ def main() -> None:
     train_data, test_data = train_test_split(
         dataset, test_size=0.2, random_state=SEED
     )
-    retriever = ContextRetriever(str(INDEX_PATH), device=DEVICE)
+    
+    retriever = retriever = FallbackRetriever(
+    str(INDEX_PATH),
+    device=DEVICE,
+    threshold=0.60,
+    margin=0.03,
+    )
+    
+    #retriever = ContextRetriever(str(INDEX_PATH), device=DEVICE)
     train_samples = retrieve_samples(train_data, retriever)
     examples = (
         [] if condition == "zero_reasoning" else select_examples(train_samples)

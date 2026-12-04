@@ -1,0 +1,672 @@
+{
+  "retriever": "context_legacy",
+  "split": "fit",
+  "policy": "original_first",
+  "index_sha256": "35eb4821d18b42a62c1d34d43986bc73766fa4e9b5ee0a6722c2e861b7c6bdb7",
+  "question_sha256": "d419bba4934b1afd",
+  "questions": [
+    "Is that the one you meant?",
+    "Which railway opened beneath central London in May 2022?",
+    "What text-to-image model was released by Stability AI in 2022?",
+    "!!",
+    "Which country hosted the 2023 BRICS summit?",
+    "Which country approved same-sex marriage in a 2021 referendum?",
+    "Who won Mexico's 2024 presidential election?",
+    "How many books are on the shelf behind me?",
+    "Which city is home to the Merdeka 118 skyscraper?",
+    "???",
+    "Who won the 2024 Nobel Prize in Literature?",
+    "Who told them about the change?",
+    "Fine by me.",
+    "?",
+    "Which toy inspired the 2023 film directed by Greta Gerwig?",
+    "What drug is sold under the brand name Wegovy?",
+    "What was the name of the first aircraft to make a powered flight on another planet?",
+    "Who played Joel in HBO's The Last of Us?",
+    "How many kilometres does a Tuesday cost?",
+    "What international ocean agreement was adopted by the United Nations in 2023?",
+    "Thanks, that's all for now.",
+    "kjhgfdsa mnbvcxz",
+    "Which country overtook China as the world's most populous in 2023?",
+    "Which shoes am I wearing?",
+    "What is Anthropic's AI assistant called?",
+    "Which Dutch museum held a major Vermeer exhibition in 2023?",
+    "What is in my left pocket right now?",
+    "Who won the 2023 Nobel Prize in Economic Sciences?",
+    "What is on my screen right now?",
+    "Which city am I writing from?",
+    "Which bank acquired Credit Suisse in 2023?",
+    "Which city hosted the Eurovision Song Contest 2026?",
+    "How many teams competed in the 2026 FIFA World Cup?",
+    "Where does the smell of the number four live?",
+    "Undo that.",
+    "What is the name of the nuclear fusion facility inaugurated in Japan in 2023?",
+    "wq wq wq",
+    "What AI video-generation model did OpenAI announce in 2024?",
+    "What colour is the mug on my desk?",
+    "What was your previous answer?",
+    "Which organization became a permanent member of the G20 in 2023?",
+    "Which mission returned samples from the far side of the Moon in 2024?",
+    "Actually, never mind.",
+    "Probably not.",
+    "-",
+    "What AI tutor did Khan Academy introduce in 2023?",
+    "Which city became Indonesia's planned new capital?",
+    "Which HBO series about House Targaryen is a prequel to Game of Thrones?",
+    "Was my last question clear?",
+    "When is my birthday?",
+    "No.",
+    "And the other?",
+    "Which artist recorded the 2024 hit Espresso?",
+    "Continue from there.",
+    "Which country became NATO's 31st member in 2023?",
+    "When does the number nine taste like Wednesday?",
+    "Where",
+    "Which Spanish lagoon was granted legal personhood in 2022?",
+    "What was the first malaria vaccine recommended by the WHO?",
+    "What game won Game of the Year at The Game Awards 2024?",
+    "What is my name?",
+    "Who acquired Twitter in October 2022?",
+    "Repeat what you said at the beginning.",
+    "What colour is the year before jealousy?",
+    "What online learning platform was acquired by 2U in 2021?",
+    "Which film won the Palme d'Or at the 2024 Cannes Film Festival?"
+  ],
+  "retrieved_at": "2026-12-02T10:08:50.550178+00:00",
+  "retrievals": [
+    {
+      "context": "After the success of his song \"Jesus Walks\" from the album The College Dropout, West was questioned on his beliefs and said, \"I will say that I'm spiritual. I have accepted Jesus as my Savior. And I will say that I fall short every day.\" More recently, in September 2014, West referred to himself as a Christian during one of his concerts.",
+      "context_id": "c00765",
+      "retrieval_score": 0.2636845111846924,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In the UK, the London, Brighton and South Coast Railway pioneered overhead electrification of its suburban lines in London, London Bridge to Victoria being opened to traffic on 1 December 1909. Victoria to Crystal Palace via Balham and West Norwood opened in May 1911. Peckham Rye to West Norwood opened in June 1912. Further extensions were not made owing to the First World War. Two lines opened in 1925 under the Southern Railway serving Coulsdon North and Sutton railway station. The lines were electrified at 6.7 kV 25 Hz. It was announced in 1926 that all lines were to be converted to DC third rail and the last overhead electric service ran in September 1929.",
+      "context_id": "c15266",
+      "retrieval_score": 0.5972132682800293,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2011 a new, improved version of the Wayback Machine, with an updated interface and fresher index of archived content, was made available for public testing.",
+      "context_id": "c01410",
+      "retrieval_score": 0.39377614855766296,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Having initially announced a new album entitled So Help Me God slated for a 2014 release, in March 2015 West announced that the album would instead be tentatively called SWISH. Later that month, West was awarded an honorary doctorate by the School of the Art Institute of Chicago for his contributions to music, fashion, and popular culture, officially making him an honorary DFA. The next month, West headlined at the Glastonbury Festival in the UK, despite a petition signed by almost 135,000 people against his appearance. At one point, he told the audience: \"You are now watching the greatest living rock star on the planet.\" Media outlets, including social media sites such as Twitter, were sharply divided on his performance. NME stated, \"The decision to book West for the slot has proved controversial since its announcement, and the show itself appeared to polarise both Glastonbury goers and those who tuned in to watch on their TVs.\" The publication added that \"he's letting his music speak for and prove itself.\" The Guardian said that \"his set has a potent ferocity – but there are gaps and stutters, and he cuts a strangely lone figure in front of the vast crowd.\"",
+      "context_id": "c00723",
+      "retrieval_score": 0.2574584484100342,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Following the 2013 emergencies, the Minister of Foreign Affairs Tony de Brum was encouraged by the Obama administration in the United States to turn the crises into an opportunity to promote action against climate change. De Brum demanded new commitment and international leadership to stave off further climate disasters from battering his country and other similarly vulnerable countries. In September 2013, the Marshall Islands hosted the 44th Pacific Islands Forum summit. De Brum proposed a Majuro Declaration for Climate Leadership to galvanize concrete action on climate change.",
+      "context_id": "c04043",
+      "retrieval_score": 0.502439558506012,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The New York metropolitan area is home to a self-identifying gay and bisexual community estimated at 568,903 individuals, the largest in the United States and one of the world's largest. Same-sex marriages in New York were legalized on June 24, 2011 and were authorized to take place beginning 30 days thereafter.",
+      "context_id": "c00497",
+      "retrieval_score": 0.4850272834300995,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The first elected head of government was Cuauhtémoc Cárdenas. Cárdenas resigned in 1999 to run in the 2000 presidential elections and designated Rosario Robles to succeed him, who became the first woman (elected or otherwise) to govern Mexico City. In 2000 Andrés Manuel López Obrador was elected, and resigned in 2005 to run in the 2006 presidential elections, Alejandro Encinas being designated by the Legislative Assembly to finish the term. In 2006, Marcelo Ebrard was elected for the 2006–2012 period.",
+      "context_id": "c08766",
+      "retrieval_score": 0.5634357333183289,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The University of Chicago Library system encompasses six libraries that contain a total of 9.8 million volumes, the 11th most among library systems in the United States. The university's main library is the Regenstein Library, which contains one of the largest collections of print volumes in the United States. The Joe and Rika Mansueto Library, built in 2011, houses a large study space and an automatic book storage and retrieval system. The John Crerar Library contains more than 1.3 million volumes in the biological, medical and physical sciences and collections in general science and the philosophy and history of science, medicine, and technology. The university also operates a number of special libraries, including the D'Angelo Law Library, the Social Service Administration Library, and the Eckhart Library for mathematics and computer science, which closed temporarily for renovation on July 8, 2013. Harper Memorial Library no longer contains any volumes; however it is, in addition to the Regenstein Library, a 24-hour study space on campus.",
+      "context_id": "c19763",
+      "retrieval_score": 0.493683785200119,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "\n Malaysia: The event was held in the capital city, Kuala Lumpur, on April 21. The 16.5 km long-relay began from the historic Independence Square, passed in front of several city landmarks before coming to an end at the iconic Petronas Twin Towers. Among the landmarks the Olympic flame passed next to were the Parliament House, National Mosque, KL Tower and Merdeka Stadium. A team of 1000 personnel from the Malaysian police Special Action Squad guarded the event and escorted the torchbearers. The last time an Olympic torch relay was held in Malaysia was the 1964 Tokyo edition.",
+      "context_id": "c01163",
+      "retrieval_score": 0.7374919652938843,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Typically, matches are staged between a protagonist (historically an audience favorite, known as a babyface, or \"the good guy\") and an antagonist (historically a villain with arrogance, a tendency to break rules, or other unlikable qualities, called a heel). In recent years, however, antiheroes have also become prominent in professional wrestling. There is also a less common role of a \"tweener\", who is neither fully face nor fully heel yet able to play either role effectively (case in point, Samoa Joe during his first run in TNA from June 2005 to November 2006).",
+      "context_id": "c08684",
+      "retrieval_score": 0.22473379969596863,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Many Nobel prizes have been awarded to Swiss scientists, for example to the world-famous physicist Albert Einstein in the field of physics who developed his Special relativity while working in Bern. More recently Vladimir Prelog, Heinrich Rohrer, Richard Ernst, Edmond Fischer, Rolf Zinkernagel and Kurt Wüthrich received Nobel prizes in the sciences. In total, 113 Nobel Prize winners in all fields stand in relation to Switzerland[note 11] and the Nobel Peace Prize has been awarded nine times to organisations residing in Switzerland.",
+      "context_id": "c10254",
+      "retrieval_score": 0.5531572699546814,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Intended torchbearer Lin Hatfield Dodds withdrew from the event, explaining that she wished to express concern about China's human rights record. Foreign Minister Stephen Smith said her decision was \"a very good example of peacefully making a point\".",
+      "context_id": "c01168",
+      "retrieval_score": 0.4359388053417206,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Having initially announced a new album entitled So Help Me God slated for a 2014 release, in March 2015 West announced that the album would instead be tentatively called SWISH. Later that month, West was awarded an honorary doctorate by the School of the Art Institute of Chicago for his contributions to music, fashion, and popular culture, officially making him an honorary DFA. The next month, West headlined at the Glastonbury Festival in the UK, despite a petition signed by almost 135,000 people against his appearance. At one point, he told the audience: \"You are now watching the greatest living rock star on the planet.\" Media outlets, including social media sites such as Twitter, were sharply divided on his performance. NME stated, \"The decision to book West for the slot has proved controversial since its announcement, and the show itself appeared to polarise both Glastonbury goers and those who tuned in to watch on their TVs.\" The publication added that \"he's letting his music speak for and prove itself.\" The Guardian said that \"his set has a potent ferocity – but there are gaps and stutters, and he cuts a strangely lone figure in front of the vast crowd.\"",
+      "context_id": "c00723",
+      "retrieval_score": 0.28188908100128174,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In Surely You're Joking, Mr. Feynman!, he gives advice on the best way to pick up a girl in a hostess bar. At Caltech, he used a nude or topless bar as an office away from his usual office, making sketches or writing physics equations on paper placemats. When the county officials tried to close the place, all visitors except Feynman refused to testify in favor of the bar, fearing that their families or patrons would learn about their visits. Only Feynman accepted, and in court, he affirmed that the bar was a public need, stating that craftsmen, technicians, engineers, common workers, \"and a physics professor\" frequented the establishment. While the bar lost the court case, it was allowed to remain open as a similar case was pending appeal.",
+      "context_id": "c14970",
+      "retrieval_score": 0.19995003938674927,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2000, TCM started the annual Young Composers Film Competition, inviting aspiring composers to participate in a judged competition that offers the winner of each year's competition the opportunity to score a restored, feature-length silent film as a grand prize, mentored by a well-known composer, with the new work subsequently premiering on the network. As of 2006, films that have been rescored include the 1921 Rudolph Valentino film Camille, two Lon Chaney films: 1921's The Ace of Hearts and 1928's Laugh, Clown, Laugh, and Greta Garbo's 1926 film The Temptress.",
+      "context_id": "c11674",
+      "retrieval_score": 0.8847423791885376,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Every major company selling the antipsychotics — Bristol-Myers Squibb, Eli Lilly, Pfizer, AstraZeneca and Johnson & Johnson — has either settled recent government cases, under the False Claims Act, for hundreds of millions of dollars or is currently under investigation for possible health care fraud. Following charges of illegal marketing, two of the settlements set records last year for the largest criminal fines ever imposed on corporations. One involved Eli Lilly's antipsychotic Zyprexa, and the other involved Bextra. In the Bextra case, the government also charged Pfizer with illegally marketing another antipsychotic, Geodon; Pfizer settled that part of the claim for $301 million, without admitting any wrongdoing.",
+      "context_id": "c07625",
+      "retrieval_score": 0.4751884639263153,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 1974, the unmanned AstroFlight Sunrise plane made the first solar flight. On 29 April 1979, the Solar Riser made the first flight in a solar-powered, fully controlled, man carrying flying machine, reaching an altitude of 40 feet (12 m). In 1980, the Gossamer Penguin made the first piloted flights powered solely by photovoltaics. This was quickly followed by the Solar Challenger which crossed the English Channel in July 1981. In 1990 Eric Scott Raymond in 21 hops flew from California to North Carolina using solar power. Developments then turned back to unmanned aerial vehicles (UAV) with the Pathfinder (1997) and subsequent designs, culminating in the Helios which set the altitude record for a non-rocket-propelled aircraft at 29,524 metres (96,864 ft) in 2001. The Zephyr, developed by BAE Systems, is the latest in a line of record-breaking solar aircraft, making a 54-hour flight in 2007, and month-long flights were envisioned by 2010. As of 2015, Solar Impulse, an electric aircraft, is currently circumnavigating the globe. It is a single-seat plane powered by solar cells and capable of taking off under its own power. The designed allows the aircraft to remain airborne for 36 hours.",
+      "context_id": "c00672",
+      "retrieval_score": 0.6426124572753906,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Fox announced on May 11, 2015 that the fifteenth season would be the final season of American Idol; as such, the season is expected to have an additional focus on the program's alumni. Ryan Seacrest returns as host, with Harry Connick Jr., Keith Urban, and Jennifer Lopez all returning for their respective third, fourth, and fifth seasons as judges.",
+      "context_id": "c01008",
+      "retrieval_score": 0.41238850355148315,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In conjunction with the system of months there is a system of weeks. A physical or electronic calendar provides conversion from a given date to the weekday, and shows multiple dates for a given weekday and month. Calculating the day of the week is not very simple, because of the irregularities in the Gregorian system. When the Gregorian calendar was adopted by each country, the weekly cycle continued uninterrupted. For example, in the case of the few countries that adopted the reformed calendar on the date proposed by Gregory XIII for the calendar's adoption, Friday, 15 October 1582, the preceding date was Thursday, 4 October 1582 (Julian calendar).",
+      "context_id": "c06019",
+      "retrieval_score": 0.3960593640804291,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "One month later, the proposed European Treaty was rejected not only by supporters of the EDC but also by western opponents of the European Defense Community (like French Gaullist leader Palewski) who perceived it as \"unacceptable in its present form because it excludes the USA from participation in the collective security system in Europe\". The Soviets then decided to make a new proposal to the governments of the USA, UK and France stating to accept the participation of the USA in the proposed General European Agreement. And considering that another argument deployed against the Soviet proposal was that it was perceived by western powers as \"directed against the North Atlantic Pact and its liquidation\", the Soviets decided to declare their \"readiness to examine jointly with other interested parties the question of the participation of the USSR in the North Atlantic bloc\", specifying that \"the admittance of the USA into the General European Agreement should not be conditional on the three western powers agreeing to the USSR joining the North Atlantic Pact\".",
+      "context_id": "c02003",
+      "retrieval_score": 0.5550130605697632,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "As sound scholar Jonathan Sterne notes, \"An Australian hacker acquired l3enc using a stolen credit card. The hacker then reverse-engineered the software, wrote a new user interface, and redistributed it for free, naming it \"thank you Fraunhofer\"\".",
+      "context_id": "c05271",
+      "retrieval_score": 0.24705655872821808,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "KU is home to the Robert J. Dole Institute of Politics, the Beach Center on Disability, Lied Center of Kansas and radio stations KJHK, 90.7 FM, and KANU, 91.5 FM. The university is host to several museums including the University of Kansas Natural History Museum and the Spencer Museum of Art. The libraries of the University include the Watson Library, Spencer Research Library, and Anschutz Library, which commemorates the businessman Philip Anschutz, an alumnus of the University.",
+      "context_id": "c03329",
+      "retrieval_score": 0.36452269554138184,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "China is the country with the largest population of Buddhists, approximately 244 million or 18.2% of its total population.[web 1] They are mostly followers of Chinese schools of Mahayana, making this the largest body of Buddhist traditions. Mahayana, also practiced in broader East Asia, is followed by over half of world Buddhists.[web 1]",
+      "context_id": "c00894",
+      "retrieval_score": 0.5177102088928223,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In Western societies, skirts, dresses and high-heeled shoes are usually seen as women's clothing, while neckties are usually seen as men's clothing. Trousers were once seen as exclusively male clothing, but are nowadays worn by both genders. Male clothes are often more practical (that is, they can function well under a wide variety of situations), but a wider range of clothing styles are available for females. Males are typically allowed to bare their chests in a greater variety of public places. It is generally acceptable for a woman to wear traditionally male clothing, while the converse is unusual.",
+      "context_id": "c08265",
+      "retrieval_score": 0.4389312267303467,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Anthrozoology (also known as \"human–animal studies\") is the study of interaction between living things. It is a burgeoning interdisciplinary field that overlaps with a number of other disciplines, including anthropology, ethology, medicine, psychology, veterinary medicine and zoology. A major focus of anthrozoologic research is the quantifying of the positive effects of human-animal relationships on either party and the study of their interactions. It includes scholars from a diverse range of fields, including anthropology, sociology, biology, and philosophy.[n 7]",
+      "context_id": "c18710",
+      "retrieval_score": 0.3781718313694,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The palace measures 108 metres (354 ft) by 120 metres (390 ft), is 24 metres (79 ft) high and contains over 77,000 m2 (830,000 sq ft) of floorspace. The floor area is smaller than the Royal Palace of Madrid, the Papal Palace in Rome, the Louvre in Paris, the Hofburg Palace in Vienna, or the Forbidden City. There are 775 rooms, including 19 state rooms, 52 principal bedrooms, 188 staff bedrooms, 92 offices, and 78 bathrooms. The principal rooms are contained on the piano nobile behind the west-facing garden façade at the rear of the palace. The centre of this ornate suite of state rooms is the Music Room, its large bow the dominant feature of the façade. Flanking the Music Room are the Blue and the White Drawing Rooms. At the centre of the suite, serving as a corridor to link the state rooms, is the Picture Gallery, which is top-lit and 55 yards (50 m) long. The Gallery is hung with numerous works including some by Rembrandt, van Dyck, Rubens and Vermeer; other rooms leading from the Picture Gallery are the Throne Room and the Green Drawing Room. The Green Drawing Room serves as a huge anteroom to the Throne Room, and is part of the ceremonial route to the throne from the Guard Room at the top of the Grand Staircase. The Guard Room contains white marble statues of Queen Victoria and Prince Albert, in Roman costume, set in a tribune lined with tapestries. These very formal rooms are used only for ceremonial and official entertaining, but are open to the public every summer.",
+      "context_id": "c08165",
+      "retrieval_score": 0.7342022657394409,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "During regular, day-to-day activities, Somali women usually wear the guntiino, a long stretch of cloth tied over the shoulder and draped around the waist. It is usually made out of alandi, which is a textile common in the Horn region and some parts of North Africa. The garment can be worn in different styles. It can also be made with other fabrics, including white cloth with gold borders. For more formal settings, such as at weddings or religious celebrations like Eid, women wear the dirac. It is a long, light, diaphanous voile dress made of silk, chiffon, taffeta or saree fabric. The gown is worn over a full-length half-slip and a brassiere. Known as the gorgorad, the underskirt is made out of silk and serves as a key part of the overall outfit. The dirac is usually sparkly and very colorful, the most popular styles being those with gilded borders or threads. The fabric is typically acquired from Somali clothing stores in tandem with the gorgorad. In the past, dirac fabric was also frequently purchased from South Asian merchandisers.",
+      "context_id": "c04753",
+      "retrieval_score": 0.2587166428565979,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In economics, notable Nobel Memorial Prize in Economic Sciences winners Milton Friedman, a major advisor to Republican U.S. President Ronald Reagan and Conservative British Prime Minister Margaret Thatcher, George Stigler, Nobel laureate and proponent of regulatory capture theory, Gary Becker, an important contributor to the family economics branch of economics, Herbert A. Simon, responsible for the modern interpretation of the concept of organizational decision-making, Paul Samuelson, the first American to win the Nobel Memorial Prize in Economic Sciences, and Eugene Fama, known for his work on portfolio theory, asset pricing and stock market behaviour, are all graduates. American economist, social theorist, political philosopher, and author Thomas Sowell is also an alumnus.",
+      "context_id": "c19778",
+      "retrieval_score": 0.6518579125404358,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The system displays the What's New screen by default instead of the [Games] menu (or [Video] menu, if a movie was inserted) when starting up. What's New has four sections: \"Our Pick\", \"Recently Played\", latest information and new content available in PlayStation Store. There are four kinds of content the What's New screen displays and links to, on the sections. \"Recently Played\" displays the user's recently played games and online services only, whereas, the other sections can contain website links, links to play videos and access to selected sections of the PlayStation Store.",
+      "context_id": "c12856",
+      "retrieval_score": 0.40832945704460144,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The accomplished and awarded writers (poets, novelists, dramatists, nonfiction writers) who have lived in Tucson include Edward Abbey, Erskine Caldwell, Barbara Kingsolver and David Foster Wallace. Some were associated with the University of Arizona, but many were independent writers who chose to make Tucson their home. The city is particularly active in publishing and presenting contemporary innovative poetry in various ways. Examples are the Chax Press, a publisher of poetry books in trade and book arts editions, and the University of Arizona Poetry Center, which has a sizable poetry library and presents readings, conferences, and workshops.",
+      "context_id": "c16125",
+      "retrieval_score": 0.44229671359062195,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "During their investigation of Noriega, Kerry's staff found reason to believe that the Pakistan-based Bank of Credit and Commerce International (BCCI) had facilitated Noriega's drug trafficking and money laundering. This led to a separate inquiry into BCCI, and as a result, banking regulators shut down BCCI in 1991. In December 1992, Kerry and Senator Hank Brown, a Republican from Colorado, released The BCCI Affair, a report on the BCCI scandal. The report showed that the bank was crooked and was working with terrorists, including Abu Nidal. It blasted the Department of Justice, the Department of the Treasury, the Customs Service, the Federal Reserve Bank, as well as influential lobbyists and the CIA.",
+      "context_id": "c14588",
+      "retrieval_score": 0.501731276512146,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Estonia won the Eurovision Song Contest in 2001 with the song \"Everybody\" performed by Tanel Padar and Dave Benton. In 2002, Estonia hosted the event. Maarja-Liis Ilus has competed for Estonia on two occasions (1996 and 1997), while Eda-Ines Etti, Koit Toome and Evelin Samuel owe their popularity partly to the Eurovision Song Contest. Lenna Kuurmaa is a very popular singer in Europe[citation needed], with her band Vanilla Ninja. \"Rändajad\" by Urban Symphony, was the first ever song in Estonian to chart in the UK, Belgium, and Switzerland.",
+      "context_id": "c13297",
+      "retrieval_score": 1.086768627166748,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The number of entrants has increased greatly in recent years. In the 2004–05 season, 660 clubs entered the competition, beating the long-standing record of 656 from the 1921–22 season. In 2005–06 this increased to 674 entrants, in 2006–07 to 687, in 2007–08 to 731 clubs, and for the 2008–09 and 2009–10 competitions it reached 762. The number has varied slightly but remained roughly stable since then, with 759 clubs participating in 2010–11, a record 763 in 2011–12, 758 for 2012–13, 737 for 2013–14 and 736 for 2014–15. By comparison, the other major English domestic cup, the League Cup, involves only the 92 members of the Premier League and Football League.",
+      "context_id": "c11033",
+      "retrieval_score": 0.45941686630249023,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The plan stated that the following numbers of species of different groups had been recorded from Egypt: algae (1483 species), animals (about 15,000 species of which more than 10,000 were insects), fungi (more than 627 species), monera (319 species), plants (2426 species), protozoans (371 species). For some major groups, for example lichen-forming fungi and nematode worms, the number was not known. Apart from small and well-studied groups like amphibians, birds, fish, mammals and reptiles, the many of those numbers are likely to increase as further species are recorded from Egypt. For the fungi, including lichen-forming species, for example, subsequent work has shown that over 2200 species have been recorded from Egypt, and the final figure of all fungi actually occurring in the country is expected to be much higher.",
+      "context_id": "c17605",
+      "retrieval_score": 0.320484459400177,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Writing about Lee's style and use of humor in a tragic story, scholar Jacqueline Tavernier-Courbin states: \"Laughter ... [exposes] the gangrene under the beautiful surface but also by demeaning it; one can hardly ... be controlled by what one is able to laugh at.\" Scout's precocious observations about her neighbors and behavior inspire National Endowment of the Arts director David Kipen to call her \"hysterically funny\". To address complex issues, however, Tavernier-Courbin notes that Lee uses parody, satire, and irony effectively by using a child's perspective. After Dill promises to marry her, then spends too much time with Jem, Scout reasons the best way to get him to pay attention to her is to beat him up, which she does several times. Scout's first day in school is a satirical treatment of education; her teacher says she must undo the damage Atticus has wrought in teaching her to read and write, and forbids Atticus from teaching her further. Lee treats the most unfunny situations with irony, however, as Jem and Scout try to understand how Maycomb embraces racism and still tries sincerely to remain a decent society. Satire and irony are used to such an extent that Tavernier-Courbin suggests one interpretation for the book's title: Lee is doing the mocking—of education, the justice system, and her own society by using them as subjects of her humorous disapproval.",
+      "context_id": "c00597",
+      "retrieval_score": 0.5151471495628357,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The former ten-year moratorium on the construction of new nuclear power plants was the result of a citizens' initiative voted on in 1990 which had passed with 54.5% Yes vs. 45.5% No votes. Plans for a new nuclear plant in the Canton of Bern have been put on hold after the accident at the Fukushima Daiichi power plant in 2011. The Swiss Federal Office of Energy (SFOE) is the office responsible for all questions relating to energy supply and energy use within the Federal Department of Environment, Transport, Energy and Communications (DETEC). The agency is supporting the 2000-watt society initiative to cut the nation's energy use by more than half by the year 2050.",
+      "context_id": "c10260",
+      "retrieval_score": 0.5213257074356079,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Four major AM radio stations based in or near Ann Arbor are WAAM 1600, a conservative news and talk station; WLBY 1290, a business news and talk station; WDEO 990, Catholic radio; and WTKA 1050, which is primarily a sports station. The city's FM stations include NPR affiliate WUOM 91.7; country station WWWW 102.9; and adult-alternative station WQKL 107.1. Freeform station WCBN-FM 88.3 is a local community radio/college radio station operated by the students of the University of Michigan featuring noncommercial, eclectic music and public-affairs programming. The city is also served by public and commercial radio broadcasters in Ypsilanti, the Lansing/Jackson area, Detroit, Windsor, and Toledo.",
+      "context_id": "c09890",
+      "retrieval_score": 0.4033735990524292,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2006, IBM launched Secure Blue, encryption hardware that can be built into microprocessors. A year later, IBM unveiled Project Big Green, a re-direction of $1 billion per year across its businesses to increase energy efficiency. On November 2008, IBM’s CEO, Sam Palmisano, during a speech at the Council on Foreign Relations, outlined a new agenda for building a Smarter Planet. On March 1, 2011, IBM announced the Smarter Computing framework to support Smarter Planet. On Aug 18, 2011, as part of its effort in cognitive computing, IBM has produced chips that imitate neurons and synapses. These microprocessors do not use von Neumann architecture, and they consume less memory and power.",
+      "context_id": "c14170",
+      "retrieval_score": 0.373140811920166,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Green is the color for green parties, Islamist parties, Nordic agrarian parties and Irish republican parties. Orange is sometimes a color of nationalism, such as in the Netherlands, in Israel with the Orange Camp or with Ulster Loyalists in Northern Ireland; it is also a color of reform such as in Ukraine. In the past, Purple was considered the color of royalty (like white), but today it is sometimes used for feminist parties. White also is associated with nationalism. \"Purple Party\" is also used as an academic hypothetical of an undefined party, as a Centrist party in the United States (because purple is created from mixing the main parties' colors of red and blue) and as a highly idealistic \"peace and love\" party—in a similar vein to a Green Party, perhaps. Black is generally associated with fascist parties, going back to Benito Mussolini's blackshirts, but also with Anarchism. Similarly, brown is sometimes associated with Nazism, going back to the Nazi Party's tan-uniformed storm troopers.",
+      "context_id": "c11740",
+      "retrieval_score": 0.43003422021865845,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "After losing the 1970 general election, Labour returned to opposition, but retained Harold Wilson as Leader. Heath's government soon ran into trouble over Northern Ireland and a dispute with miners in 1973 which led to the \"three-day week\". The 1970s proved a difficult time to be in government for both the Conservatives and Labour due to the 1973 oil crisis which caused high inflation and a global recession. The Labour Party was returned to power again under Wilson a few weeks after the February 1974 general election, forming a minority government with the support of the Ulster Unionists. The Conservatives were unable to form a government alone as they had fewer seats despite receiving more votes numerically. It was the first general election since 1924 in which both main parties had received less than 40% of the popular vote and the first of six successive general elections in which Labour failed to reach 40% of the popular vote. In a bid to gain a majority, a second election was soon called for October 1974 in which Labour, still with Harold Wilson as leader, won a majority of three, gaining just 18 seats taking its total to 319.",
+      "context_id": "c13218",
+      "retrieval_score": 0.3446255922317505,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The victorious great powers also gained an acknowledgement of their status through permanent seats at the League of Nations Council, where they acted as a type of executive body directing the Assembly of the League. However, the Council began with only four permanent members—the United Kingdom, France, Italy, and Japan—because the United States, meant to be the fifth permanent member, left because the US Senate voted on 19 March 1920 against the ratification of the Treaty of Versailles, thus preventing American participation in the League.",
+      "context_id": "c17322",
+      "retrieval_score": 0.48205482959747314,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The American Lunar Module was finally ready for a successful piloted test flight in low Earth orbit on Apollo 9 in March 1969. The next mission, Apollo 10, conducted a \"dress rehearsal\" for the first landing in May 1969, flying the LM in lunar orbit as close as 47,400 feet (14.4 km) above the surface, the point where the powered descent to the surface would begin. With the LM proven to work well, the next step was to attempt the actual landing.",
+      "context_id": "c02737",
+      "retrieval_score": 0.5339146852493286,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Having initially announced a new album entitled So Help Me God slated for a 2014 release, in March 2015 West announced that the album would instead be tentatively called SWISH. Later that month, West was awarded an honorary doctorate by the School of the Art Institute of Chicago for his contributions to music, fashion, and popular culture, officially making him an honorary DFA. The next month, West headlined at the Glastonbury Festival in the UK, despite a petition signed by almost 135,000 people against his appearance. At one point, he told the audience: \"You are now watching the greatest living rock star on the planet.\" Media outlets, including social media sites such as Twitter, were sharply divided on his performance. NME stated, \"The decision to book West for the slot has proved controversial since its announcement, and the show itself appeared to polarise both Glastonbury goers and those who tuned in to watch on their TVs.\" The publication added that \"he's letting his music speak for and prove itself.\" The Guardian said that \"his set has a potent ferocity – but there are gaps and stutters, and he cuts a strangely lone figure in front of the vast crowd.\"",
+      "context_id": "c00723",
+      "retrieval_score": 0.25568240880966187,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Having initially announced a new album entitled So Help Me God slated for a 2014 release, in March 2015 West announced that the album would instead be tentatively called SWISH. Later that month, West was awarded an honorary doctorate by the School of the Art Institute of Chicago for his contributions to music, fashion, and popular culture, officially making him an honorary DFA. The next month, West headlined at the Glastonbury Festival in the UK, despite a petition signed by almost 135,000 people against his appearance. At one point, he told the audience: \"You are now watching the greatest living rock star on the planet.\" Media outlets, including social media sites such as Twitter, were sharply divided on his performance. NME stated, \"The decision to book West for the slot has proved controversial since its announcement, and the show itself appeared to polarise both Glastonbury goers and those who tuned in to watch on their TVs.\" The publication added that \"he's letting his music speak for and prove itself.\" The Guardian said that \"his set has a potent ferocity – but there are gaps and stutters, and he cuts a strangely lone figure in front of the vast crowd.\"",
+      "context_id": "c00723",
+      "retrieval_score": 0.22398823499679565,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2010 there was an attempt to register a 51st State Party with the New Zealand Electoral Commission. The party advocates New Zealand becoming the 51st state of the United States of America. The party's secretary is Paulus Telfer, a former Christchurch mayoral candidate. On February 5, 2010, the party applied to register a logo with the Electoral Commission. The logo – a US flag with 51 stars – was rejected by the Electoral Commission on the grounds that it was likely to cause confusion or mislead electors. As of 2014[update], the party remains unregistered and cannot appear on a ballot.",
+      "context_id": "c15795",
+      "retrieval_score": 0.26478463411331177,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Observing that face-to-face communication of the type that online videos convey has been \"fine-tuned by millions of years of evolution\", TED curator Chris Anderson referred to several YouTube contributors and asserted that \"what Gutenberg did for writing, online video can now do for face-to-face communication\". Anderson asserted that it's not far-fetched to say that online video will dramatically accelerate scientific advance, and that video contributors may be about to launch \"the biggest learning cycle in human history.\" In education, for example, the Khan Academy grew from YouTube video tutoring sessions for founder Salman Khan's cousin into what Forbes'  Michael Noer called \"the largest school in the world\", with technology poised to disrupt how people learn.",
+      "context_id": "c17833",
+      "retrieval_score": 0.5138624310493469,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The first settlement is defined as Paleapolis (Παλεάπολις), the Ancient Greek world for \"old city\", in order to distinguish it from a second settlement built during the 5th century BC, called Neapolis (Νεάπολις), \"new city\". The neapolis was erected towards the east and along with it, monumental walls around the whole settlement were built to prevent attacks from foreign threats. Some part of this structure can still be seen in the Cassaro district. This district was named after the walls themselves; the word Cassaro deriving from the Arab al-qsr (castle, stronghold). Along the walls there were few doors to access and exit the city, suggesting that trade even toward the inner part of the island occurred frequently. Moreover, according to some studies, it may be possible that there were some walls that divided the old city from the new one too. The colony developed around a central street (decumanus), cut perpendicularly by minor streets. This street today has become the Corso Vittorio Emanuele.",
+      "context_id": "c13960",
+      "retrieval_score": 0.4377686381340027,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "His next directorial feature was the Raiders prequel Indiana Jones and the Temple of Doom. Teaming up once again with Lucas and Ford, the film was plagued with uncertainty for the material and script. This film and the Spielberg-produced Gremlins led to the creation of the PG-13 rating due to the high level of violence in films targeted at younger audiences. In spite of this, Temple of Doom is rated PG by the MPAA, even though it is the darkest and, possibly, most violent Indy film. Nonetheless, the film was still a huge blockbuster hit in 1984. It was on this project that Spielberg also met his future wife, actress Kate Capshaw.",
+      "context_id": "c15120",
+      "retrieval_score": 0.5774286389350891,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "After losing the 1970 general election, Labour returned to opposition, but retained Harold Wilson as Leader. Heath's government soon ran into trouble over Northern Ireland and a dispute with miners in 1973 which led to the \"three-day week\". The 1970s proved a difficult time to be in government for both the Conservatives and Labour due to the 1973 oil crisis which caused high inflation and a global recession. The Labour Party was returned to power again under Wilson a few weeks after the February 1974 general election, forming a minority government with the support of the Ulster Unionists. The Conservatives were unable to form a government alone as they had fewer seats despite receiving more votes numerically. It was the first general election since 1924 in which both main parties had received less than 40% of the popular vote and the first of six successive general elections in which Labour failed to reach 40% of the popular vote. In a bid to gain a majority, a second election was soon called for October 1974 in which Labour, still with Harold Wilson as leader, won a majority of three, gaining just 18 seats taking its total to 319.",
+      "context_id": "c13218",
+      "retrieval_score": 0.25661876797676086,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Gregorian calendar is a solar calendar. A regular Gregorian year consists of 365 days, but as in the Julian calendar, in a leap year, a leap day is added to February. In the Julian calendar a leap year occurs every 4 years, but the Gregorian calendar omits 3 leap days every 400 years. In the Julian calendar, this leap day was inserted by doubling 24 February, and the Gregorian reform did not change the date of the leap day. In the modern period, it has become customary to number the days from the beginning of the month, and February 29th is often considered as the leap day. Some churches, notably the Roman Catholic Church, delay February festivals after the 23rd by one day in leap years.",
+      "context_id": "c06006",
+      "retrieval_score": 0.4165632724761963,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Rep. Christopher H. Smith (R-NJ), criticized the State Department investigation, saying the investigators were shown \"Potemkin Villages\" where residents had been intimidated into lying about the family-planning program. Dr. Nafis Sadik, former director of UNFPA said her agency had been pivotal in reversing China's coercive population control methods, but a 2005 report by Amnesty International and a separate report by the United States State Department found that coercive techniques were still regularly employed by the Chinese, casting doubt upon Sadik's statements.",
+      "context_id": "c02246",
+      "retrieval_score": 0.2356935292482376,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "After they each performed, both were deemed equal until Apollo decreed they play and sing at the same time. As Apollo played the lyre, this was easy to do. Marsyas could not do this, as he only knew how to use the flute and could not sing at the same time. Apollo was declared the winner because of this. Apollo flayed Marsyas alive in a cave near Celaenae in Phrygia for his hubris to challenge a god. He then nailed Marsyas' shaggy skin to a nearby pine-tree. Marsyas' blood turned into the river Marsyas.",
+      "context_id": "c13695",
+      "retrieval_score": 0.27889785170555115,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Cuban immigrants in the 1960s brought the Cuban sandwich, medianoche, Cuban espresso, and croquetas, all of which have grown in popularity to all Miamians, and have become symbols of the city's varied cuisine. Today, these are part of the local culture, and can be found throughout the city in window cafés, particularly outside of supermarkets and restaurants. Restaurants such as Versailles restaurant in Little Havana is a landmark eatery of Miami. Located on the Atlantic Ocean, and with a long history as a seaport, Miami is also known for its seafood, with many seafood restaurants located along the Miami River, and in and around Biscayne Bay. Miami is also the home of restaurant chains such as Burger King, Tony Roma's and Benihana.",
+      "context_id": "c14483",
+      "retrieval_score": 0.5702155232429504,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "For some species of waders, migration success depends on the availability of certain key food resources at stopover points along the migration route. This gives the migrants an opportunity to refuel for the next leg of the voyage. Some examples of important stopover locations are the Bay of Fundy and Delaware Bay.",
+      "context_id": "c05153",
+      "retrieval_score": 0.3053509294986725,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "On 12 March 1999, the Czech Republic, Hungary, and Poland joined NATO; Bulgaria, Estonia, Latvia, Lithuania, Romania, and Slovakia joined in March 2004; Albania joined on 1 April 2009.",
+      "context_id": "c02016",
+      "retrieval_score": 0.6898828744888306,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The top ten (eleven in season ten) toured at the end of every season. In the season twelve tour a semi-finalist who won a sing-off was also added to the tour. Kellogg's Pop-Tarts was the sponsor for the first seven seasons, and Guitar Hero was added for the season seven tour. M&M's Pretzel Chocolate Candies was a sponsor of the season nine tour. The season five tour was the most successful tour with gross of over $35 million.",
+      "context_id": "c01042",
+      "retrieval_score": 0.3641774654388428,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Dell facilities in the United States are located in Austin, Texas; Plano, Texas; Nashua, New Hampshire; Nashville, Tennessee; Oklahoma City, Oklahoma; Peoria, Illinois; Hillsboro, Oregon (Portland area); Winston-Salem, North Carolina; Eden Prairie, Minnesota (Dell Compellent); Bowling Green, Kentucky; Lincoln, Nebraska; and Miami, Florida. Facilities located abroad include Penang, Malaysia; Xiamen, China; Bracknell, UK; Manila, Philippines Chennai, India; Hyderabad, India; Noida, India; Hortolandia and Porto Alegre, Brazil; Bratislava, Slovakia; Łódź, Poland; Panama City, Panama; Dublin and Limerick, Ireland; and Casablanca, Morocco.",
+      "context_id": "c07183",
+      "retrieval_score": 0.45166462659835815,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Spanish Supreme Court is the highest court for all cases in Spain (both private and public). Only those cases related to human rights can be appealed at the Constitutional Court (which also decides about acts accordance with Spanish Constitution).\nIn Spain, high courts cannot create binding precedents; however, lower rank courts usually observe Supreme Court interpretations. In most private law cases, two Supreme Court judgements supporting a claim are needed to appeal at the Supreme Court.\nFive sections form the Spanish Supreme court:",
+      "context_id": "c11547",
+      "retrieval_score": 0.4667731523513794,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Early progress toward the development of vaccines occurred throughout this period, primarily in the form of academic and government-funded basic research directed toward the identification of the pathogens responsible for common communicable diseases. In 1885 Louis Pasteur and Pierre Paul Émile Roux created the first rabies vaccine. The first diphtheria vaccines were produced in 1914 from a mixture of diphtheria toxin and antitoxin (produced from the serum of an inoculated animal), but the safety of the inoculation was marginal and it was not widely used. The United States recorded 206,000 cases of diphtheria in 1921 resulting in 15,520 deaths. In 1923 parallel efforts by Gaston Ramon at the Pasteur Institute and Alexander Glenny at the Wellcome Research Laboratories (later part of GlaxoSmithKline) led to the discovery that a safer vaccine could be produced by treating diphtheria toxin with formaldehyde. In 1944, Maurice Hilleman of Squibb Pharmaceuticals developed the first vaccine against Japanese encephelitis. Hilleman would later move to Merck where he would play a key role in the development of vaccines against measles, mumps, chickenpox, rubella, hepatitis A, hepatitis B, and meningitis.",
+      "context_id": "c07601",
+      "retrieval_score": 0.5579701662063599,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Twilight Princess received the awards for Best Artistic Design, Best Original Score, and Best Use of Sound from IGN for its GameCube version. Both IGN and Nintendo Power gave Twilight Princess the awards for Best Graphics and Best Story. Twilight Princess received Game of the Year awards from GameTrailers, 1UP.com, Electronic Gaming Monthly, Game Informer, Games Radar, GameSpy, Spacey Awards, X-Play and Nintendo Power. It was also given awards for Best Adventure Game from the Game Critics Awards, X-Play, IGN, GameTrailers, 1UP.com, and Nintendo Power. The game was considered the Best Console Game by the Game Critics Awards and GameSpy. The game placed 16th in Official Nintendo Magazine's list of the 100 Greatest Nintendo Games of All Time. IGN ranked the game as the 4th-best Wii game. Nintendo Power ranked the game as the third-best game to be released on a Nintendo system in the 2000s decade.",
+      "context_id": "c00310",
+      "retrieval_score": 0.49483799934387207,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Several famous people have Ashkenazi as a surname, such as Vladimir Ashkenazy. However, most people with this surname hail from within Sephardic communities, particularly from the Syrian Jewish community. The Sephardic carriers of the surname would have some Ashkenazi ancestors since the surname was adopted by families who were initially of Ashkenazic origins who moved to Sephardi countries and joined those communities. Ashkenazi would be formally adopted as the family surname having started off as a nickname imposed by their adopted communities. Some have shortened the name to Ash.",
+      "context_id": "c07582",
+      "retrieval_score": 0.4127127528190613,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2001, Comcast announced it would acquire the assets of the largest cable television operator at the time, AT&T Broadband, for US$44.5 billion. The proposed name for the merged company was \"AT&T Comcast\", but the companies ultimately decided to keep only the Comcast name. In 2002, Comcast acquired all assets of AT&T Broadband, thus making Comcast the largest cable television company in the United States with over 22 million subscribers. This also spurred the start of Comcast Advertising Sales (using AT&T's groundwork) which would later be renamed Comcast Spotlight. As part of this acquisition, Comcast also acquired the National Digital Television Center in Centennial, Colorado as a wholly owned subsidiary, which is today known as the Comcast Media Center.",
+      "context_id": "c10931",
+      "retrieval_score": 0.4593910872936249,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Interestingly, research has revealed that asking individuals to repeatedly imagine actions that they have never performed or events that they have never experienced could result in false memories. For instance, Goff and Roediger (1998) asked participants to imagine that they performed an act (e.g., break a toothpick) and then later asked them whether they had done such a thing. Findings revealed that those participants who repeatedly imagined performing such an act were more likely to think that they had actually performed that act during the first session of the experiment. Similarly, Garry and her colleagues (1996) asked college students to report how certain they were that they experienced a number of events as children (e.g., broke a window with their hand) and then two weeks later asked them to imagine four of those events. The researchers found that one-fourth of the students asked to imagine the four events reported that they had actually experienced such events as children. That is, when asked to imagine the events they were more confident that they experienced the events.",
+      "context_id": "c07497",
+      "retrieval_score": 0.25658929347991943,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Red is the color most commonly associated with joy and well being. It is the color of celebration and ceremony. A red carpet is often used to welcome distinguished guests. Red is also the traditional color of seats in opera houses and theaters. Scarlet academic gowns are worn by new Doctors of Philosophy at degree ceremonies at Oxford University and other schools. In China, it is considered the color of good fortune and prosperity, and it is the color traditionally worn by brides. In Christian countries, it is the color traditionally worn at Christmas by Santa Claus, because in the 4th century the historic Saint Nicholas was the Greek Christian Bishop of Myra, in modern-day Turkey, and bishops then dressed in red.",
+      "context_id": "c17563",
+      "retrieval_score": 0.35919445753097534,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2012, the modern use of electronic educational technology (also called e-learning) had grown at 14 times the rate of traditional learning.[clarification needed] Open education is fast growing to become the dominant form of education, for many reasons such as its efficiency and results compared to traditional methods. Cost of education has been an issue throughout history, and a major political issue in most countries today. Online courses often can be more expensive than face-to-face classes. Out of 182 colleges surveyed in 2009 nearly half said tuition for online courses was higher than for campus based ones. Many large university institutions are now starting to offer free or almost free full courses such as Harvard, MIT and Berkeley teaming up to form edX. Other universities offering open education are Stanford, Princeton, Duke, Johns Hopkins, Edinburgh, U. Penn, U. Michigan, U. Virginia, U. Washington, and Caltech. It has been called the biggest change in the way we learn since the printing press. Despite favorable studies on effectiveness, many people may still desire to choose traditional campus education for social and cultural reasons.",
+      "context_id": "c14770",
+      "retrieval_score": 0.49951058626174927,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "After the Revolution of 1979, as the new government imposed new laws and standards, a new age in Iranian cinema emerged, starting with Viva... by Khosrow Sinai and followed by many other directors, such as Abbas Kiarostami and Jafar Panahi. Kiarostami, an admired Iranian director, planted Iran firmly on the map of world cinema when he won the Palme d'Or for Taste of Cherry in 1997. The continuous presence of Iranian films in prestigious international festivals, such as the Cannes Film Festival, the Venice Film Festival, and the Berlin International Film Festival, attracted world attention to Iranian masterpieces. In 2006, six Iranian films, of six different styles, represented Iranian cinema at the Berlin International Film Festival. Critics considered this a remarkable event in the history of Iranian cinema.",
+      "context_id": "c16652",
+      "retrieval_score": 1.073671579360962,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    }
+  ]
+}

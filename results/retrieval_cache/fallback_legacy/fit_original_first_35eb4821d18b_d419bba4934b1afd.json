@@ -1,0 +1,776 @@
+{
+  "retriever": "fallback_legacy",
+  "split": "fit",
+  "policy": "original_first",
+  "index_sha256": "35eb4821d18b42a62c1d34d43986bc73766fa4e9b5ee0a6722c2e861b7c6bdb7",
+  "question_sha256": "d419bba4934b1afd",
+  "questions": [
+    "Is that the one you meant?",
+    "Which railway opened beneath central London in May 2022?",
+    "What text-to-image model was released by Stability AI in 2022?",
+    "!!",
+    "Which country hosted the 2023 BRICS summit?",
+    "Which country approved same-sex marriage in a 2021 referendum?",
+    "Who won Mexico's 2024 presidential election?",
+    "How many books are on the shelf behind me?",
+    "Which city is home to the Merdeka 118 skyscraper?",
+    "???",
+    "Who won the 2024 Nobel Prize in Literature?",
+    "Who told them about the change?",
+    "Fine by me.",
+    "?",
+    "Which toy inspired the 2023 film directed by Greta Gerwig?",
+    "What drug is sold under the brand name Wegovy?",
+    "What was the name of the first aircraft to make a powered flight on another planet?",
+    "Who played Joel in HBO's The Last of Us?",
+    "How many kilometres does a Tuesday cost?",
+    "What international ocean agreement was adopted by the United Nations in 2023?",
+    "Thanks, that's all for now.",
+    "kjhgfdsa mnbvcxz",
+    "Which country overtook China as the world's most populous in 2023?",
+    "Which shoes am I wearing?",
+    "What is Anthropic's AI assistant called?",
+    "Which Dutch museum held a major Vermeer exhibition in 2023?",
+    "What is in my left pocket right now?",
+    "Who won the 2023 Nobel Prize in Economic Sciences?",
+    "What is on my screen right now?",
+    "Which city am I writing from?",
+    "Which bank acquired Credit Suisse in 2023?",
+    "Which city hosted the Eurovision Song Contest 2026?",
+    "How many teams competed in the 2026 FIFA World Cup?",
+    "Where does the smell of the number four live?",
+    "Undo that.",
+    "What is the name of the nuclear fusion facility inaugurated in Japan in 2023?",
+    "wq wq wq",
+    "What AI video-generation model did OpenAI announce in 2024?",
+    "What colour is the mug on my desk?",
+    "What was your previous answer?",
+    "Which organization became a permanent member of the G20 in 2023?",
+    "Which mission returned samples from the far side of the Moon in 2024?",
+    "Actually, never mind.",
+    "Probably not.",
+    "-",
+    "What AI tutor did Khan Academy introduce in 2023?",
+    "Which city became Indonesia's planned new capital?",
+    "Which HBO series about House Targaryen is a prequel to Game of Thrones?",
+    "Was my last question clear?",
+    "When is my birthday?",
+    "No.",
+    "And the other?",
+    "Which artist recorded the 2024 hit Espresso?",
+    "Continue from there.",
+    "Which country became NATO's 31st member in 2023?",
+    "When does the number nine taste like Wednesday?",
+    "Where",
+    "Which Spanish lagoon was granted legal personhood in 2022?",
+    "What was the first malaria vaccine recommended by the WHO?",
+    "What game won Game of the Year at The Game Awards 2024?",
+    "What is my name?",
+    "Who acquired Twitter in October 2022?",
+    "Repeat what you said at the beginning.",
+    "What colour is the year before jealousy?",
+    "What online learning platform was acquired by 2U in 2021?",
+    "Which film won the Palme d'Or at the 2024 Cannes Film Festival?"
+  ],
+  "retrieved_at": "2026-12-02T10:16:27.003094+00:00",
+  "retrievals": [
+    {
+      "context": "After the success of his song \"Jesus Walks\" from the album The College Dropout, West was questioned on his beliefs and said, \"I will say that I'm spiritual. I have accepted Jesus as my Savior. And I will say that I fall short every day.\" More recently, in September 2014, West referred to himself as a Christian during one of his concerts.",
+      "context_id": "c00765",
+      "retrieval_score": 0.2636845111846924,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "On 17 May 2022, the line was officially opened by Queen Elizabeth II in honour of her Platinum Jubilee. She was not scheduled to attend the event, but decided to attend with her son, Prince Edward, to unveil the plaque commemorating the official opening. May 3, 2022 · Transport for London (TfL) has today confirmed that, subject to final safety approvals, the Elizabeth line will open on Tuesday 24 May 2022.",
+      "context_id": "https://en.wikipedia.org/wiki/Elizabeth_line",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Elizabeth_line",
+        "https://tfl.gov.uk/info-for/media/press-releases/2022/may/elizabeth-line-to-open-on-24-may-2022"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2011 a new, improved version of the Wayback Machine, with an updated interface and fresher index of archived content, was made available for public testing.",
+      "context_id": "c01410",
+      "retrieval_score": 0.39377614855766296,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "!!! is the eponymous debut studio album by the American dance-punk band !!! (stylized as Chk Chk Chk), formed in Sacramento, California, in 1996 and renowned for their energetic live performances blending punk, disco, and funk elements. Initially re…",
+      "context_id": "https://grokipedia.com/page/album",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://grokipedia.com/page/album"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Following the 2013 emergencies, the Minister of Foreign Affairs Tony de Brum was encouraged by the Obama administration in the United States to turn the crises into an opportunity to promote action against climate change. De Brum demanded new commitment and international leadership to stave off further climate disasters from battering his country and other similarly vulnerable countries. In September 2013, the Marshall Islands hosted the 44th Pacific Islands Forum summit. De Brum proposed a Majuro Declaration for Climate Leadership to galvanize concrete action on climate change.",
+      "context_id": "c04043",
+      "retrieval_score": 0.502439558506012,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The New York metropolitan area is home to a self-identifying gay and bisexual community estimated at 568,903 individuals, the largest in the United States and one of the world's largest. Same-sex marriages in New York were legalized on June 24, 2011 and were authorized to take place beginning 30 days thereafter.",
+      "context_id": "c00497",
+      "retrieval_score": 0.4850272834300995,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The first elected head of government was Cuauhtémoc Cárdenas. Cárdenas resigned in 1999 to run in the 2000 presidential elections and designated Rosario Robles to succeed him, who became the first woman (elected or otherwise) to govern Mexico City. In 2000 Andrés Manuel López Obrador was elected, and resigned in 2005 to run in the 2006 presidential elections, Alejandro Encinas being designated by the Legislative Assembly to finish the term. In 2006, Marcelo Ebrard was elected for the 2006–2012 period.",
+      "context_id": "c08766",
+      "retrieval_score": 0.5634357333183289,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Aug 7, 2026 · Books per shelf calculator for estimating shelf capacity by width, depth, book format, spacing, rows, and load. Plan your bookshelf layout now. Personally, my shelves usually hover around 80% read, mostly because I like to buy series or books that are topically related all together, but I don't necessarily read them back to back. So for example I'll buy a boxed set of 5 H.G. Wells novels, read 2 and then take a break to read something else.",
+      "context_id": "https://bestbookshub.com/books-per-shelf-calculator/",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://bestbookshub.com/books-per-shelf-calculator/",
+        "https://www.reddit.com/r/bookshelf/comments/w45yuw/is_it_just_me_or_does_anyone_else_wonder_how_many/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "\n Malaysia: The event was held in the capital city, Kuala Lumpur, on April 21. The 16.5 km long-relay began from the historic Independence Square, passed in front of several city landmarks before coming to an end at the iconic Petronas Twin Towers. Among the landmarks the Olympic flame passed next to were the Parliament House, National Mosque, KL Tower and Merdeka Stadium. A team of 1000 personnel from the Malaysian police Special Action Squad guarded the event and escorted the torchbearers. The last time an Olympic torch relay was held in Malaysia was the 1964 Tokyo edition.",
+      "context_id": "c01163",
+      "retrieval_score": 0.7374919652938843,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The question mark ? (also known as interrogation point, query, or eroteme in journalism) is a punctuation mark that indicates a question or interrogative clause or phrase in many languages. Die drei ???. Toteninsel, 3 Bde. ist der 100. Band der deutschen Jugendkrimi-Reihe Die drei Fragezeichen und wurde von André Marx verfasst. Das Werk erschien erstmals 2001 bei Franckh-Kosmos und besteht aus drei miteinander verbundenen Teilen, die…",
+      "context_id": "https://en.wikipedia.org/wiki/???",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/???",
+        "https://grokipedia.com/page/die_drei_toteninsel_3_bde_die_drei_fragezeichen_100_(book)"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "2024 Nobel Prize in Literature ... In 2024, the Nobel Prize in Literature was awarded to the South Korean author Han Kang (born 1970) \"for her intense poetic prose that confronts historical traumas and exposes the fragility of human life\". The 2024 Nobel Prizes were awarded by the Nobel Foundation, based in Sweden. Six categories were awarded: Physics, Chemistry, Physiology or Medicine, Literature, Peace, and Economic Sciences.",
+      "context_id": "https://en.wikipedia.org/wiki/2024_Nobel_Prize_in_Literature",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/2024_Nobel_Prize_in_Literature",
+        "https://en.wikipedia.org/wiki/2024_Nobel_Prizes"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Intended torchbearer Lin Hatfield Dodds withdrew from the event, explaining that she wished to express concern about China's human rights record. Foreign Minister Stephen Smith said her decision was \"a very good example of peacefully making a point\".",
+      "context_id": "c01168",
+      "retrieval_score": 0.4359388053417206,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "\"Fine by Me\" is a song by American singer-songwriter Andy Grammer, released in December 2011 as the second single from his self-titled debut studio album, Andy Grammer (2011). The track blends pop rock and soft rock elements, featuring Grammer's aco… “Fine with me” is more formal, whereas “fine by me” works better informally. You generally won’t use either in a business context as there are always more suitable sayings. Jan 2, 2026 · The meaning of FINE/OKAY BY ME is —used to indicate complete agreement. How to use fine/okay by me in a sentence. “Fine by me” and “Fine with me” are both common ways to say that something is acceptable in English. They are usually used in spoken English as a response to someone suggesting an idea. “Fine with me” is slightly more common than “Fine by me” but there is no real difference between them. If it's all right by you, I'd like to leave now. If you want to go in June rather than May, that's fine by me. I'll ask Dan - if it's fine by him, we'll take the train there rather than drive. \"It would be better for me to go to the earlier performance.\" \"Yeah, that's all right by me.\" Learn the meaning and correct usage of \"fine by me\". Our guide provides clear grammar rules and real-world examples from authoritative sources to help you write with confidence. What does Fine By Me expression mean? Definitions by the largest Idiom Dictionary. College is a time for discovering who you are. But, Harver never expected that to mean he'd be dancing with the (totally not hot) most annoying person he's ever met. (Enemies to lovers. Coming of Age. Found Family. BL. LGBTQ+. Idiots who dance together.) This series is rated Young Adult (16+).",
+      "context_id": "https://grokipedia.com/page/fine_by_me_andy_grammer_song",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://grokipedia.com/page/fine_by_me_andy_grammer_song",
+        "https://grammarhow.com/fine-by-me-vs-fine-with-me/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The question mark ? (also known as interrogation point, query, or eroteme in journalism) is a punctuation mark that indicates a question or interrogative clause or phrase in many languages. The PRINT statement is a core output command in the BASIC programming language, designed to display numeric values, strings, or expressions on a terminal, screen, or printer, often with built-in formatting controls for spacing and alignment. Introdu…",
+      "context_id": "https://en.wikipedia.org/wiki/?",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/?",
+        "https://grokipedia.com/page/print_command"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2000, TCM started the annual Young Composers Film Competition, inviting aspiring composers to participate in a judged competition that offers the winner of each year's competition the opportunity to score a restored, feature-length silent film as a grand prize, mentored by a well-known composer, with the new work subsequently premiering on the network. As of 2006, films that have been rescored include the 1921 Rudolph Valentino film Camille, two Lon Chaney films: 1921's The Ace of Hearts and 1928's Laugh, Clown, Laugh, and Greta Garbo's 1926 film The Temptress.",
+      "context_id": "c11674",
+      "retrieval_score": 0.8847423791885376,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Every major company selling the antipsychotics — Bristol-Myers Squibb, Eli Lilly, Pfizer, AstraZeneca and Johnson & Johnson — has either settled recent government cases, under the False Claims Act, for hundreds of millions of dollars or is currently under investigation for possible health care fraud. Following charges of illegal marketing, two of the settlements set records last year for the largest criminal fines ever imposed on corporations. One involved Eli Lilly's antipsychotic Zyprexa, and the other involved Bextra. In the Bextra case, the government also charged Pfizer with illegally marketing another antipsychotic, Geodon; Pfizer settled that part of the claim for $301 million, without admitting any wrongdoing.",
+      "context_id": "c07625",
+      "retrieval_score": 0.4751884639263153,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 1974, the unmanned AstroFlight Sunrise plane made the first solar flight. On 29 April 1979, the Solar Riser made the first flight in a solar-powered, fully controlled, man carrying flying machine, reaching an altitude of 40 feet (12 m). In 1980, the Gossamer Penguin made the first piloted flights powered solely by photovoltaics. This was quickly followed by the Solar Challenger which crossed the English Channel in July 1981. In 1990 Eric Scott Raymond in 21 hops flew from California to North Carolina using solar power. Developments then turned back to unmanned aerial vehicles (UAV) with the Pathfinder (1997) and subsequent designs, culminating in the Helios which set the altitude record for a non-rocket-propelled aircraft at 29,524 metres (96,864 ft) in 2001. The Zephyr, developed by BAE Systems, is the latest in a line of record-breaking solar aircraft, making a 54-hour flight in 2007, and month-long flights were envisioned by 2010. As of 2015, Solar Impulse, an electric aircraft, is currently circumnavigating the globe. It is a single-seat plane powered by solar cells and capable of taking off under its own power. The designed allows the aircraft to remain airborne for 36 hours.",
+      "context_id": "c00672",
+      "retrieval_score": 0.6426124572753906,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Joel Miller is a character in the video game series The Last of Us by Naughty Dog. He is portrayed by Troy Baker through performance capture in the games, and by Pedro Pascal in the television adaptation. The Last of Us, an American post-apocalyptic drama television series for HBO based on the video game franchise, features an ensemble cast. The first season, based on 2013's The Last of Us, follows Joel (Pedro Pascal) and Ellie (Bella Ramsey) as they travel across the United States.",
+      "context_id": "https://en.wikipedia.org/wiki/Joel_(The_Last_of_Us)",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Joel_(The_Last_of_Us)",
+        "https://en.wikipedia.org/wiki/Characters_of_The_Last_of_Us_(TV_series)"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Aug 1, 2026 · Let's pull apart what's actually true about flight prices, with real data and charts, not folklore. Is Tuesday Really the Cheapest Day to Book a Flight? Short answer: barely, and probably not enough to plan around. The \"Tuesday is best\" idea has circulated in travel media for over a decade. Feb 6, 2026 · Is Tuesday still the cheapest day to book international flights? 2026 pricing data from 847K routes reveals the truth about airfare myths and what actually saves money.",
+      "context_id": "https://www.numbergap.com/2026/08/airline-pricing-algorithms-why-tuesday.html",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.numbergap.com/2026/08/airline-pricing-algorithms-why-tuesday.html",
+        "https://www.themilesmarket.com/post/is-tuesday-still-the-cheapest-day-to-fly-internationally-2026-data-revealed"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "One month later, the proposed European Treaty was rejected not only by supporters of the EDC but also by western opponents of the European Defense Community (like French Gaullist leader Palewski) who perceived it as \"unacceptable in its present form because it excludes the USA from participation in the collective security system in Europe\". The Soviets then decided to make a new proposal to the governments of the USA, UK and France stating to accept the participation of the USA in the proposed General European Agreement. And considering that another argument deployed against the Soviet proposal was that it was perceived by western powers as \"directed against the North Atlantic Pact and its liquidation\", the Soviets decided to declare their \"readiness to examine jointly with other interested parties the question of the participation of the USSR in the North Atlantic bloc\", specifying that \"the admittance of the USA into the General European Agreement should not be conditional on the three western powers agreeing to the USSR joining the North Atlantic Pact\".",
+      "context_id": "c02003",
+      "retrieval_score": 0.5550130605697632,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "After about five years of trying, it looks like that's all for the tech giant's efforts to break into the mobile phone market. No, that's all for Janet—she's through. Learn the meaning and correct usage of \"for now thanks\". Our guide provides clear grammar rules and real-world examples from authoritative sources to help you write with confidence.",
+      "context_id": "https://idioms.thefreedictionary.com/that's+all+for",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://idioms.thefreedictionary.com/that's+all+for",
+        "https://ludwig.guru/s/for+now+thanks"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Oct 10, 2019 · qwertzuiopasdfghjklyxcvbnmqwertzuiopasdfghjklyxcvbnm qwertzuiopasdfghjklyxcvbnmqwertyuiopasdfghjklzxcvbnmqwertyuiopasdfghjklzxcvbnm qwertyuiopasdfghjklzxcvbn... Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube. With the YouTube Music app, enjoy over 100 million songs at your fingertips, plus albums, playlists, remixes, music videos, live performances, covers, and hard-to-find music you can’t get anywhere... May 22, 2021 · qwertyuiophttps://youtube.com/shorts/WTE46CxYwz0?feature=share Dec 20, 2023 · How bored, how fucking bored are you? You wrote every row lowercase, upercase and reflected it back to do it all over again in reverse. Why. Person: Hello. I have nothing good to say. May 30, 2017 · Someone who is overly obsessed with the theatre, goes to a lot of Broadway shows and searches all over YouTube for musicals that he/she can watch online. Made out of the first letters from 'theatre' and the last 3 letters from 'weeb'. You' re going to a Broadway show again this weekend? God, you' re such a theeb. Get the theeb mug. Nov 14, 2019 · John's gonna bring over them doorwalls from Wallsides on Tuesdee afternoon 'round two -thirty. Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube. With the YouTube Music app, enjoy over 100 million songs at your fingertips, plus albums, playlists, remixes, music videos, live performances, covers, and hard-to-find music you can’t get anywhere... May 22, 2021 · qwertyuiophttps://youtube.com/shorts/WTE46CxYwz0?feature=share Dec 20, 2023 · How bored, how fucking bored are you? You wrote every row lowercase, upercase and reflected it back to do it all over again in reverse. Why. Person: Hello. I have nothing good to say. May 30, 2017 · Someone who is overly obsessed with the theatre, goes to a lot of Broadway shows and searches all over YouTube for musicals that he/she can watch online. Made out of the first letters from 'theatre' and the last 3 letters from 'weeb'. You' re going to a Broadway show again this weekend? God, you' re such a theeb. Get the theeb mug. Nov 14, 2019 · John's gonna bring over them doorwalls from Wallsides on Tuesdee afternoon 'round two -thirty.",
+      "context_id": "https://www.youtube.com/watch?v=1sgfODcZm6s",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.youtube.com/watch?v=1sgfODcZm6s",
+        "https://www.youtube.com/watch?v=sikOEqULn-g"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Apr 24, 2023 · India has overtaken China as the world’s most populous country, according to UN population estimates, the most significant shift in global demographics since records began. In 1971, China and India had nearly identical levels of total fertility, with just under six births per woman over a lifetime. Fertility in China fell sharply to fewer than three births per woman by the end of the 1970s. For India, it took three and a half decades to experience the same fertility reduction that occurred in China over a seven-year p... See full list on un.org According to Policy Brief No. 153 from the United Nations Department of Economic and Social Affairs (UN DESA), entitled “India overtakes China as the world’s most populous country”, between 2023 and 2050, the number of persons aged 65 or over is expected to nearly double in China and to increase by more than double in India. Nevertheless, as a prop... See full list on un.org Policies and programmes aimed at influencing fertility should ensure the basic human right of all individuals and couples to decide freely and responsibly on the number and the timing of their children and to have the information and means to do so. Employment and social policies need to make it both possible and desirable for women to have childre... See full list on un.org In the effort to combat climate change, it is essential that increasing incomes per capita in India and China do not undermine efforts towards more sustainable consumption and production. All countries must urgently transition away from their current overdependence on fossil-fuel energy. See full list on un.org Considering future population trends in national development planning, informed by high-quality, timely and disaggregated data, is critical to achieving the Sustainable Development Goals (SDGs). Progress towards the Goals will be assessed using available data during the SDG Summit 2023, to be convened by the United Nations General Assembly in Septe... See full list on un.org Apr 23, 2024 · China is no longer the most populated country in the world. According to estimates by the UN World Population Prospects, India took over in 2023. That year, both countries had around 1.4 billion inhabitants — as many as the entire African continent. Apr 24, 2023 · In April 2023, India’s population is expected to reach 1,425,775,850 people, matching and then surpassing the population of mainland China (figure 1). India’s population is virtually certain to... In April 2023, India’s population is expected to reach 1,425,775,850 people, matching and then surpassing the population of mainland China. India’s population is virtually certain to continue to grow for several decades. In April 2023, China is projected to cede its long-held status as the world’s most populous country to India. India’s most recent population milestone is that it surpassed China in 2023 to become the world’s most populated country with 1.4 billion inhabitants. The UN estimates that by 2050, the population in India will reach 1.6 billion.",
+      "context_id": "https://www.theguardian.com/world/2023/apr/24/india-overtakes-china-to-become-worlds-most-populous-country",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.theguardian.com/world/2023/apr/24/india-overtakes-china-to-become-worlds-most-populous-country",
+        "https://www.un.org/en/desa/india-overtake-china-world-most-populous-country-april-2023-united-nations-projects"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In Western societies, skirts, dresses and high-heeled shoes are usually seen as women's clothing, while neckties are usually seen as men's clothing. Trousers were once seen as exclusively male clothing, but are nowadays worn by both genders. Male clothes are often more practical (that is, they can function well under a wide variety of situations), but a wider range of clothing styles are available for females. Males are typically allowed to bare their chests in a greater variety of public places. It is generally acceptable for a woman to wear traditionally male clothing, while the converse is unusual.",
+      "context_id": "c08265",
+      "retrieval_score": 0.4389312267303467,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Claude (AI) ... Claude is a series of large language models (LLMs) developed by American software company Anthropic. Claude was released as an AI -based chatbot in March 2023. It is widely used in AI-assisted software development. [1] Claude is accessible via an online chatbot, an API, and Anthropic's agent harnesses: Claude Code, Cowork, Design, and Science. [17][18] Its model class Claude Mythos, a less restricted version of Fable, is available only to approved US organizations with a cybersecurity and life sciences focus.",
+      "context_id": "https://en.wikipedia.org/wiki/Claude_(AI)",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Claude_(AI)",
+        "https://en.wikipedia.org/wiki/Anthropic"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The palace measures 108 metres (354 ft) by 120 metres (390 ft), is 24 metres (79 ft) high and contains over 77,000 m2 (830,000 sq ft) of floorspace. The floor area is smaller than the Royal Palace of Madrid, the Papal Palace in Rome, the Louvre in Paris, the Hofburg Palace in Vienna, or the Forbidden City. There are 775 rooms, including 19 state rooms, 52 principal bedrooms, 188 staff bedrooms, 92 offices, and 78 bathrooms. The principal rooms are contained on the piano nobile behind the west-facing garden façade at the rear of the palace. The centre of this ornate suite of state rooms is the Music Room, its large bow the dominant feature of the façade. Flanking the Music Room are the Blue and the White Drawing Rooms. At the centre of the suite, serving as a corridor to link the state rooms, is the Picture Gallery, which is top-lit and 55 yards (50 m) long. The Gallery is hung with numerous works including some by Rembrandt, van Dyck, Rubens and Vermeer; other rooms leading from the Picture Gallery are the Throne Room and the Green Drawing Room. The Green Drawing Room serves as a huge anteroom to the Throne Room, and is part of the ceremonial route to the throne from the Guard Room at the top of the Grand Staircase. The Guard Room contains white marble statues of Queen Victoria and Prince Albert, in Roman costume, set in a tribune lined with tapestries. These very formal rooms are used only for ceremonial and official entertaining, but are open to the public every summer.",
+      "context_id": "c08165",
+      "retrieval_score": 0.7342022657394409,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "During regular, day-to-day activities, Somali women usually wear the guntiino, a long stretch of cloth tied over the shoulder and draped around the waist. It is usually made out of alandi, which is a textile common in the Horn region and some parts of North Africa. The garment can be worn in different styles. It can also be made with other fabrics, including white cloth with gold borders. For more formal settings, such as at weddings or religious celebrations like Eid, women wear the dirac. It is a long, light, diaphanous voile dress made of silk, chiffon, taffeta or saree fabric. The gown is worn over a full-length half-slip and a brassiere. Known as the gorgorad, the underskirt is made out of silk and serves as a key part of the overall outfit. The dirac is usually sparkly and very colorful, the most popular styles being those with gilded borders or threads. The fabric is typically acquired from Somali clothing stores in tandem with the gorgorad. In the past, dirac fabric was also frequently purchased from South Asian merchandisers.",
+      "context_id": "c04753",
+      "retrieval_score": 0.2587166428565979,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In economics, notable Nobel Memorial Prize in Economic Sciences winners Milton Friedman, a major advisor to Republican U.S. President Ronald Reagan and Conservative British Prime Minister Margaret Thatcher, George Stigler, Nobel laureate and proponent of regulatory capture theory, Gary Becker, an important contributor to the family economics branch of economics, Herbert A. Simon, responsible for the modern interpretation of the concept of organizational decision-making, Paul Samuelson, the first American to win the Nobel Memorial Prize in Economic Sciences, and Eugene Fama, known for his work on portfolio theory, asset pricing and stock market behaviour, are all graduates. American economist, social theorist, political philosopher, and author Thomas Sowell is also an alumnus.",
+      "context_id": "c19778",
+      "retrieval_score": 0.6518579125404358,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Jul 15, 2026 · Sometimes I forget to or don't have the chance to right click on the image details for my lockscreen image, but I want to know what today's image is. How do I find that after my machine is unlocked? Jun 14, 2025 · Even if you haven't opened a specific program, like Microsoft Word or Adobe Photoshop, there are background processes and other apps that help the operating system do its job. The following sections show you how to view what is currently running on your computer.",
+      "context_id": "https://learn.microsoft.com/en-us/answers/questions/5947966/how-to-find-ms-locked-screen-image-that-changes-da",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/5947966/how-to-find-ms-locked-screen-image-that-changes-da",
+        "https://www.computerhope.com/issues/ch001111.htm"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The accomplished and awarded writers (poets, novelists, dramatists, nonfiction writers) who have lived in Tucson include Edward Abbey, Erskine Caldwell, Barbara Kingsolver and David Foster Wallace. Some were associated with the University of Arizona, but many were independent writers who chose to make Tucson their home. The city is particularly active in publishing and presenting contemporary innovative poetry in various ways. Examples are the Chax Press, a publisher of poetry books in trade and book arts editions, and the University of Arizona Poetry Center, which has a sizable poetry library and presents readings, conferences, and workshops.",
+      "context_id": "c16125",
+      "retrieval_score": 0.44229671359062195,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Credit Suisse chairman Axel Lehmann recalled at the April 2023 shareholders' meeting, after the collapse of his company, that \"After the financial crisis we were named the 'Best Bank Globally'. The years since ... that is the bitter reality\". [17] Between 2008 and 2023, Credit Suisse's investment banking arm underperformed, dragging down the business's profitability and causing significant ... Jun 12, 2023 · Zurich, 12 June 2023 – UBS has completed the acquisition of Credit Suisse today, crossing an important milestone. Credit Suisse Group AG has been merged into UBS Group AG and the combined entity will operate as a consolidated banking group.",
+      "context_id": "https://en.wikipedia.org/wiki/Acquisition_of_Credit_Suisse_by_UBS",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Acquisition_of_Credit_Suisse_by_UBS",
+        "https://www.ubs.com/global/en/media/display-page-ndp/en-20230612-ubs-credit-suisse-acquisition.html"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Estonia won the Eurovision Song Contest in 2001 with the song \"Everybody\" performed by Tanel Padar and Dave Benton. In 2002, Estonia hosted the event. Maarja-Liis Ilus has competed for Estonia on two occasions (1996 and 1997), while Eda-Ines Etti, Koit Toome and Evelin Samuel owe their popularity partly to the Eurovision Song Contest. Lenna Kuurmaa is a very popular singer in Europe[citation needed], with her band Vanilla Ninja. \"Rändajad\" by Urban Symphony, was the first ever song in Estonian to chart in the UK, Belgium, and Switzerland.",
+      "context_id": "c13297",
+      "retrieval_score": 1.086768627166748,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The number of entrants has increased greatly in recent years. In the 2004–05 season, 660 clubs entered the competition, beating the long-standing record of 656 from the 1921–22 season. In 2005–06 this increased to 674 entrants, in 2006–07 to 687, in 2007–08 to 731 clubs, and for the 2008–09 and 2009–10 competitions it reached 762. The number has varied slightly but remained roughly stable since then, with 759 clubs participating in 2010–11, a record 763 in 2011–12, 758 for 2012–13, 737 for 2013–14 and 736 for 2014–15. By comparison, the other major English domestic cup, the League Cup, involves only the 92 members of the Premier League and Football League.",
+      "context_id": "c11033",
+      "retrieval_score": 0.45941686630249023,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The plan stated that the following numbers of species of different groups had been recorded from Egypt: algae (1483 species), animals (about 15,000 species of which more than 10,000 were insects), fungi (more than 627 species), monera (319 species), plants (2426 species), protozoans (371 species). For some major groups, for example lichen-forming fungi and nematode worms, the number was not known. Apart from small and well-studied groups like amphibians, birds, fish, mammals and reptiles, the many of those numbers are likely to increase as further species are recorded from Egypt. For the fungi, including lichen-forming species, for example, subsequent work has shown that over 2200 species have been recorded from Egypt, and the final figure of all fungi actually occurring in the country is expected to be much higher.",
+      "context_id": "c17605",
+      "retrieval_score": 0.320484459400177,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Unrotated Projectile (UP) was a British anti-aircraft and ground-bombardment rocket of the Second World War. The original 7-inch version was developed for the Royal Navy by Alwyn Crow of the Projectile Development Establishment of the Ministry of Supply at Fort Halstead. These were generally similar in layout to contemporary mortar bombs. It proved unreliable and ineffective and was withdrawn from use in 1941.Further development of the concept led to the UP-2 and UP-3, which had diameters of 2-inch and 3-inch respectively and were longer. The UP-3 was used as the basis of the Z Battery anti-aircraft weapons and later developed in air-to-ground form as the RP-3, used against ground forces and shipping by aircraft like the Typhoon and the Beaufighter. In 1944–1945 several adaptations for general bombardment were produced, including Sea Mattress, Land Mattress, LILO and Tulip.",
+      "context_id": "https://en.wikipedia.org/wiki/Unrotated_Projectile",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Unrotated_Projectile"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The former ten-year moratorium on the construction of new nuclear power plants was the result of a citizens' initiative voted on in 1990 which had passed with 54.5% Yes vs. 45.5% No votes. Plans for a new nuclear plant in the Canton of Bern have been put on hold after the accident at the Fukushima Daiichi power plant in 2011. The Swiss Federal Office of Energy (SFOE) is the office responsible for all questions relating to energy supply and energy use within the Federal Department of Environment, Transport, Energy and Communications (DETEC). The agency is supporting the 2000-watt society initiative to cut the nation's energy use by more than half by the year 2050.",
+      "context_id": "c10260",
+      "retrieval_score": 0.5213257074356079,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Search for \"wq\" , \"w-q\", \"wq's\", or \"wqs\" on Wikipedia. This disambiguation page lists articles associated with the title WQ. If an internal link incorrectly led you here, you may wish to change the link to point directly to the intended article. The Sonata in A minor for Solo Flute, Wq. 132 (also known as H. 562), is a three-movement work composed by Carl Philipp Emanuel Bach in 1747 during his Berlin period, marking his sole composition for unaccompanied flute. It follows a slow–fast–f…",
+      "context_id": "https://en.wikipedia.org/wiki/WQ",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/WQ",
+        "https://grokipedia.com/page/sonata_in_a_minor_for_solo_flute_wq_132"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In 2006, IBM launched Secure Blue, encryption hardware that can be built into microprocessors. A year later, IBM unveiled Project Big Green, a re-direction of $1 billion per year across its businesses to increase energy efficiency. On November 2008, IBM’s CEO, Sam Palmisano, during a speech at the Council on Foreign Relations, outlined a new agenda for building a Smarter Planet. On March 1, 2011, IBM announced the Smarter Computing framework to support Smarter Planet. On Aug 18, 2011, as part of its effort in cognitive computing, IBM has produced chips that imitate neurons and synapses. These microprocessors do not use von Neumann architecture, and they consume less memory and power.",
+      "context_id": "c14170",
+      "retrieval_score": 0.373140811920166,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Pour the same coffee into two different colored mugs and your tongue will register two different drinks. Charles Spence and his team at Oxford have spent two decades documenting this — pink primes sweetness, white amplifies bitterness, blue softens the contrast. Celebrate the Pantone Color of the Year 2027 with the Aqua Splash Mug—a fresh touch of color for your daily coffee or tea ritual. PANTONE 14-4812 Aqua Splash is a buoyant aqua hue that refreshes and revitalizes. A blue-green blend, PANTONE 14-4812 Aqua Splash creates an intermingling of color symbolic of the fluidity and adaptability required in our continually changing landscape. Combining ...",
+      "context_id": "https://www.cheralle.com/blogs/product-guides/mug-color-coffee-taste-science-guide",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.cheralle.com/blogs/product-guides/mug-color-coffee-taste-science-guide",
+        "https://www.pantone.com/na/en-us/products/lifestyle/mug-pantone-color-of-the-year-2027"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Jun 15, 2026 · In this article, we discuss six interview questions about work history and provide sample answers to guide you when crafting your own responses for your future interviews. Jun 15, 2026 · In this article, we provide helpful information about answering why you left your last job, including why employers ask this question and examples of how to answer it.",
+      "context_id": "https://www.indeed.com/career-advice/interviewing/work-history-interview-questions-",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.indeed.com/career-advice/interviewing/work-history-interview-questions-",
+        "https://www.indeed.com/career-advice/interviewing/answering-why-you-left-your-last-job"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In September 2023, at the 18th G20 Summit, Indian PM Narendra Modi announced that the African Union has been included as a member of the G20, making it the 21st member. Sep 14, 2023 · The African Union (AU) has been made a permanent member of the G20, in a move that has been broadly welcomed for giving the continent an important voice on key global issues.",
+      "context_id": "https://en.wikipedia.org/wiki/G20",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/G20",
+        "https://www.weforum.org/stories/geographies-in-depth/african-union-g20-world-leaders"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "At 23:38 UTC on 3 June 2024, the Chang'e 6 ascender (carrying the samples) took off from the far side of the Moon and entered the predetermined circumlunar orbit. Jun 25, 2024 · A Chinese probe has returned to Earth carrying the first samples ever taken from the far side of the moon.",
+      "context_id": "https://en.wikipedia.org/wiki/Chang'e_6",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Chang'e_6",
+        "https://www.npr.org/2024/06/24/nx-s1-5015208/china-return-first-ever-sample-return-moon-far-side"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "“One of the most acclaimed, in-demand superstars of comedy” (Jason Zinoman, The New York Times) Taylor Tomlinson explores all the things she’s changed her mind about, from the serious to the absurd, in her hilarious, heartfelt, and brilliant debut. Actually, Nevermind is a collection of sharply funny, deeply honest essays from comedian Taylor Tomlinson, on the art of changing your mind.",
+      "context_id": "https://www.simonandschuster.com/books/Actually-Nevermind/Taylor-Tomlinson/9781668097236",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.simonandschuster.com/books/Actually-Nevermind/Taylor-Tomlinson/9781668097236",
+        "https://www.goodreads.com/book/show/244294721-actually-nevermind"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Hippopotamus is the 23rd studio album by American rock and pop duo Sparks. It was released on September 8, 2017, through BMG Rights Management and The End Records, their first record issued on a major label for decades.Following the 2009 radio musical The Seduction of Ingmar Bergman and Sparks' subsequent collaboration with Franz Ferdinand in FFS, the release of Hippopotamus marked a return to the traditional Sparks format of \"short, literate, witty pop songs\", mixing elements from the band's various stylistic periods.Hippopotamus was met with critical acclaim, and entered the UK Albums Chart at no. 7, Sparks' first UK top-ten appearance in over 40 years. The National Museum of the Maldives, established on 11 November 1952 by Prime Minister Mohamed Amin Didi, serves as the nation's primary repository for preserving and displaying artifacts that chronicle the archipelago's history from prehistoric set…",
+      "context_id": "https://en.wikipedia.org/wiki/Probably_Nothing",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Probably_Nothing",
+        "https://grokipedia.com/page/national_museum_maldives"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The symbol -, known in Unicode as hyphen-minus, is the form of hyphen most commonly used in digital documents. On most keyboards, it is the only character that resembles a minus sign or a dash, so it is also used for these. The name hyphen-minus derives from the original ASCII standard, where it was called hyphen (minus). The character is referred to as a hyphen, a minus sign, or a dash according to the context where it is being used. A is the pseudonym used by the primary antagonist in the American mystery teen drama television series Pretty Little Liars, which originally aired on ABC Family (later...",
+      "context_id": "https://en.wikipedia.org/wiki/-",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/-",
+        "https://grokipedia.com/page/A_(Pretty_Little_Liars)"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Observing that face-to-face communication of the type that online videos convey has been \"fine-tuned by millions of years of evolution\", TED curator Chris Anderson referred to several YouTube contributors and asserted that \"what Gutenberg did for writing, online video can now do for face-to-face communication\". Anderson asserted that it's not far-fetched to say that online video will dramatically accelerate scientific advance, and that video contributors may be about to launch \"the biggest learning cycle in human history.\" In education, for example, the Khan Academy grew from YouTube video tutoring sessions for founder Salman Khan's cousin into what Forbes'  Michael Noer called \"the largest school in the world\", with technology poised to disrupt how people learn.",
+      "context_id": "c17833",
+      "retrieval_score": 0.5138624310493469,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The relocation of Indonesia's capital from Jakarta has been proposed since the administration of the first president Sukarno, with Palangka Raya being planned as the future capital when he inaugurated the city in 1957. Oct 19, 2026 · But in 2019, former president Joko Widodo, known commonly as Jokowi, made the ambitious call to build a glittering new capital city deep in the jungle of Borneo.",
+      "context_id": "https://en.wikipedia.org/wiki/Nusantara",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Nusantara",
+        "https://www.abc.net.au/news/2026-10-19/indonesias-new-capital-nusantara-not-living-up-to-promise/107255734"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "House of the Dragon is an American fantasy drama television series created by George R. R. Martin and Ryan Condal for HBO. A prequel to Game of Thrones (2011–2019), it is the second television series in the Game of Thrones franchise. The series is set two hundred years before the events of Game of Thrones and chronicles the events leading up to the House Targaryen civil war, known as the \"Dance of the Dragons\", and the war itself.",
+      "context_id": "https://en.wikipedia.org/wiki/House_of_the_Dragon",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/House_of_the_Dragon",
+        "https://en.wikipedia.org/wiki/Game_of_Thrones_(franchise)"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "After losing the 1970 general election, Labour returned to opposition, but retained Harold Wilson as Leader. Heath's government soon ran into trouble over Northern Ireland and a dispute with miners in 1973 which led to the \"three-day week\". The 1970s proved a difficult time to be in government for both the Conservatives and Labour due to the 1973 oil crisis which caused high inflation and a global recession. The Labour Party was returned to power again under Wilson a few weeks after the February 1974 general election, forming a minority government with the support of the Ulster Unionists. The Conservatives were unable to form a government alone as they had fewer seats despite receiving more votes numerically. It was the first general election since 1924 in which both main parties had received less than 40% of the popular vote and the first of six successive general elections in which Labour failed to reach 40% of the popular vote. In a bid to gain a majority, a second election was soon called for October 1974 in which Labour, still with Harold Wilson as leader, won a majority of three, gaining just 18 seats taking its total to 319.",
+      "context_id": "c13218",
+      "retrieval_score": 0.25661876797676086,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Gregorian calendar is a solar calendar. A regular Gregorian year consists of 365 days, but as in the Julian calendar, in a leap year, a leap day is added to February. In the Julian calendar a leap year occurs every 4 years, but the Gregorian calendar omits 3 leap days every 400 years. In the Julian calendar, this leap day was inserted by doubling 24 February, and the Gregorian reform did not change the date of the leap day. In the modern period, it has become customary to number the days from the beginning of the month, and February 29th is often considered as the leap day. Some churches, notably the Roman Catholic Church, delay February festivals after the 23rd by one day in leap years.",
+      "context_id": "c06006",
+      "retrieval_score": 0.4165632724761963,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The numero sign or numero symbol, № (also represented as Nº, No̱, No., or no.), is a typographic abbreviation of the word number(s) indicating ordinal numeration, especially in names and titles. For example, using the numero sign, the written long-form of the address \"Number 17 Cherry Tree Lane\" is shortened to \"№ 17 Cherry Tree Ln.\", yet both forms are spoken long.Typographically, the numero sign combines as a single ligature the uppercase Latin letter ⟨N⟩ with a (usually superscript) lowercase letter ⟨o⟩, sometimes underlined, resembling the masculine ordinal indicator º. The ligature has a code point in Unicode as a precomposed character, U+2116 № NUMERO SIGN.The Oxford English Dictionary derives the numero sign from Latin numero, the ablative form of numerus (\"number\", with the ablative denotations of \"by the number, with the number\"). In Romance languages, the numero sign is understood as an abbreviation of the word for \"number\", e.g. Italian numero, French numéro, and Portuguese and Spanish número.This article describes other typographical abbreviations for \"number\" in different languages, in addition to the numero sign proper. McGaughey is an Irish surname of Gaelic origin, anglicized from Mag Eochaidh or Mac Eachaidh, translating to \"son of Eochaidh,\" a personal name derived from each meaning \"horse\" or \"horseman.\" The name traces its roots primarily to Ulster in norther…",
+      "context_id": "https://en.wikipedia.org/wiki/No.",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/No.",
+        "https://grokipedia.com/page/mcgaughey"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Yertle the Turtle and Other Stories is a children's picture book written and illustrated by Dr.",
+      "context_id": "https://grokipedia.com/page/Yertle_the_Turtle_and_Other_Stories",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://grokipedia.com/page/Yertle_the_Turtle_and_Other_Stories"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Cuban immigrants in the 1960s brought the Cuban sandwich, medianoche, Cuban espresso, and croquetas, all of which have grown in popularity to all Miamians, and have become symbols of the city's varied cuisine. Today, these are part of the local culture, and can be found throughout the city in window cafés, particularly outside of supermarkets and restaurants. Restaurants such as Versailles restaurant in Little Havana is a landmark eatery of Miami. Located on the Atlantic Ocean, and with a long history as a seaport, Miami is also known for its seafood, with many seafood restaurants located along the Miami River, and in and around Biscayne Bay. Miami is also the home of restaurant chains such as Burger King, Tony Roma's and Benihana.",
+      "context_id": "c14483",
+      "retrieval_score": 0.5702155232429504,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Use \"and continue from there\" to clearly signal the continuation of a process, discussion, or activity from a specific stage or point. It's effective when you want to indicate a logical sequence or progression. High quality example sentences with “continue from there” in context from reliable sources - Ludwig is the linguistic search engine that helps you to write better in English",
+      "context_id": "https://ludwig.guru/s/and+continue+from+there",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://ludwig.guru/s/and+continue+from+there",
+        "https://ludwig.guru/s/continue+from+there"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "On 12 March 1999, the Czech Republic, Hungary, and Poland joined NATO; Bulgaria, Estonia, Latvia, Lithuania, Romania, and Slovakia joined in March 2004; Albania joined on 1 April 2009.",
+      "context_id": "c02016",
+      "retrieval_score": 0.6898828744888306,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "If the second digit is 8 or 9, flavours are less sweet and more bland. Most numbers starting with 9, mostly containing 9 and containing 3 in a middle spot are incredibly sour. You're lying if you're saying 9 is not metallic!! 9 is metallic, shiny and grey like. Tastes like metal, feels like metal and looks like a classy piece of metal!",
+      "context_id": "https://www.reddit.com/r/Synesthesia/comments/ucnank/what_numbers_taste_like/",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.reddit.com/r/Synesthesia/comments/ucnank/what_numbers_taste_like/",
+        "https://www.reddit.com/r/Synesthesia/comments/1d2gz7v/when_you_see_or_hear_the_number_9_what_do_you_see/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Where, Inc. (website Where.com) was a Boston-based American location-based services and advertising company. Founded in 2004 as uLocate Communications Inc. and rebranded to Where around 2008, it developed the Where mobile app (available on iOS, Andr… In informal language, we often use where, when or why to introduce defining relative clauses instead of at which, on which or for which. … Where is a wh-word. We use where to ask questions, as a conjunction and to introduce relative clauses. … We can use where to ask for information about place: …",
+      "context_id": "https://grokipedia.com/page/Where_company",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://grokipedia.com/page/Where_company",
+        "https://dictionary.cambridge.org/dictionary/english/where"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Mar Menor is now legally represented by a group of citizens, scientists and officials; furthermore, anyone can bring legal action on behalf of Mar Menor, without first having to prove legal standing. Jun 19, 2025 · Mar Menor, a 135-square-kilometer (52-square-mile) lagoon in southern Spain, is the only ecosystem in Europe that can be named a victim in a legal case. In September 2022, the Spanish Senate granted the largest saltwater lagoon in the Mediterranean legal personhood.",
+      "context_id": "https://en.wikipedia.org/wiki/Mar_Menor",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Mar_Menor",
+        "https://biographic.com/a-spanish-lagoon-was-granted-legal-personhood-then-what-happened/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Early progress toward the development of vaccines occurred throughout this period, primarily in the form of academic and government-funded basic research directed toward the identification of the pathogens responsible for common communicable diseases. In 1885 Louis Pasteur and Pierre Paul Émile Roux created the first rabies vaccine. The first diphtheria vaccines were produced in 1914 from a mixture of diphtheria toxin and antitoxin (produced from the serum of an inoculated animal), but the safety of the inoculation was marginal and it was not widely used. The United States recorded 206,000 cases of diphtheria in 1921 resulting in 15,520 deaths. In 1923 parallel efforts by Gaston Ramon at the Pasteur Institute and Alexander Glenny at the Wellcome Research Laboratories (later part of GlaxoSmithKline) led to the discovery that a safer vaccine could be produced by treating diphtheria toxin with formaldehyde. In 1944, Maurice Hilleman of Squibb Pharmaceuticals developed the first vaccine against Japanese encephelitis. Hilleman would later move to Merck where he would play a key role in the development of vaccines against measles, mumps, chickenpox, rubella, hepatitis A, hepatitis B, and meningitis.",
+      "context_id": "c07601",
+      "retrieval_score": 0.5579701662063599,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Twilight Princess received the awards for Best Artistic Design, Best Original Score, and Best Use of Sound from IGN for its GameCube version. Both IGN and Nintendo Power gave Twilight Princess the awards for Best Graphics and Best Story. Twilight Princess received Game of the Year awards from GameTrailers, 1UP.com, Electronic Gaming Monthly, Game Informer, Games Radar, GameSpy, Spacey Awards, X-Play and Nintendo Power. It was also given awards for Best Adventure Game from the Game Critics Awards, X-Play, IGN, GameTrailers, 1UP.com, and Nintendo Power. The game was considered the Best Console Game by the Game Critics Awards and GameSpy. The game placed 16th in Official Nintendo Magazine's list of the 100 Greatest Nintendo Games of All Time. IGN ranked the game as the 4th-best Wii game. Nintendo Power ranked the game as the third-best game to be released on a Nintendo system in the 2000s decade.",
+      "context_id": "c00310",
+      "retrieval_score": 0.49483799934387207,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "\"What's My Name?\" is a song recorded by Barbadian singer Rihanna, for her fifth studio album Loud (2010). Featuring guest vocals from Canadian rapper Drake, the song was released as the second single from Loud on October 25, 2010, through Def Jam Recordings and in Germany on January 21, 2011, as a single through Universal Music Group. The dancehall-infused electro-R&B song was produced by the Norwegian production duo Stargate, and was written by the duo along with Ester Dean, Traci Hale, and Drake. Lyrically, it incorporates themes of romance and sex. The song was well received by music critics, who were complimentary towards its production, lyrical content and Rihanna's vocal performance. Drake's contribution was also praised, though a few suggested his rapping was typical or that his presence unnecessary.\"What's My Name?\" topped the US Billboard Hot 100 chart, giving Rihanna her third number-one single in 2010, as well as her eighth overall on the chart. The song also topped the charts in Hungary and the United Kingdom and reached the top five in Canada, Ireland, New Zealand, Norway and Slovakia. The song is certified six-times Platinum in the US and Gold or higher in eight additional countries. The song received a nomination at the 54th Grammy Awards for Best Rap/Sung Collaboration.An accompanying music video, directed by Philip Andelman, plays a romantic encounter between Rihanna and Drake in a grocery store along with romantic scenes between the pair and Rihanna walking through Manhattan's Lower East Side. \"What's My Name?\" was promoted with live performances, including Saturday Night Live in the United States and the series 7 finale of The X Factor in the United Kingdom in December 2010.",
+      "context_id": "https://en.wikipedia.org/wiki/What's_My_Name?_(Rihanna_song)",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/What's_My_Name?_(Rihanna_song)"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Elon Musk initiated an acquisition of the American social media company Twitter, Inc. (now X Corp.) on April 14, 2022, and concluded it on October 27, 2022. Musk had begun buying shares of the company in January 2022, becoming its largest shareholder by April with a 9.1 percent ownership stake. Oct 28, 2022 · NEW YORK, Oct 28 (Reuters) - Elon Musk has taken ownership of Twitter Inc (TWTR.N), opens new tab with brutal efficiency, firing top executives but providing little clarity over how he will...",
+      "context_id": "https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk",
+        "https://www.reuters.com/markets/deals/elon-musk-completes-44-bln-acquisition-twitter-2022-10-28/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Palilalia is defined as the repetition of the speaker's words or phrases, often for a varying number of repeats. Feb 18, 2026 · The question “Can you repeat that?” is a simple way to ask someone to repeat something because you didn’t hear it or fully understand what they were saying. In this article, we’ll explain when and how to use this phrase, plus provide alternatives for both casual and professional settings.",
+      "context_id": "https://en.wikipedia.org/wiki/Palilalia",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Palilalia",
+        "https://www.wikihow.com/Can-You-Repeat-That"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Red is the color most commonly associated with joy and well being. It is the color of celebration and ceremony. A red carpet is often used to welcome distinguished guests. Red is also the traditional color of seats in opera houses and theaters. Scarlet academic gowns are worn by new Doctors of Philosophy at degree ceremonies at Oxford University and other schools. In China, it is considered the color of good fortune and prosperity, and it is the color traditionally worn by brides. In Christian countries, it is the color traditionally worn at Christmas by Santa Claus, because in the 4th century the historic Saint Nicholas was the Greek Christian Bishop of Myra, in modern-day Turkey, and bishops then dressed in red.",
+      "context_id": "c17563",
+      "retrieval_score": 0.35919445753097534,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "According to Anant Agarwal, when 2U acquired edX, it “made a legally binding commitment to preserve and advance edX’s founding mission...\" Jun 29, 2021 · edX acquired by education technology company 2U; proceeds to be invested in nonprofit Today, Harvard, the Massachusetts Institute of Technology, and edX announced a joint effort with education technology company 2U to further the reach and impact of online learning across the world.",
+      "context_id": "https://en.wikipedia.org/wiki/EdX",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/EdX",
+        "https://news.harvard.edu/gazette/story/2021/06/edx-acquired-by-education-technology-company-2u/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "After the Revolution of 1979, as the new government imposed new laws and standards, a new age in Iranian cinema emerged, starting with Viva... by Khosrow Sinai and followed by many other directors, such as Abbas Kiarostami and Jafar Panahi. Kiarostami, an admired Iranian director, planted Iran firmly on the map of world cinema when he won the Palme d'Or for Taste of Cherry in 1997. The continuous presence of Iranian films in prestigious international festivals, such as the Cannes Film Festival, the Venice Film Festival, and the Berlin International Film Festival, attracted world attention to Iranian masterpieces. In 2006, six Iranian films, of six different styles, represented Iranian cinema at the Berlin International Film Festival. Critics considered this a remarkable event in the history of Iranian cinema.",
+      "context_id": "c16652",
+      "retrieval_score": 1.073671579360962,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    }
+  ]
+}

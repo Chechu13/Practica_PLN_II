@@ -1,0 +1,90 @@
+W1202 10:16:16.676000 159224 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Dispositivo: cuda
+Estrategia: few
+Modelo base: Qwen/Qwen2.5-1.5B-Instruct
+Épocas: 3
+FIT: 224 | DEV: 56 | TEST reservado: 70
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 5420.43it/s]
+
+Recuperando contextos locales de train...
+Contextos recuperados: 25/224
+Contextos recuperados: 50/224
+Contextos recuperados: 75/224
+Contextos recuperados: 100/224
+Contextos recuperados: 125/224
+Contextos recuperados: 150/224
+Contextos recuperados: 175/224
+Contextos recuperados: 200/224
+Contextos recuperados: 224/224
+Recuperando contextos locales de TEST...
+Contextos recuperados: 25/70
+Contextos recuperados: 50/70
+Contextos recuperados: 70/70
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Ejemplos seleccionados:
+
+Ejemplo 1
+Pregunta: When did Tito introduce the self-management system that distinguished Yugoslavia from other socialist countries?
+Respuesta: 1951
+
+Ejemplo 2
+Pregunta: In what region are the Zagorci found?
+Respuesta: northern Croatia
+
+Ejemplo 3
+Pregunta: Who was summoned to oversee the 2004 presidential election?
+Respuesta: the Organization for Security and Cooperation in Europe (OSCE) sent a team of observers to monitor the presidential elections in 2004
+
+Ejemplo 4
+Pregunta: Is that the one you meant?
+Respuesta: 
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|7         | 26/338 [00:00<00:01, 244.31it/s]Loading weights:  15%|#5        | 51/338 [00:00<00:01, 220.40it/s]Loading weights:  22%|##1       | 74/338 [00:00<00:01, 163.94it/s]Loading weights:  28%|##7       | 93/338 [00:00<00:01, 158.31it/s]Loading weights:  44%|####3     | 148/338 [00:00<00:00, 264.53it/s]Loading weights:  52%|#####2    | 177/338 [00:00<00:00, 236.03it/s]Loading weights: 100%|##########| 338/338 [00:00<00:00, 402.09it/s]
+W1202 10:17:37.604000 159224 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\transformers\modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 2,179,072 || all params: 1,545,893,376 || trainable%: 0.1410
+
+Iniciando fine-tuning...
+Epoch 1/3 | Paso 25/224 | Loss: 1.1452
+Epoch 1/3 | Paso 50/224 | Loss: 0.0499
+Epoch 1/3 | Paso 75/224 | Loss: 5.1339
+Epoch 1/3 | Paso 100/224 | Loss: 0.0111
+Epoch 1/3 | Paso 125/224 | Loss: 0.0052
+Epoch 1/3 | Paso 150/224 | Loss: 1.8149
+Epoch 1/3 | Paso 175/224 | Loss: 0.0193
+Epoch 1/3 | Paso 200/224 | Loss: 0.0544
+Epoch 1/3 | Paso 224/224 | Loss: 0.9506
+Epoch 1 | Loss media: 1.3237
+Epoch 2/3 | Paso 25/224 | Loss: 0.0127
+Epoch 2/3 | Paso 50/224 | Loss: 0.0068
+Epoch 2/3 | Paso 75/224 | Loss: 0.0434
+Epoch 2/3 | Paso 100/224 | Loss: 0.5852
+Epoch 2/3 | Paso 125/224 | Loss: 1.0766
+Epoch 2/3 | Paso 150/224 | Loss: 6.3200
+Epoch 2/3 | Paso 175/224 | Loss: 0.0007
+Epoch 2/3 | Paso 200/224 | Loss: 0.2382
+Epoch 2/3 | Paso 224/224 | Loss: 0.0024
+Epoch 2 | Loss media: 0.5787
+Epoch 3/3 | Paso 25/224 | Loss: 0.0078
+Epoch 3/3 | Paso 50/224 | Loss: 0.0036
+Epoch 3/3 | Paso 75/224 | Loss: 0.0080
+Epoch 3/3 | Paso 100/224 | Loss: 0.1007
+Epoch 3/3 | Paso 125/224 | Loss: 0.0034
+Epoch 3/3 | Paso 150/224 | Loss: 0.0087
+Epoch 3/3 | Paso 175/224 | Loss: 0.0003
+Epoch 3/3 | Paso 200/224 | Loss: 0.0019
+Epoch 3/3 | Paso 224/224 | Loss: 0.0387
+Epoch 3 | Loss media: 0.4316
+Evaluación TEST: 10/70
+Evaluación TEST: 20/70
+Evaluación TEST: 30/70
+Evaluación TEST: 40/70
+Evaluación TEST: 50/70
+Evaluación TEST: 60/70
+Evaluación TEST: 70/70
+Métricas TEST: {"exact_match": 58.57, "f1_score": 65.01, "bleu_score": 62.4, "rouge_score": 66.47, "total_evaluated": 70, "decoding": "greedy", "max_new_tokens": 64}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Adaptador guardado en: C:\Users\chech\Practica_PLN_II\models\prompt_training_controlled_qwen15\qwen15_lora_controlled_few
+Metadatos guardados en: C:\Users\chech\Practica_PLN_II\models\prompt_training_controlled_qwen15\qwen15_lora_controlled_few\metadata.json

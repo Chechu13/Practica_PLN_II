@@ -1,0 +1,23 @@
+W1202 11:11:51.854000 168804 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Dispositivo: cuda
+Estrategia: zero
+Modelo base: Qwen/Qwen2.5-1.5B-Instruct
+Épocas: 3
+FIT: 224 | DEV: 56 | TEST reservado: 70
+Recuperador: fallback_current
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 5523.90it/s]
+Traceback (most recent call last):
+  File "C:\Users\chech\Practica_PLN_II\scripts\experiments\train_qwen15_controlled_prompt.py", line 419, in <module>
+    main()
+  File "C:\Users\chech\Practica_PLN_II\scripts\experiments\train_qwen15_controlled_prompt.py", line 303, in main
+    train_samples = retrieve_samples_cached(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chech\Practica_PLN_II\src\retrieval\retriever_variants.py", line 296, in retrieve_samples_cached
+    result = retriever.retrieve(str(sample["question"]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chech\Practica_PLN_II\src\retrieval\fallback_retriever.py", line 248, in retrieve
+    print(
+  File "C:\Users\chech\AppData\Local\Python\pythoncore-3.12-64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f6ab' in position 0: character maps to <undefined>

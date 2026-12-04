@@ -1,0 +1,3 @@
+W1202 11:29:50.950000 165144 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+usage: train_qwen15_controlled_prompt.py [-h] --prompt {zero,one,few}
+train_qwen15_controlled_prompt.py: error: unrecognized arguments: --retriever context_current

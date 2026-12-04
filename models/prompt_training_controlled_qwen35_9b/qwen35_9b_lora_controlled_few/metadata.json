@@ -20,16 +20,16 @@
   "training_losses": [
     {
       "epoch": 1,
-      "mean_loss": 0.8529160564037739
+      "mean_loss": 0.9343355007340766
     }
   ],
-  "training_seconds": 1649.3173901,
-  "peak_vram_gib": 12.901299953460693,
+  "training_seconds": 497.039179500076,
+  "peak_vram_gib": 12.982138633728027,
   "dependency_versions": {
     "torch": "2.11.0+cu128",
-    "transformers": "5.17.0",
-    "peft": "0.21.0",
-    "accelerate": "1.15.0",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
     "bitsandbytes": "0.50.2"
   },
   "cuda": {

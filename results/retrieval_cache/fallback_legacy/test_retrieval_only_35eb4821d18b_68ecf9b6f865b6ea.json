@@ -1,0 +1,757 @@
+{
+  "retriever": "fallback_legacy",
+  "split": "test",
+  "policy": "retrieval_only",
+  "index_sha256": "35eb4821d18b42a62c1d34d43986bc73766fa4e9b5ee0a6722c2e861b7c6bdb7",
+  "question_sha256": "68ecf9b6f865b6ea",
+  "questions": [
+    "Who wrote that Baptists called themselves \"the Christians commonly—though falsely—called Anabaptists\"?",
+    "Whom did Darwin help with research into marine invertebrates?",
+    "On what date was part of Eastchester annexed by New York City?",
+    "What game won Game of the Year at The Game Awards 2023?",
+    "How was a Vestal punished for losing her chastity?",
+    "During what period did Sindh's \"black power\" movement take place?",
+    "At what location did Carl Menger and Friedrich von Wieser influence Hayek?",
+    "What practice is followed by the She ethnic minority in Zhejiang?",
+    "When an object remains still on a surface, which force is counterbalanced by static friction?",
+    "Which gymnast won the women's all-around title at the 2024 Summer Olympics?",
+    "Which dielectric is made from matte glass and polyester?",
+    "42.",
+    "What PC magazine said that the iPod had \"altered the landscape for portable audio players\"?",
+    "Which studio developed Baldur's Gate 3?",
+    "Who became prime minister after the 2024 United Kingdom general election?",
+    "On what date did the Grand Canyon mid-air collision occur?",
+    "How many Americans were determined to have intermediate health literacy?",
+    "When was Planck awarded the Nobel Prize in Physics for discovering energy quanta?",
+    "Which country won the 2023 Cricket World Cup?",
+    "What street marks the dividing line between Harlem and Washington Heights?",
+    "Both, I think.",
+    "When was Dyrrachium captured by the Normans?",
+    "The second one.",
+    "Which classic title was initially available through Xbox Live Arcade?",
+    "What does the Royal Institute of British Architects recognize with the Stirling Prize?",
+    "What settlement contains the pub called The Vine?",
+    "Which of the following?",
+    "Researchers date the oldest known full-body impression of a flying insect to which period?",
+    "Which asteroid moon did NASA's DART spacecraft strike in 2022?",
+    "What reward did the Great Internet Mersenne Prime Search offer for discovering a prime number with at least ten million digits?",
+    "What share of the total population did the szlachta constitute in 1791?",
+    "Around three or four.",
+    "What time does the clock on my wall show?",
+    "Which work by von Neumann came out in 1944?",
+    "Who constructed the temple at Göbekli Tepe?",
+    "Who advocated creating an agency devoted exclusively to undermining the ideology of Islamism?",
+    "What island is believed to be the modern-day equivalent of the one Legazpi named Los Barbudos?",
+    "What is the square root of a banana?",
+    "Who was the earliest Western translator of One Thousand and One Nights?",
+    "From what did Spiro, Oklahoma, derive its name?",
+    "Which street is Masjid Bilal on?",
+    "Which high-end electronics line launched by Dell failed to compete with Apple products?",
+    "In what year did Hudson first present his two-hour daylight-saving theory to the Wellington Philosophical Society?",
+    "What amount does Barcelona contribute to UNICEF annually?",
+    "When did the National Archives announce plans to offer its Universal Newsreels collection for online purchase?",
+    "Which medicines may also provoke asthma?",
+    "What caused damage to Westminster Abbey on 15 November 1940?",
+    "What was Brian May and Roger Taylor's pre-Queen band called?",
+    "In which Armenian city does Russia maintain a military base?",
+    "Which language is official in Texas?",
+    "Which of my earlier questions did you get wrong?",
+    "What new name did SBVT adopt?",
+    "Which modern technologies saw their first use during the Crimean War?",
+    "Who founded the Royal School of Mines?",
+    "Which egg-laying mammal has a duck-like bill?",
+    "When was UNFPA placed under the authority of the United Nations General Assembly?",
+    "Good morning.",
+    "At what location was a hoard dating from Visigothic Spain discovered?",
+    "Who placed Warsaw 32nd in a ranking of the world's most livable cities?",
+    "Which scientist received the 2022 Nobel Prize in Physiology or Medicine?",
+    "When was deuterium discovered?",
+    "Which word was named Cambridge Dictionary's Word of the Year for 2024?",
+    "Which two countries are connected by the Viking Link power cable?",
+    "Which PlayStation 3 game can use a connected PlayStation Portable as a rear-view mirror?",
+    "On which two concepts does the Neo-Eriksonian identity-status paradigm center?",
+    "When was the RhB system first tested in a trial?",
+    "About how many foxes inhabit the City of London?",
+    "How much did she pay for them?",
+    "Who was the first woman Songtsan Gampo married?",
+    "In a 2015 Gallup Poll, what proportion of Swiss respondents identified as convinced atheists?"
+  ],
+  "retrieved_at": "2026-12-02T10:18:35.741536+00:00",
+  "retrievals": [
+    {
+      "context": "Smyth, convinced that his self-baptism was invalid, applied with the Mennonites for membership. He died while waiting for membership, and some of his followers became Mennonites. Thomas Helwys and others kept their baptism and their Baptist commitments. The modern Baptist denomination is an outgrowth of Smyth's movement. Baptists rejected the name Anabaptist when they were called that by opponents in derision. McBeth writes that as late as the 18th century, many Baptists referred to themselves as \"the Christians commonly—though falsely—called Anabaptists.\"",
+      "context_id": "c11209",
+      "retrieval_score": 0.6671646237373352,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Darwin went to Edinburgh University in 1825 to study medicine. In his second year he neglected his medical studies for natural history and spent four months assisting Robert Grant's research into marine invertebrates. Grant revealed his enthusiasm for the transmutation of species, but Darwin rejected it. Starting in 1827, at Cambridge University, Darwin learnt science as natural theology from botanist John Stevens Henslow, and read Paley, John Herschel and Alexander von Humboldt. Filled with zeal for science, he studied catastrophist geology with Adam Sedgwick.",
+      "context_id": "c11378",
+      "retrieval_score": 0.635036826133728,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The consolidation of the Bronx into New York City proceeded in two stages. In 1873, the state legislature annexed Kingsbridge, West Farms and Morrisania to New York, effective in 1874; the three towns were abolished in the process. In 1895, three years before New York's consolidation with Brooklyn, Queens and Staten Island, the whole of the territory east of the Bronx River, including the Town of Westchester (which had voted in 1894 against consolidation) and portions of Eastchester and Pelham, were annexed to the city. City Island, a nautical community, voted to join the city in 1896.",
+      "context_id": "c18218",
+      "retrieval_score": 1.1450474262237549,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Baldur's Gate 3 led the show with nine nominations and six wins, including Game of the Year and Best Performance for Neil Newbon. Several new games were announced during the show, including Marvel's Blade, Lost Records: Bloom & Rage, and Visions of Mana. Dec 8, 2023 · Not only did Baldur's Gate 3 win Game of the Year and shadow drop its Xbox version, but it also won Best Community Support, Best RPG, Best Multiplayer, and the Player's Voice category.",
+      "context_id": "https://en.wikipedia.org/wiki/The_Game_Awards_2023",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/The_Game_Awards_2023",
+        "https://www.ign.com/articles/the-game-awards-2023-winners-the-full-list"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "A Vestal's dress represented her status outside the usual categories that defined Roman women, with elements of both virgin bride and daughter, and Roman matron and wife. Unlike male priests, Vestals were freed of the traditional obligations of marrying and producing children, and were required to take a vow of chastity that was strictly enforced: a Vestal polluted by the loss of her chastity while in office was buried alive. Thus the exceptional honor accorded a Vestal was religious rather than personal or social; her privileges required her to be fully devoted to the performance of her duties, which were considered essential to the security of Rome.",
+      "context_id": "c17770",
+      "retrieval_score": 1.1699905395507812,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Siddi are an ethnic group inhabiting India and Pakistan whose members are descended from Bantu peoples from Southeast Africa that were brought to the Indian subcontinent as slaves by Arab and Portuguese merchants. Although it is commonly believed locally that \"Siddi\" derives from a word meaning \"black\", the term is actually derived from \"Sayyid\", the title borne by the captains of the Arab vessels that first brought Siddi settlers to the area. In the Makran strip of the Sindh and Balochistan provinces in southwestern Pakistan, these Bantu descendants are known as the Makrani. There was a brief \"Black Power\" movement in Sindh in the 1960s and many Siddi are proud of and celebrate their African ancestry.",
+      "context_id": "c04989",
+      "retrieval_score": 0.5434685945510864,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Initially sympathetic to Wieser's democratic socialism, Hayek's economic thinking shifted away from socialism and toward the classical liberalism of Carl Menger after reading von Mises' book Socialism. It was sometime after reading Socialism that Hayek began attending von Mises' private seminars, joining several of his university friends, including Fritz Machlup, Alfred Schutz, Felix Kaufmann, and Gottfried Haberler, who were also participating in Hayek's own, more general, private seminar. It was during this time that he also encountered and befriended noted political philosopher Eric Voegelin, with whom he retained a long-standing relationship.",
+      "context_id": "c14357",
+      "retrieval_score": 1.1848337650299072,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Islam arrived 1,400 years ago in Zhejiang. Today Islam is practiced by a small number of people including virtually all the Hui Chinese living in Zhejiang. Another religion present in the province is She shamanism (practiced by She ethnic minority).",
+      "context_id": "c04550",
+      "retrieval_score": 0.561674177646637,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Pushing against an object on a frictional surface can result in a situation where the object does not move because the applied force is opposed by static friction, generated between the object and the table surface. For a situation with no movement, the static friction force exactly balances the applied force resulting in no acceleration. The static friction increases or decreases in response to the applied force up to an upper limit determined by the characteristics of the contact between the surface and the object.",
+      "context_id": "c20204",
+      "retrieval_score": 0.664266049861908,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "By 1954, Olympic Games apparatus and events for both men and women had been standardized in modern format, and uniform grading structures (including a point system from 1 to 15) had been agreed upon. At this time, Soviet gymnasts astounded the world with highly disciplined and difficult performances, setting a precedent that continues. The new medium of television has helped publicize and initiate a modern age of gymnastics. Both men's and women's gymnastics now attract considerable international interest, and excellent gymnasts can be found on every continent. Nadia Comăneci received the first perfect score, at the 1976 Summer Olympics held in Montreal, Canada. She was coached in Romania by coach, (Hungarian ethnicity), Béla Károlyi. Comaneci scored four of her perfect tens on the uneven bars, two on the balance beam and one in the floor exercise. Even with Nadia's perfect scores, the Romanians lost the gold medal to the Soviet Union. Nevertheless, Comaneci became an Olympic icon.",
+      "context_id": "c06235",
+      "retrieval_score": 0.5676372051239014,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "There are quite a few different dielectrics that can be chosen to provide different insulating values depending on the requirements of the circuit. Some of these dielectrics are polytetrafluoroethylene (Teflon), FR-4, FR-1, CEM-1 or CEM-3. Well known pre-preg materials used in the PCB industry are FR-2 (phenolic cotton paper), FR-3 (cotton paper and epoxy), FR-4 (woven glass and epoxy), FR-5 (woven glass and epoxy), FR-6 (matte glass and polyester), G-10 (woven glass and epoxy), CEM-1 (cotton paper and epoxy), CEM-2 (cotton paper and epoxy), CEM-3 (non-woven glass and epoxy), CEM-4 (woven glass and epoxy), CEM-5 (woven glass and polyester). Thermal expansion is an important consideration especially with ball grid array (BGA) and naked die technologies, and glass fiber offers the best dimensional stability.",
+      "context_id": "c16274",
+      "retrieval_score": 1.1595165729522705,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "42.6 Years is an upcoming American science fiction romantic comedy film directed by Michael Schwartz with a script by Seth Reiss. The film is set to star Andy Samberg, Annette Bening, Florence Pugh, and Alia Shawkat. The Automatgevär m/42 (AG m/42), also known as the Ljungman, is a Swedish semi-automatic battle rifle chambered for the 6.5×55mm cartridge, designed by Erik Eklund at AB C.J.",
+      "context_id": "https://en.wikipedia.org/wiki/42.6_Years",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/42.6_Years",
+        "https://grokipedia.com/page/Automatgevär_m/42"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "iPods have won several awards ranging from engineering excellence,[not in citation given] to most innovative audio product, to fourth best computer product of 2006. iPods often receive favorable reviews; scoring on looks, clean design, and ease of use. PC World says that iPod line has \"altered the landscape for portable audio players\". Several industries are modifying their products to work better with both the iPod line and the AAC audio format. Examples include CD copy-protection schemes, and mobile phones, such as phones from Sony Ericsson and Nokia, which play AAC files rather than WMA.",
+      "context_id": "c00267",
+      "retrieval_score": 0.6460270285606384,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The India Gate built in 1931 was inspired by the Arc de Triomphe in Paris. It is the national monument of India commemorating the 90,000 soldiers of the Indian Army who lost their lives while fighting for the British Raj in World War I and the Third Anglo-Afghan War.",
+      "context_id": "c05116",
+      "retrieval_score": 0.4252249002456665,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In February 1974, the British Prime Minister, Edward Heath, advised the Queen to call a general election in the middle of her tour of the Austronesian Pacific Rim, requiring her to fly back to Britain. The election resulted in a hung parliament; Heath's Conservatives were not the largest party, but could stay in office if they formed a coalition with the Liberals. Heath only resigned when discussions on forming a coalition foundered, after which the Queen asked the Leader of the Opposition, Labour's Harold Wilson, to form a government.",
+      "context_id": "c07093",
+      "retrieval_score": 0.6228116750717163,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "On June 30, 1956, a Lockheed L-1049A Super Constellation operating as TWA Flight 2, was struck by a Douglas DC-7 Mainliner operating as United Air Lines Flight 718 over Grand Canyon National Park, Arizona. The Constellation fell into the canyon, while the DC-7 slammed into a cliff. The 1956 Grand Canyon was a mid-air collision that happened on Saturday, 30 June 1956 at 10:32 am Mountain Standard Time. A United Airlines plane running as United Airlines Flight 718 hit another airplane owned by Trans World Airlines (TWA), operating as Trans World Airlines Flight 2.",
+      "context_id": "https://en.wikipedia.org/wiki/1956_Grand_Canyon_mid-air_collision",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/1956_Grand_Canyon_mid-air_collision",
+        "https://simple.wikipedia.org/wiki/1956_Grand_Canyon_mid-air_collision"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "At the time of this entry, we were not able to identify any specific nutrition literacy studies in the U.S. at a national level. However, the findings of the 2003 National Assessment of Adult Literacy (NAAL) provide a basis upon which to frame the nutrition literacy problem in the U.S. NAAL introduced the first ever measure of \"the degree to which individuals have the capacity to obtain, process and understand basic health information and services needed to make appropriate health decisions\" – an objective of Healthy People 2010 and of which nutrition literacy might be considered an important subset. On a scale of below basic, basic, intermediate and proficient, NAAL found 13 percent of adult Americans have proficient health literacy, 44% have intermediate literacy, 29 percent have basic literacy and 14 percent have below basic health literacy. The study found that health literacy increases with education and people living below the level of poverty have lower health literacy than those above it.",
+      "context_id": "c10381",
+      "retrieval_score": 0.6743469834327698,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The black-body problem was revisited in 1905, when Rayleigh and Jeans (on the one hand) and Einstein (on the other hand) independently proved that classical electromagnetism could never account for the observed spectrum. These proofs are commonly known as the \"ultraviolet catastrophe\", a name coined by Paul Ehrenfest in 1911. They contributed greatly (along with Einstein's work on the photoelectric effect) to convincing physicists that Planck's postulate of quantized energy levels was more than a mere mathematical formalism. The very first Solvay Conference in 1911 was devoted to \"the theory of radiation and quanta\". Max Planck received the 1918 Nobel Prize in Physics \"in recognition of the services he rendered to the advancement of Physics by his discovery of energy quanta\".",
+      "context_id": "c13896",
+      "retrieval_score": 1.1833406686782837,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In the knockout stage, India and Australia beat New Zealand and South Africa, respectively, to advance to the final, played on 19 November at the Narendra Modi Stadium in Ahmedabad. Australia beat India in the final by six wickets, winning their sixth Cricket World Cup title. [5] In the final, Australia defeated India to win a record-extending sixth World Cup title. The comfortable Australian victory, with seven overs to spare, is considered one of the bigger upsets in World Cup history, due to the heavily favoured India going undefeated through the entire tournament up until this point. [6][7][8]",
+      "context_id": "https://en.wikipedia.org/wiki/2023_Cricket_World_Cup",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/2023_Cricket_World_Cup",
+        "https://en.wikipedia.org/wiki/2023_Cricket_World_Cup_Final"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "155th Street is a major crosstown street considered to form the boundary between Harlem and Washington Heights. It is the northernmost of the 155 crosstown streets mapped out in the Commissioner's Plan of 1811 that established the numbered street grid in Manhattan.",
+      "context_id": "c04387",
+      "retrieval_score": 0.7567967176437378,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "You can use it when you want to express agreement that two things or people are both true. For example: \"I think both John and Sam are worthy candidates for the job.\" Learn the meaning and correct usage of \"i think both are important\". Our guide provides clear grammar rules and real-world examples from authoritative sources to help you write with confidence.",
+      "context_id": "https://ludwig.guru/s/I+think+both",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://ludwig.guru/s/I+think+both",
+        "https://ludwig.guru/s/i+think+both+are+important"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The further decline of Byzantine state-of-affairs paved the road to a third attack in 1185, when a large Norman army invaded Dyrrachium, owing to the betrayal of high Byzantine officials. Some time later, Dyrrachium—one of the most important naval bases of the Adriatic—fell again to Byzantine hands.",
+      "context_id": "c19043",
+      "retrieval_score": 1.188084602355957,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Sharknado 2: The Second One is a 2014 American made-for-television film and a sequel to the 2013 television film Sharknado and the second installment in the Sharknado film series. It was directed by Anthony C. Ferrante, with Ian Ziering and Tara Reid reprising their roles from the first film. Learn the meaning and correct usage of \"the second one\". Our guide provides clear grammar rules and real-world examples from authoritative sources to help you write with confidence.",
+      "context_id": "https://en.wikipedia.org/wiki/Sharknado_2:_The_Second_One",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Sharknado_2:_The_Second_One",
+        "https://ludwig.guru/s/the+second+one"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Xbox Live Arcade service was officially announced on May 12, 2004, at Microsoft's E3 press conference [1][2] and launched on November 6, 2004, for the original Xbox game console. [3] Games on the original Xbox's Xbox Live Arcade Service. The following 15 pages are in this category, out of 15 total. This list may not reflect recent changes.",
+      "context_id": "https://en.wikipedia.org/wiki/Xbox_Live_Arcade",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Xbox_Live_Arcade",
+        "https://en.wikipedia.org/wiki/Category:Original_Xbox_Live_Arcade_games"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "It is named after the architect James Stirling, organised and awarded annually by the Royal Institute of British Architects (RIBA). [1] The Stirling Prize is presented to \"the architects of the building that has made the greatest contribution to the evolution of architecture in the past year\". Oct 16, 2026 · RIBA's Stirling Prize award is the UK's most prestigious award for architecture, celebrating buildings that make a significant contribution to the built environment's evolution.",
+      "context_id": "https://en.wikipedia.org/wiki/Stirling_Prize",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Stirling_Prize",
+        "https://www.riba.org/explore/awards/uk-awards/stirling-prize/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "It was the pub that first introduced the concept of the bar counter being used to serve the beer. Until that time beer establishments used to bring the beer out to the table or benches, as remains the practice in (for example) beer gardens and other drinking establishments in Germany. A bar might be provided for the manager to do paperwork while keeping an eye on his or her customers, but the casks of ale were kept in a separate taproom. When the first pubs were built, the main room was the public room with a large serving bar copied from the gin houses, the idea being to serve the maximum number of people in the shortest possible time. It became known as the public bar[citation needed]. The other, more private, rooms had no serving bar—they had the beer brought to them from the public bar. There are a number of pubs in the Midlands or the North which still retain this set up but these days the beer is fetched by the customer from the taproom or public bar. One of these is The Vine, known locally as The Bull and Bladder, in Brierley Hill near Birmingham, another the Cock at Broom, Bedfordshire a series of small rooms served drinks and food by waiting staff. In the Manchester district the public bar was known as the \"vault\", other rooms being the lounge and snug as usual elsewhere. By the early 1970s there was a tendency to change to one large drinking room and breweries were eager to invest in interior design and theming.",
+      "context_id": "c02397",
+      "retrieval_score": 0.542912483215332,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Feb 18, 2026 · Use “which of the following” before listing multiple items. A “which of the following” question is most commonly found on a quiz or test, but you can still sprinkle it into your texts and emails when you’re asking someone to choose from a list of options. Learn the meaning, grammar, and examples of \"which of the following\" as a multiple-choice question. Find out the difference between \"which of the following\" and \"which of the below\", and how to use synonyms and plural forms.",
+      "context_id": "https://www.wikihow.com/Which-of-the-Following",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.wikihow.com/Which-of-the-Following",
+        "https://grammarhow.com/which-of-the-following/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The higher-level phylogeny of the arthropods continues to be a matter of debate and research. In 2008, researchers at Tufts University uncovered what they believe is the world's oldest known full-body impression of a primitive flying insect, a 300 million-year-old specimen from the Carboniferous period. The oldest definitive insect fossil is the Devonian Rhyniognatha hirsti, from the 396-million-year-old Rhynie chert. It may have superficially resembled a modern-day silverfish insect. This species already possessed dicondylic mandibles (two articulations in the mandible), a feature associated with winged insects, suggesting that wings may already have evolved at this time. Thus, the first insects probably appeared earlier, in the Silurian period.",
+      "context_id": "c13443",
+      "retrieval_score": 0.8279051780700684,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Neptune's orbit has a profound impact on the region directly beyond it, known as the Kuiper belt. The Kuiper belt is a ring of small icy worlds, similar to the asteroid belt but far larger, extending from Neptune's orbit at 30 AU out to about 55 AU from the Sun. Much in the same way that Jupiter's gravity dominates the asteroid belt, shaping its structure, so Neptune's gravity dominates the Kuiper belt. Over the age of the Solar System, certain regions of the Kuiper belt became destabilised by Neptune's gravity, creating gaps in the Kuiper belt's structure. The region between 40 and 42 AU is an example.",
+      "context_id": "c15235",
+      "retrieval_score": 0.6978170871734619,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The following table gives the largest known primes of the mentioned types. Some of these primes have been found using distributed computing. In 2009, the Great Internet Mersenne Prime Search project was awarded a US$100,000 prize for first discovering a prime with at least 10 million digits. The Electronic Frontier Foundation also offers $150,000 and $250,000 for primes with at least 100 million digits and 1 billion digits, respectively. Some of the largest primes not known to have any particular form (that is, no simple formula such as that of Mersenne primes) have been found by taking a piece of semi-random binary data, converting it to a number n, multiplying it by 256k for some positive integer k, and searching for possible primes within the interval [256kn + 1, 256k(n + 1) − 1].[citation needed]",
+      "context_id": "c19916",
+      "retrieval_score": 1.1831293106079102,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The sovereignty of szlachta was ended in 1795 by Partitions of Poland, and until 1918 their legal status was dependent on policies of the Russian Empire, the Kingdom of Prussia or the Habsburg Monarchy.",
+      "context_id": "c04116",
+      "retrieval_score": 0.6521190404891968,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "According to heraldic sources 1,600 is a total estimated number of all legal ennoblements throughout the history of Kingdom of Poland and Polish-Lithuanian Commonwealth from the 14th century onward (half of which were performed in the final years of the late 18th century).",
+      "context_id": "c04094",
+      "retrieval_score": 0.3621877431869507,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In the case of the United States where a one-hour shift occurs at 02:00 local time, in spring the clock jumps forward from the last moment of 01:59 standard time to 03:00 DST and that day has 23 hours, whereas in autumn the clock jumps backward from the last moment of 01:59 DST to 01:00 standard time, repeating that hour, and that day has 25 hours. A digital display of local time does not read 02:00 exactly at the shift to summer time, but instead jumps from 01:59:59.9 forward to 03:00:00.0.",
+      "context_id": "c03190",
+      "retrieval_score": 0.4599437713623047,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Von Neumann's mathematical analysis of the structure of self-replication preceded the discovery of the structure of DNA. In a short list of facts about his life he submitted to the National Academy of Sciences, he stated \"The part of my work I consider most essential is that on quantum mechanics, which developed in Göttingen in 1926, and subsequently in Berlin in 1927–1929. Also, my work on various forms of operator theory, Berlin 1930 and Princeton 1935–1939; on the ergodic theorem, Princeton, 1931–1932.\"",
+      "context_id": "c12769",
+      "retrieval_score": 0.6199952363967896,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Neolithic 1 (PPNA) period began roughly 10,000 years ago in the Levant. A temple area in southeastern Turkey at Göbekli Tepe dated around 9,500 BC may be regarded as the beginning of the period. This site was developed by nomadic hunter-gatherer tribes, evidenced by the lack of permanent housing in the vicinity and may be the oldest known human-made place of worship. At least seven stone circles, covering 25 acres (10 ha), contain limestone pillars carved with animals, insects, and birds. Stone tools were used by perhaps as many as hundreds of people to create the pillars, which might have supported roofs. Other early PPNA sites dating to around 9,500 to 9,000 BCE have been found in Jericho, Israel (notably Ain Mallaha, Nahal Oren, and Kfar HaHoresh), Gilgal in the Jordan Valley, and Byblos, Lebanon. The start of Neolithic 1 overlaps the Tahunian and Heavy Neolithic periods to some degree.[citation needed]",
+      "context_id": "c14329",
+      "retrieval_score": 0.9960564970970154,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The U.S. government has engaged in efforts to counter Islamism, or violent Islamism, since 2001. These efforts were centred in the U.S. around public diplomacy programmes conducted by the State Department. There have been calls to create an independent agency in the U.S. with a specific mission of undermining Islamism and jihadism. Christian Whiton, an official in the George W. Bush administration, called for a new agency focused on the nonviolent practice of \"political warfare\" aimed at undermining the ideology. U.S. Defense Secretary Robert Gates called for establishing something similar to the defunct U.S. Information Agency, which was charged with undermining the communist ideology during the Cold War.",
+      "context_id": "c20055",
+      "retrieval_score": 0.604163408279419,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Spanish ship San Pedro and two other vessels in an expedition commanded by Miguel López de Legazpi discovered an island on January 9, 1530, possibly Mejit, at 10°N, which they named \"Los Barbudos\". The Spaniards went ashore and traded with the local inhabitants. On January 10, the Spaniards sighted another island that they named \"Placeres\", perhaps Ailuk; ten leagues away, they sighted another island that they called \"Pajares\" (perhaps Jemo). On January 12, they sighted another island at 10°N that they called \"Corrales\" (possibly Wotho). On January 15, the Spaniards sighted another low island, perhaps Ujelang, at 10°N, where they described the people on \"Barbudos\". After that, ships including the San Jeronimo, Los Reyes and Todos los Santos also visited the islands in different years.",
+      "context_id": "c04023",
+      "retrieval_score": 1.1283529996871948,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Most sexually reproducing organisms are diploid, with paired chromosomes, but doubling of their chromosome number may occur due to errors in cytokinesis. This can occur early in development to produce an autopolyploid or partly autopolyploid organism, or during normal processes of cellular differentiation to produce some cell types that are polyploid (endopolyploidy), or during gamete formation. An allopolyploid plant may result from a hybridisation event between two different species. Both autopolyploid and allopolyploid plants can often reproduce normally, but may be unable to cross-breed successfully with the parent population because there is a mismatch in chromosome numbers. These plants that are reproductively isolated from the parent species but live within the same geographical area, may be sufficiently successful to form a new species. Some otherwise sterile plant polyploids can still reproduce vegetatively or by seed apomixis, forming clonal populations of identical individuals. Durum wheat is a fertile tetraploid allopolyploid, while bread wheat is a fertile hexaploid. The commercial banana is an example of a sterile, seedless triploid hybrid. Common dandelion is a triploid that produces viable seeds by apomictic seed.",
+      "context_id": "c09371",
+      "retrieval_score": 0.7563891410827637,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Antoine Galland (French: [ɑ̃twan ɡalɑ̃]; 4 April 1646 – 17 February 1715) was a French orientalist and archaeologist, most famous as the first European translator of One Thousand and One Nights, which he called Les mille et une nuits. In the 1880s an unexpurgated and complete English translation, The Book of the Thousand Nights and a Night, was made by Richard Francis Burton.",
+      "context_id": "https://en.wikipedia.org/wiki/Antoine_Galland",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Antoine_Galland",
+        "https://en.wikipedia.org/wiki/Translations_of_One_Thousand_and_One_Nights"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Evidence exists that native peoples traveled through Oklahoma as early as the last ice age. Ancestors of the Wichita and Caddo lived in what is now Oklahoma. The Panhandle culture peoples were precontact residents of the panhandle region. The westernmost center of the Mississippian culture was Spiro Mounds, in what is now Spiro, Oklahoma, which flourished between AD 850 and 1450. Spaniard Francisco Vásquez de Coronado traveled through the state in 1541, but French explorers claimed the area in the 1700s and it remained under French rule until 1803, when all the French territory west of the Mississippi River was purchased by the United States in the Louisiana Purchase.",
+      "context_id": "c12441",
+      "retrieval_score": 1.0883604288101196,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "There are seven current masjids in the Greater Richmond area, with three more currently in construction, accommodating the growing Muslim population, the first one being Masjid Bilal. In the 1950s, Muslims from the East End got organized under Nation of Islam (NOI). They used to meet in Temple #24 located on North Avenue. After the NOI split in 1975, the Muslims who joined mainstream Islam, start meeting at Shabaaz Restaurant on Nine Mile Road. By 1976, the Muslims used to meet in a rented church. They tried to buy this church, but due to financial difficulties the Muslims instead bought an old grocery store at Chimbarazoo Boulevard, the present location of Masjid Bilal. Initially, the place was called \"Masjid Muhammad #24\". Only by 1990 did the Muslims renamed it to \"Masjid Bilal\". Masjid Bilal was followed by the Islamic Center of Virginia, ICVA masjid. The ICVA was established in 1973 as a non profit tax exempt organization. With aggressive fundraising, ICVA was able to buy land on Buford road. Construction of the new masjid began in the early 1980s. The rest of the five current masjids in the Richmond area are Islamic Center of Richmond (ICR) in the west end, Masjid Umm Barakah on 2nd street downtown, Islamic Society of Greater Richmond (ISGR) in the west end, Masjidullah in the north side, and Masjid Ar-Rahman in the east end.",
+      "context_id": "c18815",
+      "retrieval_score": 1.1304248571395874,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The release of Apple's iPad tablet computer had a negative impact on Dell and other major PC vendors, as consumers switched away from desktop and laptop PCs. Dell's own mobility division has not managed success with developing smartphones or tablets, whether running Windows or Google Android. The Dell Streak was a failure commercially and critically due to its outdated OS, numerous bugs, and low resolution screen. InfoWorld suggested that Dell and other OEMs saw tablets as a short-term, low-investment opportunity running Google Android, an approach that neglected user interface and failed to gain long term market traction with consumers. Dell has responded by pushing higher-end PCs, such as the XPS line of notebooks, which do not compete with the Apple iPad and Kindle Fire tablets. The growing popularity of smartphones and tablet computers instead of PCs drove Dell's consumer segment to an operating loss in Q3 2012. In December 2012, Dell suffered its first decline in holiday sales in five years, despite the introduction of Windows 8.",
+      "context_id": "c07191",
+      "retrieval_score": 0.6110730767250061,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Modern DST was first proposed by the New Zealand entomologist George Hudson, whose shift-work job gave him leisure time to collect insects, and led him to value after-hours daylight. In 1895 he presented a paper to the Wellington Philosophical Society proposing a two-hour daylight-saving shift, and after considerable interest was expressed in Christchurch, he followed up in an 1898 paper. Many publications credit DST's proposal to the prominent English builder and outdoorsman William Willett, who independently conceived DST in 1905 during a pre-breakfast ride, when he observed with dismay how many Londoners slept through a large part of a summer's day. An avid golfer, he also disliked cutting short his round at dusk. His solution was to advance the clock during the summer months, a proposal he published two years later. The proposal was taken up by the Liberal Member of Parliament (MP) Robert Pearce, who introduced the first Daylight Saving Bill to the House of Commons on 12 February 1908. A select committee was set up to examine the issue, but Pearce's bill did not become law, and several other bills failed in the following years. Willett lobbied for the proposal in the UK until his death in 1915.",
+      "context_id": "c03186",
+      "retrieval_score": 0.6947790384292603,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Prior to the 2011–2012 season, Barcelona had a long history of avoiding corporate sponsorship on the playing shirts. On 14 July 2006, the club announced a five-year agreement with UNICEF, which includes having the UNICEF logo on their shirts. The agreement had the club donate €1.5 million per year to UNICEF (0.7 percent of its ordinary income, equal to the UN International Aid Target, cf. ODA) via the FC Barcelona Foundation. The FC Barcelona Foundation is an entity set up in 1994 on the suggestion of then-chairman of the Economical-Statutory Committee, Jaime Gil-Aluja. The idea was to set up a foundation that could attract financial sponsorships to support a non-profit sport company. In 2004, a company could become one of 25 \"Honorary members\" by contributing between £40,000–60,000 (£54,800–82,300) per year. There are also 48 associate memberships available for an annual fee of £14,000 (£19,200) and an unlimited number of \"patronages\" for the cost of £4,000 per year (£5,500). It is unclear whether the honorary members have any formal say in club policy, but according to the author Anthony King, it is \"unlikely that Honorary Membership would not involve at least some informal influence over the club\".",
+      "context_id": "c06284",
+      "retrieval_score": 0.714445948600769,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In July 2007, the National Archives announced it would make its collection of Universal Newsreels from 1929 to 1967 available for purchase through CreateSpace, an Amazon.com subsidiary. During the announcement, Weinstein noted that the agreement would \"... reap major benefits for the public-at-large and for the National Archives.\" Adding, \"While the public can come to our College Park, MD research room to view films and even copy them at no charge, this new program will make our holdings much more accessible to millions of people who cannot travel to the Washington, DC area.\" The agreement also calls for CreateSpace partnership to provide the National Archives with digital reference and preservation copies of the films as part of NARA's preservation program.",
+      "context_id": "c03290",
+      "retrieval_score": 1.2408061027526855,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "There is no cure for asthma. Symptoms can be prevented by avoiding triggers, such as allergens and irritants, and by the use of inhaled corticosteroids. Long-acting beta agonists (LABA) or antileukotriene agents may be used in addition to inhaled corticosteroids if asthma symptoms remain uncontrolled. Treatment of rapidly worsening symptoms is usually with an inhaled short-acting beta-2 agonist such as salbutamol and corticosteroids taken by mouth. In very severe cases, intravenous corticosteroids, magnesium sulfate, and hospitalization may be required.",
+      "context_id": "c12966",
+      "retrieval_score": 0.6125798225402832,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The last major attack on London was on 10/11 May 1941, on which the Luftwaffe flew 571 sorties and dropped 800 tonnes of bombs. This caused more than 2,000 fires. 1,436 people were killed and 1,792 seriously injured, which affected morale badly. Another raid was carried out on 11/12 May 1941. Westminster Abbey and the Law Courts were damaged, while the Chamber of the House of Commons was destroyed. One-third of London's streets were impassable. All but one railway station line was blocked for several weeks. This raid was significant, as 63 German fighters were sent with the bombers, indicating the growing effectiveness of RAF night fighter defences.",
+      "context_id": "c15427",
+      "retrieval_score": 0.6117501258850098,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Brian May and Roger Taylor performed together at several award ceremonies and charity concerts, sharing vocals with various guest singers. During this time, they were billed as Queen + followed by the guest singer's name. In 1998, the duo appeared at Luciano Pavarotti's benefit concert with May performing \"Too Much Love Will Kill You\" with Pavarotti, later playing \"Radio Ga Ga\", \"We Will Rock You\", and \"We Are the Champions\" with Zucchero. They again attended and performed at Pavarotti's benefit concert in Modena, Italy in May 2003. Several of the guest singers recorded new versions of Queen's hits under the Queen + name, such as Robbie Williams providing vocals for \"We Are the Champions\" for the soundtrack of A Knight's Tale (2001).",
+      "context_id": "c09139",
+      "retrieval_score": 0.6885350942611694,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Due to its position between two unfriendly neighbours, Armenia has close security ties with Russia. At the request of the Armenian government, Russia maintains a military base in the northwestern Armenian city of Gyumri as a deterrent against Turkey.[citation needed] Despite this, Armenia has also been looking toward Euro-Atlantic structures in recent years. It maintains good relations with the United States especially through its Armenian diaspora. According to the US Census Bureau, there are 427,822 Armenians living in the country.",
+      "context_id": "c16173",
+      "retrieval_score": 0.7290728688240051,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In Texas, English is the state's de facto official language (though it lacks de jure status) and is used in government. However, the continual influx of Spanish-speaking immigrants increased the import of Spanish in Texas. Texas's counties bordering Mexico are mostly Hispanic, and consequently, Spanish is commonly spoken in the region. The Government of Texas, through Section 2054.116 of the Government Code, mandates that state agencies provide information on their websites in Spanish to assist residents who have limited English proficiency.",
+      "context_id": "c15297",
+      "retrieval_score": 0.7835338115692139,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "In an interrogative main clause the usual word order is: conjugated verb followed by subject; other verbs in final position: \"Kun jij je pen niet vinden?\" (literally \"Can you your pen not find?\") \"Can't you find your pen?\"\nIn the Dutch equivalent of a wh-question the word order is: interrogative pronoun (or expression) + conjugated verb + subject; other verbs in final position: \"Waarom kun jij je pen niet vinden?\" (\"Why can you your pen not find?\") \"Why can't you find your pen?\"\"\nIn a tag question the word order is the same as in a declarative clause: \"Jij kunt je pen niet vinden?\" (\"You can your pen not find?\") \"You can't find your pen?\"\"\nA subordinate clause does not change its word order: \"Kun jij je pen niet vinden omdat het veel te donker is?\" (\"Can you your pen not find because it far too dark is?\") \"Can you not find your pen because it's too dark?\"\"",
+      "context_id": "c08147",
+      "retrieval_score": 0.24968406558036804,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "With the continuing controversy that had surrounded the military service of George W. Bush since the 2000 Presidential election (when he was accused of having used his father's political influence to gain entrance to the Texas Air National Guard, thereby protecting himself from conscription into the United States Army, and possible service in the Vietnam War), John Kerry's contrasting status as a decorated Vietnam War veteran posed a problem for Bush's re-election campaign, which Republicans sought to counter by calling Kerry's war record into question. As the presidential campaign of 2004 developed, approximately 250 members of a group called Swift Boat Veterans for Truth (SBVT, later renamed Swift Vets and POWs for Truth) opposed Kerry's campaign. The group held press conferences, ran ads and endorsed a book questioning Kerry's service record and his military awards. The group included several members of Kerry's unit, such as Larry Thurlow, who commanded a swift boat alongside of Kerry's, and Stephen Gardner, who served on Kerry's boat. The campaign inspired the widely used political pejorative 'swiftboating', to describe an unfair or untrue political attack. Most of Kerry's former crewmates have stated that SBVT's allegations are false.",
+      "context_id": "c14573",
+      "retrieval_score": 0.8485622406005859,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Crimean War was one of the first conflicts to use modern technologies such as explosive naval shells, railways, and telegraphs.(Preface) The war was one of the first to be documented extensively in written reports and photographs. As the legend of the \"Charge of the Light Brigade\" demonstrates, the war quickly became an iconic symbol of logistical, medical and tactical failures and mismanagement. The reaction in the UK was a demand for professionalization, most famously achieved by Florence Nightingale, who gained worldwide attention for pioneering modern nursing while treating the wounded.",
+      "context_id": "c10403",
+      "retrieval_score": 0.664266049861908,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Royal School of Mines was established by Sir Henry de la Beche in 1851, developing from the Museum of Economic Geology, a collection of minerals, maps and mining equipment. He created a school which laid the foundations for the teaching of science in the country, and which has its legacy today at Imperial. Prince Albert was a patron and supporter of the later developments in science teaching, which led to the Royal College of Chemistry becoming part of the Royal School of Mines, to the creation of the Royal College of Science and eventually to these institutions becoming part of his plan for South Kensington being an educational region.",
+      "context_id": "c05768",
+      "retrieval_score": 0.7959541082382202,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "It is widely agreed that the mallard (Anas platyrhynchos) is the ancestor of all breeds of domestic duck (with the exception of the Muscovy duck (Cairina moschata), which is not closely related to other ducks). Ducks are farmed mainly for their meat, eggs, and down. As is the case with chickens, various breeds have been developed, selected for egg-laying ability, fast growth, and a well-covered carcase. The most common commercial breed in the United Kingdom and the United States is the Pekin duck, which can lay 200 eggs a year and can reach a weight of 3.5 kg (7.7 lb) in 44 days. In the Western world, ducks are not as popular as chickens, because the latter produce larger quantities of white, lean meat and are easier to keep intensively, making the price of chicken meat lower than that of duck meat. While popular in haute cuisine, duck appears less frequently in the mass-market food industry. However, things are different in the East. Ducks are more popular there than chickens and are mostly still herded in the traditional way and selected for their ability to find sufficient food in harvested rice fields and other wet environments.",
+      "context_id": "c08081",
+      "retrieval_score": 0.6424369812011719,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "UNFPA began operations in 1969 as the United Nations Fund for Population Activities (the name was changed in 1987) under the administration of the United Nations Development Fund. In 1971 it was placed under the authority of the United Nations General Assembly.",
+      "context_id": "c02232",
+      "retrieval_score": 0.7826136350631714,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Good Morning with Anne and Nick is a British daytime television show presented by Anne Diamond and Nick Owen. The presenters had previously worked together in the mid-1980s at TV-am, ITV's breakfast franchise holder. A summer series called Good Morning Summer, presented by Sarah Greene and Will Hanrahan, was broadcast in the summer of 1995.The programme, which was broadcast on BBC1 from October 1992 to May 1996 (and internationally on BBC Prime), was a direct competitor to ITV's This Morning and broadcast in an identical mid-morning timeslot. The programme featured a mixture of chat, facts, tips, horoscopes and star guests and also included on the hour news and weather summaries. Repeats of the programme were broadcast on UK Living. \"Good Morning Heartache\" is a jazz and blues ballad written by Irene Higginbotham (music), Ervin Drake (lyrics), and Dan Fisher, first recorded by Billie Holiday with Bill...",
+      "context_id": "https://en.wikipedia.org/wiki/Good_Morning..._with_Anne_and_Nick",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Good_Morning..._with_Anne_and_Nick",
+        "https://grokipedia.com/page/Good_Morning_Heartache"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Upper Palaeolithic deposits, including bones of Homo sapiens, have been found in local caves, and artefacts dating from the Bronze Age to the Middle Iron Age have been found at Mount Batten showing that it was one of the main trading ports of the country at that time. An unidentified settlement named 'TAMARI OSTIA' (mouth/estuaries of the Tamar) is listed in Ptolemy's Geographia and is presumed to be located in the area of the modern city.",
+      "context_id": "c01890",
+      "retrieval_score": 0.5137326717376709,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Bronx contains one of the five poorest Congressional Districts in the United States, the 15th, but its wide diversity also includes affluent, upper-income and middle-income neighborhoods such as Riverdale, Fieldston, Spuyten Duyvil, Schuylerville, Pelham Bay, Pelham Gardens, Morris Park and Country Club. The Bronx, particularly the South Bronx, saw a sharp decline in population, livable housing, and the quality of life in the late 1960s and the 1970s, culminating in a wave of arson. Since then the communities have shown significant redevelopment starting in the late 1980s before picking up pace in the 1990s into today.",
+      "context_id": "c18213",
+      "retrieval_score": 0.7555436491966248,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The 2022 Nobel Prizes were awarded by the Nobel Foundation, based in Sweden. Six categories were awarded: Physics, Chemistry, Physiology or Medicine, Literature, Peace, and Economic Sciences. The Nobel Prize in Physiology or Medicine (Swedish: Nobelpriset i fysiologi eller medicin) is awarded annually by the Swedish Karolinska Institute to scientists in the various fields of physiology or medicine.",
+      "context_id": "https://en.wikipedia.org/wiki/2022_Nobel_Prizes",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/2022_Nobel_Prizes",
+        "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Physiology_or_Medicine"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Hydrogen was liquefied for the first time by James Dewar in 1898 by using regenerative cooling and his invention, the vacuum flask. He produced solid hydrogen the next year. Deuterium was discovered in December 1931 by Harold Urey, and tritium was prepared in 1934 by Ernest Rutherford, Mark Oliphant, and Paul Harteck. Heavy water, which consists of deuterium in the place of regular hydrogen, was discovered by Urey's group in 1932. François Isaac de Rivaz built the first de Rivaz engine, an internal combustion engine powered by a mixture of hydrogen and oxygen in 1806. Edward Daniel Clarke invented the hydrogen gas blowpipe in 1819. The Döbereiner's lamp and limelight were invented in 1823.",
+      "context_id": "c02648",
+      "retrieval_score": 1.1242923736572266,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The Cambridge Dictionary Word of the Year, by Cambridge University Press & Assessment, has been published every year since 2015. [10] The word is chosen based on \"user data, zeitgeist, and language.\" [11] In 2024, Cambridge picked \"manifest\" as its Word of the Year. Traditionally, the word has been used as an adjective meaning \"obvious\", or as a verb meaning \"to show something clearly through ... Nov 20, 2024 · The controversial global trend of manifesting has driven Cambridge Dictionary's Word of the Year for 2024. Manifest was looked up almost 130,000 times on the Cambridge Dictionary website, making it one of the most-viewed words of 2024.",
+      "context_id": "https://en.wikipedia.org/wiki/Word_of_the_year",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Word_of_the_year",
+        "https://www.cambridge.org/news-and-insights/word-of-the-year-2024"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "SURE provide the telecommunications service in the territory through a digital copper-based telephone network including ADSL-broadband service. In August 2011 the first fibre-optic link has been installed on the island, which connects the television receive antennas at Bryant's Beacon to the Cable & Wireless Technical Centre in the Briars.",
+      "context_id": "c02577",
+      "retrieval_score": 0.3955124020576477,
+      "retrieval_source": "local",
+      "retrieval_type": "local_fallback_after_web_miss",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "PlayStation Portable can connect with PlayStation 3 in many ways, including in-game connectivity. For example, Formula One Championship Edition, a racing game, was shown at E3 2006 using a PSP as a real-time rear-view mirror. In addition, users are able to download original PlayStation format games from the PlayStation Store, transfer and play them on PSP as well as PS3 itself. It is also possible to use the Remote Play feature to play these and some PlayStation Network games, remotely on PSP over a network or internet connection.",
+      "context_id": "c12851",
+      "retrieval_score": 0.7409212589263916,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The \"Neo-Eriksonian\" identity status paradigm emerged in later years[when?], driven largely by the work of James Marcia. This paradigm focuses upon the twin concepts of exploration and commitment. The central idea is that any individual's sense of identity is determined in large part by the explorations and commitments that he or she makes regarding certain personal and social traits. It follows that the core of the research in this paradigm investigates the degrees to which a person has made certain explorations, and the degree to which he or she displays a commitment to those explorations.",
+      "context_id": "c05559",
+      "retrieval_score": 1.3584799766540527,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "• Figures taken from a study performed in 1948 on a sample of 2000 people in the United Kingdom. Make better early phase decisions with adaptive designs and global trial delivery. Advance molecules with IQVIA's proven delivery of early phase and FIH studies worldwide. Service catalog: Development Plan, Phase I, Phase II - III, Regulatory Submission",
+      "context_id": "https://en.wikipedia.org/wiki/Rh_blood_group_system",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://en.wikipedia.org/wiki/Rh_blood_group_system",
+        "https://www.bing.com/aclick?ld=e8tSQMT0SsYAegAa-jjYJVRTVUCUyWhquPRrV3epPRQVfEEeIIA7_tYlmGNTX9cyjhR5ye9FZSJs1s0TUjc9YtvOcbJQ6omMqm8Ff20H9tar5iOocc7wQiC6UNaVF9dfkhO0xelZUYXo0zzkMB3GIn7CI7BdcL0K6WscC4i2vz9drrbzx4Lf7whK7nbVyX_D2xz_sDQw&u=aHR0cHMlM2ElMmYlMmZ3d3cuaXF2aWEuY29tJTJmc29sdXRpb25zJTJmcmVzZWFyY2gtYW5kLWRldmVsb3BtZW50JTJmZWFybHktcGhhc2UtY2xpbmljYWwtdHJpYWxzJTNmdXRtX3NvdXJjZSUzZGJpbmclMjZ1dG1fbWVkaXVtJTNkY3BjJTI2dXRtX2NhbXBhaWduJTNkMjAyNl9FQ0RQUENfUkRTX1RMJTI2YWRncm91cCUzZDExODc0NzQ5NDM3NjQzMTglMjZ1dG1fY29udGVudCUzZCUyNnV0bV90ZXJtJTNkcF9lYXJseSUyNTIwcGhhc2UlMjUyMGNsaW5pY2FsJTI1MjBkZXZlbG9wbWVudCUyNm5ldHdvcmslM2RvJTI2ZGV2aWNlJTNkYyUyNnBsYWNlbWVudCUzZCUyNm1zY2xraWQlM2RiZWMzNmMzODdkZTUxMDY4MzhkZDA3Mzc4ZDk0Y2IzMQ&rlid=bec36c387de5106838dd07378d94cb31"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Among other inhabitants of London are 10,000 foxes, so that there are now 16 foxes for every square mile (2.6 square kilometres) of London. These urban foxes are noticeably bolder than their country cousins, sharing the pavement with pedestrians and raising cubs in people's backyards. Foxes have even sneaked into the Houses of Parliament, where one was found asleep on a filing cabinet. Another broke into the grounds of Buckingham Palace, reportedly killing some of Queen Elizabeth II's prized pink flamingos. Generally, however, foxes and city folk appear to get along. A survey in 2001 by the London-based Mammal Society found that 80 percent of 3,779 respondents who volunteered to keep a diary of garden mammal visits liked having them around. This sample cannot be taken to represent Londoners as a whole.",
+      "context_id": "c12169",
+      "retrieval_score": 0.8420351147651672,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Donating to them does help victims of natural disasters some obviously. But in my opinion you’re better off doing a bit of research and donating to a more local charity, or directly to families in need! The following equation is used to calculate the Cost Per Item. 1. Where CPI is the cost per item ($/item) 2. TC is the total cost of all items ($) 3. N is the number of items To calculate the cost per item, simply divide the total cost of all items by the number of items. See full list on calculator.academy Definition: A cost per item is a term used to describe the average cost of one item in a group of 2 or more items. See full list on calculator.academy Example Problem: The following example outlines the steps and information needed to calculate the Cost Per Item. First, determine the total number of items purchased. In this case, we are looking at 10 different pieces of clothing. Next, determine the total cost of all of the items. In this case, all the the items come out to $320.00. Finally, calc... See full list on calculator.academy Donna purchased a new blouse, jeans, and a sweater at a mall. All of the clothes were discounted 15%. Before the sale, the total purchase price would have been $160.00 for these three items. How much did she pay for them with the discount? Feb 1, 2017 · Angela's total payment for the cab fare includes her share of the fare plus a tip. The expression for her total payment is j48 + 5. This means she paid the fare split evenly among her group plus an additional $5. May 31, 2025 · People reported that Swift paid the firm less than $1 billion, while Billboard alleged the payment was closer to $360 million. Swift confirmed in her Friday letter that she could “buy back [her]... Jul 12, 2023 · Elizabeth Holmes and her former business partner were ordered to pay $452 million in restitution, but her dwindled finances may mean victims might not see much of it, legal experts told Insider. Apr 6, 2024 · 'How much did you pay?' is used when asking someone about the amount they paid for something specific. 'How much was it?' is used when inquiring about the price of a particular item or service without referring to a specific payment made by the person being asked.",
+      "context_id": "https://www.reddit.com/r/gymsnark/comments/r02yfz/how_much_did_she_pay/",
+      "retrieval_score": 1.0,
+      "retrieval_source": "web",
+      "retrieval_type": "web",
+      "retrieval_sources": [
+        "https://www.reddit.com/r/gymsnark/comments/r02yfz/how_much_did_she_pay/",
+        "https://calculator.academy/cost-per-item-calculator/"
+      ],
+      "retrieval_margin": null
+    },
+    {
+      "context": "The history of a unified Tibet begins with the rule of Songtsän Gampo (604–650 CE), who united parts of the Yarlung River Valley and founded the Tibetan Empire. He also brought in many reforms, and Tibetan power spread rapidly, creating a large and powerful empire. It is traditionally considered that his first wife was the Princess of Nepal, Bhrikuti, and that she played a great role in the establishment of Buddhism in Tibet. In 640 he married Princess Wencheng, the niece of the powerful Chinese emperor Taizong of Tang China.",
+      "context_id": "c12299",
+      "retrieval_score": 1.0289497375488281,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    },
+    {
+      "context": "Christianity is the predominant religion of Switzerland (about 71% of resident population and 75% of Swiss citizens), divided between the Catholic Church (38.21% of the population), the Swiss Reformed Church (26.93%), further Protestant churches (2.89%) and other Christian denominations (2.79%). There has been a recent rise in Evangelicalism. Immigration has brought Islam (4.95%) and Eastern Orthodoxy (around 2%) as sizeable minority religions. According to a 2015 poll by Gallup International, 12% of Swiss people self-identified as \"convinced atheists.\"",
+      "context_id": "c10273",
+      "retrieval_score": 1.1983751058578491,
+      "retrieval_source": "local",
+      "retrieval_type": "local",
+      "retrieval_sources": [],
+      "retrieval_margin": null
+    }
+  ]
+}

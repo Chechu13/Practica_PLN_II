@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "train_size": 224,
+  "dev_size": 56,
+  "test_size": 70,
+  "test_used_for_training": false,
+  "prompt_strategy": "one",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "epochs": 3
+}

@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_zero",
+  "questions": "C:\\Users\\chech\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts": "C:\\Users\\chech\\Practica_PLN_II\\data\\contexts.json",
+  "context_mode": "retrieved",
+  "context_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "prompt": "prompts\\controlled_zero.md",
+  "test_size": 0.2,
+  "seed": 42,
+  "test_examples": 70,
+  "max_length": 512,
+  "max_new_tokens": 96,
+  "device": "cuda"
+}

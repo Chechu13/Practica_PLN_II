@@ -3,7 +3,7 @@ import re
 import torch
 from ddgs import DDGS
 
-from src.retrieval.embedder import Embedder
+from src.retrieval.v2.embedder import Embedder
 
 
 class WebRetriever:

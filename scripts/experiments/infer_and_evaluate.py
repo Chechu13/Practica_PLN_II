@@ -1,0 +1,338 @@
+"""Run inference for a Hugging Face text-generation model on the test split."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+import torch
+from sklearn.model_selection import train_test_split
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from src.evaluate import evaluate_predictions  # noqa: E402
+from src.preprocess.preprocess import prepare_dataset  # noqa: E402
+from src.retrieval.context_retriever import ContextRetriever  # noqa: E402
+
+DEFAULT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
+DEFAULT_PROMPT = ROOT / "prompts" / "primer.md"
+DEFAULT_INDEX = ROOT / "models" / "context_embeddings.pt"
+DEFAULT_OUTPUT = ROOT / "results" / "experiments" / "inference"
+
+
+def load_test_data(
+    questions_path: Path,
+    contexts_path: Path,
+    test_size: float,
+    seed: int,
+) -> list[dict[str, Any]]:
+    dataset = prepare_dataset(str(questions_path), str(contexts_path))
+    _, test_data = train_test_split(
+        dataset,
+        test_size=test_size,
+        random_state=seed,
+    )
+    return test_data
+
+
+def load_model(
+    model_name: str,
+    adapter_path: str | None,
+    device: torch.device,
+) -> tuple[Any, Any]:
+    from transformers import (
+        AutoConfig,
+        AutoModelForCausalLM,
+        AutoModelForSeq2SeqLM,
+        AutoTokenizer,
+    )
+
+    config = AutoConfig.from_pretrained(model_name)
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    if tokenizer.pad_token_id is None:
+        if tokenizer.eos_token_id is None:
+            raise ValueError(
+                "El tokenizador no define pad_token_id ni eos_token_id."
+            )
+        tokenizer.pad_token = tokenizer.eos_token
+
+    model_class = (
+        AutoModelForSeq2SeqLM
+        if config.is_encoder_decoder
+        else AutoModelForCausalLM
+    )
+    dtype = torch.float16 if device.type == "cuda" else torch.float32
+    model = model_class.from_pretrained(model_name, torch_dtype=dtype)
+
+    if adapter_path:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, adapter_path)
+
+    model.to(device)
+    model.eval()
+    return model, tokenizer
+
+
+def build_input_text(
+    question: str,
+    context: str,
+    system_prompt: str,
+    tokenizer: Any,
+    is_encoder_decoder: bool,
+) -> str:
+    user_content = (
+        f"Context:\n{context or 'No context is available.'}\n\n"
+        f"Question: {question}"
+    )
+    if (
+        not is_encoder_decoder
+        and getattr(tokenizer, "chat_template", None)
+        and hasattr(tokenizer, "apply_chat_template")
+    ):
+        return tokenizer.apply_chat_template(
+            [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+    return f"{system_prompt}\n\n{user_content}\n\nAnswer:"
+
+
+def generate_prediction(
+    model: Any,
+    tokenizer: Any,
+    question: str,
+    context: str,
+    system_prompt: str,
+    device: torch.device,
+    max_length: int,
+    max_new_tokens: int,
+) -> tuple[str, float, int]:
+    is_encoder_decoder = bool(model.config.is_encoder_decoder)
+    prompt = build_input_text(
+        question, context, system_prompt, tokenizer, is_encoder_decoder
+    )
+    inputs = tokenizer(
+        prompt,
+        return_tensors="pt",
+        truncation=True,
+        max_length=max_length,
+    )
+    input_tokens = int(inputs["input_ids"].shape[1])
+    inputs = {key: value.to(device) for key, value in inputs.items()}
+
+    started = time.perf_counter()
+    with torch.inference_mode():
+        outputs = model.generate(
+            **inputs,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+            pad_token_id=tokenizer.pad_token_id,
+            eos_token_id=tokenizer.eos_token_id,
+        )
+    elapsed = time.perf_counter() - started
+
+    generated_ids = outputs if is_encoder_decoder else outputs[:, input_tokens:]
+    prediction = tokenizer.batch_decode(
+        generated_ids, skip_special_tokens=True
+    )[0].strip()
+    return prediction, elapsed, int(generated_ids.shape[1])
+
+
+def evaluate_by_answer_status(
+    rows: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    answerable = [row for row in rows if row["has_answer"]]
+    unanswerable = [row for row in rows if not row["has_answer"]]
+    return {
+        "overall": evaluate_predictions(rows),
+        "answerable": evaluate_predictions(answerable),
+        "unanswerable": evaluate_predictions(unanswerable),
+    }
+
+
+def evaluate_model(
+    model: Any,
+    tokenizer: Any,
+    test_data: list[dict[str, Any]],
+    system_prompt: str,
+    device: torch.device,
+    context_mode: str,
+    retriever: Any,
+    max_length: int,
+    max_new_tokens: int,
+) -> list[dict[str, Any]]:
+    rows = []
+    for sample in test_data:
+        context_id = None
+        retrieval_score = None
+        if context_mode == "retrieved":
+            retrieved = retriever.retrieve(sample["question"])
+            context = retrieved["context"]
+            context_id = retrieved["context_id"]
+            retrieval_score = retrieved["score"]
+        elif context_mode == "original":
+            context = sample["context"]
+        else:
+            context = ""
+
+        prediction, generation_seconds, generated_tokens = generate_prediction(
+            model,
+            tokenizer,
+            sample["question"],
+            context,
+            system_prompt,
+            device,
+            max_length,
+            max_new_tokens,
+        )
+        rows.append(
+            {
+                "question": sample["question"],
+                "reference": sample["answer"],
+                "prediction": prediction,
+                "has_answer": sample["has_answer"],
+                "context_mode": context_mode,
+                "retrieved_context_id": context_id,
+                "retrieval_score": retrieval_score,
+                "generation_seconds": generation_seconds,
+                "generated_tokens": generated_tokens,
+            }
+        )
+    return rows
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Inferencia y métricas para un modelo de generación de Hugging Face."
+    )
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="ID de Hugging Face o ruta local.")
+    parser.add_argument("--adapter", help="Ruta opcional a un adaptador PEFT/LoRA.")
+    parser.add_argument(
+        "--questions",
+        type=Path,
+        default=ROOT / "data" / "questions_train.json",
+        help="JSON de preguntas del que se obtiene el split de test.",
+    )
+    parser.add_argument(
+        "--contexts",
+        type=Path,
+        default=ROOT / "data" / "contexts.json",
+        help="JSON de contextos usado para preparar las preguntas.",
+    )
+    parser.add_argument(
+        "--context-mode",
+        choices=("retrieved", "original", "none"),
+        default="retrieved",
+        help="Contexto recuperado, contexto asociado al dataset o sin contexto.",
+    )
+    parser.add_argument(
+        "--context-index",
+        type=Path,
+        default=DEFAULT_INDEX,
+        help="Índice para --context-mode retrieved.",
+    )
+    parser.add_argument("--prompt", type=Path, default=DEFAULT_PROMPT, help="Prompt de sistema en texto.")
+    parser.add_argument("--test-size", type=float, default=0.2)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--max-length", type=int, default=512)
+    parser.add_argument("--max-new-tokens", type=int, default=96)
+    parser.add_argument(
+        "--device",
+        default="auto",
+        help="Dispositivo de PyTorch (auto, cpu, cuda, ...).",
+    )
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    if not 0 < args.test_size < 1:
+        raise ValueError("--test-size debe estar entre 0 y 1.")
+    if args.max_length <= 0 or args.max_new_tokens <= 0:
+        raise ValueError("--max-length y --max-new-tokens deben ser positivos.")
+
+    device = torch.device(
+        "cuda" if args.device == "auto" and torch.cuda.is_available()
+        else "cpu" if args.device == "auto"
+        else args.device
+    )
+    if device.type == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("Se solicitó CUDA, pero no está disponible.")
+
+    test_data = load_test_data(
+        args.questions, args.contexts, args.test_size, args.seed
+    )
+    if args.context_mode == "retrieved" and not args.context_index.is_file():
+        raise FileNotFoundError(
+            f"No existe el índice de contextos: {args.context_index}. "
+            "Ejecuta scripts/create_context_embeddings.py."
+        )
+    if not args.prompt.is_file():
+        raise FileNotFoundError(f"No existe el prompt: {args.prompt}")
+    system_prompt = args.prompt.read_text(encoding="utf-8").strip()
+
+    retriever = (
+        ContextRetriever(str(args.context_index), device=device)
+        if args.context_mode == "retrieved"
+        else None
+    )
+    model, tokenizer = load_model(args.model, args.adapter, device)
+    rows = evaluate_model(
+        model,
+        tokenizer,
+        test_data,
+        system_prompt,
+        device,
+        args.context_mode,
+        retriever,
+        args.max_length,
+        args.max_new_tokens,
+    )
+    metrics = evaluate_by_answer_status(rows)
+
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    (args.output_dir / "predictions.json").write_text(
+        json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (args.output_dir / "metrics.json").write_text(
+        json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    model_name = re.sub(r"[^A-Za-z0-9._-]+", "_", args.model)
+    config = {
+        "model": args.model,
+        "adapter": args.adapter,
+        "questions": str(args.questions),
+        "contexts": str(args.contexts),
+        "context_mode": args.context_mode,
+        "context_index": (
+            str(args.context_index) if args.context_mode == "retrieved" else None
+        ),
+        "prompt": str(args.prompt),
+        "test_size": args.test_size,
+        "seed": args.seed,
+        "test_examples": len(test_data),
+        "max_length": args.max_length,
+        "max_new_tokens": args.max_new_tokens,
+        "device": str(device),
+    }
+    (args.output_dir / "experiment_config.json").write_text(
+        json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"Modelo: {model_name}")
+    print(json.dumps(metrics, ensure_ascii=False, indent=2))
+    print(f"Resultados: {args.output_dir}")
+
+
+if __name__ == "__main__":
+    main()

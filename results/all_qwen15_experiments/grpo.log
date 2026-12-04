@@ -1,0 +1,11 @@
+W1202 10:32:32.050000 120396 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1202 10:32:33.476000 120396 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Traceback (most recent call last):
+  File "C:\Users\chech\Practica_PLN_II\src\training\train_grpo.py", line 179, in <module>
+    main()
+  File "C:\Users\chech\Practica_PLN_II\src\training\train_grpo.py", line 74, in main
+    print(f"\U0001f680 Dispositivo de entrenamiento: {device}")
+  File "C:\Users\chech\AppData\Local\Python\pythoncore-3.12-64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>

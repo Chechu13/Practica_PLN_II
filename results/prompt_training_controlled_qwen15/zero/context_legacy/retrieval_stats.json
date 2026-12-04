@@ -1,0 +1,41 @@
+{
+  "fit": {
+    "total": 224,
+    "source_counts": {
+      "original": 158,
+      "local": 66,
+      "web": 0,
+      "none": 0
+    },
+    "source_percentages": {
+      "original": 70.54,
+      "local": 29.46,
+      "web": 0.0,
+      "none": 0.0
+    },
+    "retrieval_type_counts": {
+      "original_context": 158,
+      "local": 66
+    },
+    "mean_score": 0.45746860856359656
+  },
+  "test": {
+    "total": 70,
+    "source_counts": {
+      "original": 0,
+      "local": 70,
+      "web": 0,
+      "none": 0
+    },
+    "source_percentages": {
+      "original": 0.0,
+      "local": 100.0,
+      "web": 0.0,
+      "none": 0.0
+    },
+    "retrieval_type_counts": {
+      "local": 70
+    },
+    "mean_score": 0.7145978420972824
+  }
+}

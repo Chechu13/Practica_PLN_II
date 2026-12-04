@@ -1,0 +1,558 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "parameter_count_billion": 1.5,
+  "epochs": 3,
+  "sequential_execution": true,
+  "retriever_variants": [
+    "context_current",
+    "context_legacy",
+    "fallback_current",
+    "fallback_legacy"
+  ],
+  "comparison_design": "6 prompt strategies x 4 retrievers + GRPO no-retrieval control + 4 GRPO-RAG variants",
+  "total_experiments": 11,
+  "successful": 6,
+  "failed": 5,
+  "total_duration_seconds": 1498.33,
+  "experiments": [
+    {
+      "name": "lora_zero__context_current",
+      "retriever": "context_current",
+      "status": "success",
+      "return_code": 0,
+      "duration_seconds": 198.27,
+      "final_loss": 0.2235,
+      "test_metrics": {
+        "exact_match": 58.57,
+        "f1_score": 66.12,
+        "bleu_score": 63.42,
+        "rouge_score": 67.59,
+        "total_evaluated": 70,
+        "decoding": "greedy",
+        "max_new_tokens": 64
+      },
+      "retrieval_stats": {
+        "fit": {
+          "total": 224,
+          "source_counts": {
+            "original": 158,
+            "local": 66,
+            "web": 0,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 70.54,
+            "local": 29.46,
+            "web": 0.0,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "original_context": 158,
+            "local": 66
+          },
+          "mean_score": 0.42929155040871014
+        },
+        "test": {
+          "total": 70,
+          "source_counts": {
+            "original": 0,
+            "local": 70,
+            "web": 0,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 0.0,
+            "local": 100.0,
+            "web": 0.0,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "local": 70
+          },
+          "mean_score": 0.6210407244307654
+        }
+      },
+      "epoch_losses": [
+        {
+          "epoch": 1,
+          "loss": 1.52
+        },
+        {
+          "epoch": 2,
+          "loss": 0.3821
+        },
+        {
+          "epoch": 3,
+          "loss": 0.2235
+        }
+      ],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_zero_context_current",
+      "log": "results\\all_qwen15_experiments\\lora_zero__context_current.log"
+    },
+    {
+      "name": "lora_zero__context_legacy",
+      "retriever": "context_legacy",
+      "status": "success",
+      "return_code": 0,
+      "duration_seconds": 201.42,
+      "final_loss": 0.2289,
+      "test_metrics": {
+        "exact_match": 57.14,
+        "f1_score": 63.92,
+        "bleu_score": 61.39,
+        "rouge_score": 65.4,
+        "total_evaluated": 70,
+        "decoding": "greedy",
+        "max_new_tokens": 64
+      },
+      "retrieval_stats": {
+        "fit": {
+          "total": 224,
+          "source_counts": {
+            "original": 158,
+            "local": 66,
+            "web": 0,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 70.54,
+            "local": 29.46,
+            "web": 0.0,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "original_context": 158,
+            "local": 66
+          },
+          "mean_score": 0.45746860856359656
+        },
+        "test": {
+          "total": 70,
+          "source_counts": {
+            "original": 0,
+            "local": 70,
+            "web": 0,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 0.0,
+            "local": 100.0,
+            "web": 0.0,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "local": 70
+          },
+          "mean_score": 0.7145978420972824
+        }
+      },
+      "epoch_losses": [
+        {
+          "epoch": 1,
+          "loss": 1.4581
+        },
+        {
+          "epoch": 2,
+          "loss": 0.3461
+        },
+        {
+          "epoch": 3,
+          "loss": 0.2289
+        }
+      ],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_zero_context_legacy",
+      "log": "results\\all_qwen15_experiments\\lora_zero__context_legacy.log"
+    },
+    {
+      "name": "lora_zero__fallback_current",
+      "retriever": "fallback_current",
+      "status": "failed",
+      "return_code": 1,
+      "duration_seconds": 6.81,
+      "final_loss": null,
+      "test_metrics": null,
+      "retrieval_stats": null,
+      "epoch_losses": [],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_zero_fallback_current",
+      "log": "results\\all_qwen15_experiments\\lora_zero__fallback_current.log"
+    },
+    {
+      "name": "lora_zero__fallback_legacy",
+      "retriever": "fallback_legacy",
+      "status": "success",
+      "return_code": 0,
+      "duration_seconds": 560.06,
+      "final_loss": 0.1782,
+      "test_metrics": {
+        "exact_match": 58.57,
+        "f1_score": 65.88,
+        "bleu_score": 62.97,
+        "rouge_score": 68.02,
+        "total_evaluated": 70,
+        "decoding": "greedy",
+        "max_new_tokens": 64
+      },
+      "retrieval_stats": {
+        "fit": {
+          "total": 224,
+          "source_counts": {
+            "original": 158,
+            "local": 30,
+            "web": 36,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 70.54,
+            "local": 13.39,
+            "web": 16.07,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "original_context": 158,
+            "local_fallback_after_web_miss": 22,
+            "web": 36,
+            "local": 8
+          },
+          "mean_score": 0.7902925556356256
+        },
+        "test": {
+          "total": 70,
+          "source_counts": {
+            "original": 0,
+            "local": 55,
+            "web": 15,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 0.0,
+            "local": 78.57,
+            "web": 21.43,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "local": 45,
+            "web": 15,
+            "local_fallback_after_web_miss": 10
+          },
+          "mean_score": 0.8353280114276068
+        }
+      },
+      "epoch_losses": [
+        {
+          "epoch": 1,
+          "loss": 1.1678
+        },
+        {
+          "epoch": 2,
+          "loss": 0.3094
+        },
+        {
+          "epoch": 3,
+          "loss": 0.1782
+        }
+      ],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_zero_fallback_legacy",
+      "log": "results\\all_qwen15_experiments\\lora_zero__fallback_legacy.log"
+    },
+    {
+      "name": "lora_one__context_current",
+      "retriever": "context_current",
+      "status": "success",
+      "return_code": 0,
+      "duration_seconds": 168.76,
+      "final_loss": 0.1721,
+      "test_metrics": {
+        "exact_match": 57.14,
+        "f1_score": 63.92,
+        "bleu_score": 61.39,
+        "rouge_score": 65.4,
+        "total_evaluated": 70,
+        "decoding": "greedy",
+        "max_new_tokens": 64
+      },
+      "retrieval_stats": {
+        "fit": {
+          "total": 224,
+          "source_counts": {
+            "original": 158,
+            "local": 66,
+            "web": 0,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 70.54,
+            "local": 29.46,
+            "web": 0.0,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "original_context": 158,
+            "local": 66
+          },
+          "mean_score": 0.42929155040871014
+        },
+        "test": {
+          "total": 70,
+          "source_counts": {
+            "original": 0,
+            "local": 70,
+            "web": 0,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 0.0,
+            "local": 100.0,
+            "web": 0.0,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "local": 70
+          },
+          "mean_score": 0.6210407244307654
+        }
+      },
+      "epoch_losses": [
+        {
+          "epoch": 1,
+          "loss": 1.3838
+        },
+        {
+          "epoch": 2,
+          "loss": 0.2984
+        },
+        {
+          "epoch": 3,
+          "loss": 0.1721
+        }
+      ],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_one_context_current",
+      "log": "results\\all_qwen15_experiments\\lora_one__context_current.log"
+    },
+    {
+      "name": "lora_one__context_legacy",
+      "retriever": "context_legacy",
+      "status": "success",
+      "return_code": 0,
+      "duration_seconds": 168.63,
+      "final_loss": 0.1752,
+      "test_metrics": {
+        "exact_match": 54.29,
+        "f1_score": 61.63,
+        "bleu_score": 58.61,
+        "rouge_score": 62.9,
+        "total_evaluated": 70,
+        "decoding": "greedy",
+        "max_new_tokens": 64
+      },
+      "retrieval_stats": {
+        "fit": {
+          "total": 224,
+          "source_counts": {
+            "original": 158,
+            "local": 66,
+            "web": 0,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 70.54,
+            "local": 29.46,
+            "web": 0.0,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "original_context": 158,
+            "local": 66
+          },
+          "mean_score": 0.45746860856359656
+        },
+        "test": {
+          "total": 70,
+          "source_counts": {
+            "original": 0,
+            "local": 70,
+            "web": 0,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 0.0,
+            "local": 100.0,
+            "web": 0.0,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "local": 70
+          },
+          "mean_score": 0.7145978420972824
+        }
+      },
+      "epoch_losses": [
+        {
+          "epoch": 1,
+          "loss": 1.4302
+        },
+        {
+          "epoch": 2,
+          "loss": 0.3059
+        },
+        {
+          "epoch": 3,
+          "loss": 0.1752
+        }
+      ],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_one_context_legacy",
+      "log": "results\\all_qwen15_experiments\\lora_one__context_legacy.log"
+    },
+    {
+      "name": "lora_one__fallback_current",
+      "retriever": "fallback_current",
+      "status": "failed",
+      "return_code": 1,
+      "duration_seconds": 6.85,
+      "final_loss": null,
+      "test_metrics": null,
+      "retrieval_stats": null,
+      "epoch_losses": [],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_one_fallback_current",
+      "log": "results\\all_qwen15_experiments\\lora_one__fallback_current.log"
+    },
+    {
+      "name": "lora_one__fallback_legacy",
+      "retriever": "fallback_legacy",
+      "status": "success",
+      "return_code": 0,
+      "duration_seconds": 167.1,
+      "final_loss": 0.164,
+      "test_metrics": {
+        "exact_match": 57.14,
+        "f1_score": 65.22,
+        "bleu_score": 61.76,
+        "rouge_score": 67.23,
+        "total_evaluated": 70,
+        "decoding": "greedy",
+        "max_new_tokens": 64
+      },
+      "retrieval_stats": {
+        "fit": {
+          "total": 224,
+          "source_counts": {
+            "original": 158,
+            "local": 30,
+            "web": 36,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 70.54,
+            "local": 13.39,
+            "web": 16.07,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "original_context": 158,
+            "local_fallback_after_web_miss": 22,
+            "web": 36,
+            "local": 8
+          },
+          "mean_score": 0.7902925556356256
+        },
+        "test": {
+          "total": 70,
+          "source_counts": {
+            "original": 0,
+            "local": 55,
+            "web": 15,
+            "none": 0
+          },
+          "source_percentages": {
+            "original": 0.0,
+            "local": 78.57,
+            "web": 21.43,
+            "none": 0.0
+          },
+          "retrieval_type_counts": {
+            "local": 45,
+            "web": 15,
+            "local_fallback_after_web_miss": 10
+          },
+          "mean_score": 0.8353280114276068
+        }
+      },
+      "epoch_losses": [
+        {
+          "epoch": 1,
+          "loss": 1.3586
+        },
+        {
+          "epoch": 2,
+          "loss": 0.2753
+        },
+        {
+          "epoch": 3,
+          "loss": 0.164
+        }
+      ],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_one_fallback_legacy",
+      "log": "results\\all_qwen15_experiments\\lora_one__fallback_legacy.log"
+    },
+    {
+      "name": "lora_few__context_current",
+      "retriever": "context_current",
+      "status": "failed",
+      "return_code": 2,
+      "duration_seconds": 7.62,
+      "final_loss": null,
+      "test_metrics": null,
+      "retrieval_stats": null,
+      "epoch_losses": [],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_few_context_current",
+      "log": "results\\all_qwen15_experiments\\lora_few__context_current.log"
+    },
+    {
+      "name": "lora_few__context_legacy",
+      "retriever": "context_legacy",
+      "status": "failed",
+      "return_code": 2,
+      "duration_seconds": 6.39,
+      "final_loss": null,
+      "test_metrics": null,
+      "retrieval_stats": null,
+      "epoch_losses": [],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_few_context_legacy",
+      "log": "results\\all_qwen15_experiments\\lora_few__context_legacy.log"
+    },
+    {
+      "name": "lora_few__fallback_current",
+      "retriever": "fallback_current",
+      "status": "failed",
+      "return_code": 2,
+      "duration_seconds": 6.42,
+      "final_loss": null,
+      "test_metrics": null,
+      "retrieval_stats": null,
+      "epoch_losses": [],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "epochs": 3,
+      "output": "models/prompt_training_controlled_qwen15/qwen15_lora_controlled_few_fallback_current",
+      "log": "results\\all_qwen15_experiments\\lora_few__fallback_current.log"
+    }
+  ]
+}

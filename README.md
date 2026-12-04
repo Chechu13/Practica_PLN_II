@@ -162,6 +162,37 @@ DEV se ejecuta, después del entrenamiento, con:
 uv run python scripts/experiments/evaluate_qwen35_9b_qlora.py --prompt zero
 ```
 
+### Inferencia y evaluación de otros modelos
+
+`scripts/experiments/infer_and_evaluate.py` permite evaluar un modelo causal o
+encoder-decoder compatible con `transformers` sobre el mismo split de test
+(20 %, semilla 42). Por defecto usa recuperación semántica y el prompt
+`prompts/primer.md`:
+
+```bash
+uv run python scripts/experiments/infer_and_evaluate.py --model Qwen/Qwen2.5-1.5B-Instruct
+```
+
+Para evaluar un adaptador LoRA, pasa también el modelo base y su ruta. Se puede
+seleccionar el contexto recuperado (`retrieved`, predeterminado), el contexto
+original asociado a cada pregunta (`original`) o no proporcionar contexto
+(`none`):
+
+```powershell
+uv run python scripts/experiments/infer_and_evaluate.py `
+  --model Qwen/Qwen2.5-7B-Instruct `
+  --adapter models/prompt_training_controlled/qwen_lora_controlled_zero `
+  --context-mode retrieved `
+  --prompt prompts/controlled_zero.md `
+  --output-dir results/experiments/qwen7b_zero
+```
+
+El modo `retrieved` requiere el índice `models/context_embeddings.pt`. El
+script guarda `predictions.json`, `metrics.json` (globales, respondibles y no
+respondibles) y `experiment_config.json` en `results/experiments/inference/` o
+en la ruta indicada con `--output-dir`. Se pueden ajustar el split, dispositivo
+y límites de tokens mediante sus opciones de línea de comandos.
+
 Los adaptadores LoRA y algunos resultados son artefactos locales; su presencia en la estructura descrita no implica que todos los modelos estén versionados en Git.
 
 ## Instalación

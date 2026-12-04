@@ -3,7 +3,6 @@ import re
 from src.retrieval.v2.context_retriever import ContextRetriever
 from src.retrieval.v2.web_retriever import WebRetriever
 
-
 class FallbackRetriever:
     """
     Sistema híbrido de recuperación:
@@ -35,6 +34,7 @@ class FallbackRetriever:
         device,
         threshold=None,
         margin=None,
+        use_cross_encoder=True,
     ):
         self.local_retriever = ContextRetriever(
             index_path,
@@ -319,3 +319,4 @@ class FallbackRetriever:
     @property
     def context_ids(self):
         return self.local_retriever.context_ids
+    

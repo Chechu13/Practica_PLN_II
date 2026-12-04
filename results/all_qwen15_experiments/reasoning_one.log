@@ -1,0 +1,60 @@
+W1202 10:24:15.825000 123132 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 4574.86it/s]
+Contextos recuperados: 25/224
+Contextos recuperados: 50/224
+Contextos recuperados: 75/224
+Contextos recuperados: 100/224
+Contextos recuperados: 125/224
+Contextos recuperados: 150/224
+Contextos recuperados: 175/224
+Contextos recuperados: 200/224
+Contextos recuperados: 224/224
+Recuperando contextos locales de TEST...
+Contextos recuperados: 25/70
+Contextos recuperados: 50/70
+Contextos recuperados: 70/70
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|7         | 27/338 [00:00<00:01, 259.40it/s]Loading weights:  16%|#5        | 53/338 [00:00<00:01, 227.41it/s]Loading weights:  22%|##2       | 76/338 [00:00<00:01, 184.85it/s]Loading weights:  28%|##8       | 96/338 [00:00<00:01, 163.09it/s]Loading weights:  34%|###4      | 115/338 [00:00<00:01, 158.88it/s]Loading weights:  39%|###9      | 132/338 [00:00<00:01, 148.33it/s]Loading weights:  44%|####3     | 148/338 [00:00<00:01, 141.46it/s]Loading weights: 100%|##########| 338/338 [00:00<00:00, 362.61it/s]
+W1202 10:25:38.914000 123132 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\chech\Practica_PLN_II\.venv\Lib\site-packages\transformers\modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Epoch 1/3 | Paso 25/224 | Loss: 0.2234
+Epoch 1/3 | Paso 50/224 | Loss: 0.0231
+Epoch 1/3 | Paso 75/224 | Loss: 1.6320
+Epoch 1/3 | Paso 100/224 | Loss: 0.0635
+Epoch 1/3 | Paso 125/224 | Loss: 0.0903
+Epoch 1/3 | Paso 150/224 | Loss: 1.6640
+Epoch 1/3 | Paso 175/224 | Loss: 0.0463
+Epoch 1/3 | Paso 200/224 | Loss: 0.2786
+Epoch 1/3 | Paso 224/224 | Loss: 1.0631
+Epoch 1 | Loss media: 1.7397
+Epoch 2/3 | Paso 25/224 | Loss: 0.0205
+Epoch 2/3 | Paso 50/224 | Loss: 0.0083
+Epoch 2/3 | Paso 75/224 | Loss: 0.0513
+Epoch 2/3 | Paso 100/224 | Loss: 0.6116
+Epoch 2/3 | Paso 125/224 | Loss: 1.5542
+Epoch 2/3 | Paso 150/224 | Loss: 6.5796
+Epoch 2/3 | Paso 175/224 | Loss: 0.0015
+Epoch 2/3 | Paso 200/224 | Loss: 0.2717
+Epoch 2/3 | Paso 224/224 | Loss: 0.0040
+Epoch 2 | Loss media: 0.6500
+Epoch 3/3 | Paso 25/224 | Loss: 0.0064
+Epoch 3/3 | Paso 50/224 | Loss: 0.0028
+Epoch 3/3 | Paso 75/224 | Loss: 0.0067
+Epoch 3/3 | Paso 100/224 | Loss: 0.0756
+Epoch 3/3 | Paso 125/224 | Loss: 0.0077
+Epoch 3/3 | Paso 150/224 | Loss: 0.0125
+Epoch 3/3 | Paso 175/224 | Loss: 0.0009
+Epoch 3/3 | Paso 200/224 | Loss: 0.0031
+Epoch 3/3 | Paso 224/224 | Loss: 0.0353
+Epoch 3 | Loss media: 0.4199
+Evaluación TEST: 10/70
+Evaluación TEST: 20/70
+Evaluación TEST: 30/70
+Evaluación TEST: 40/70
+Evaluación TEST: 50/70
+Evaluación TEST: 60/70
+Evaluación TEST: 70/70
+Métricas TEST: {"exact_match": 57.14, "f1_score": 64.24, "bleu_score": 61.75, "rouge_score": 64.73, "total_evaluated": 70, "decoding": "greedy", "max_new_tokens": 64}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Adaptador guardado en: C:\Users\chech\Practica_PLN_II\models\prompt_training_reasoning\qwen25_1.5b_lora_one_reasoning

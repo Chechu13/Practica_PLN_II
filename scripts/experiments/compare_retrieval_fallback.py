@@ -1,9 +1,8 @@
 """Compare local retrieval and fallback quality for RAG v1 and v2.
 
-The script evaluates retrieval against the gold context IDs in questions_train.json
-and evaluates fallback as an abstention/routing policy using has_answer. Web results
-are reported separately: without external labels, their factual correctness cannot
-be inferred from semantic similarity alone.
+The script evaluates retrieval against gold context IDs and evaluates fallback
+as an abstention/routing policy using has_answer. Web results are reported
+separately because semantic similarity alone cannot establish factual correctness.
 """
 
 from __future__ import annotations
@@ -24,10 +23,18 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from src.preprocess.preprocess import prepare_dataset  # noqa: E402
-from src.retrieval.context_retriever import ContextRetriever as V1ContextRetriever  # noqa: E402
-from src.retrieval.fallback_retriever import FallbackRetriever as V1FallbackRetriever  # noqa: E402
-from src.retrieval.v2.context_retriever import ContextRetriever as V2ContextRetriever  # noqa: E402
-from src.retrieval.v2.fallback_retriever import FallbackRetriever as V2FallbackRetriever  # noqa: E402
+from src.retrieval.context_retriever import (  # noqa: E402
+    ContextRetriever as V1ContextRetriever,
+)
+from src.retrieval.fallback_retriever import (  # noqa: E402
+    FallbackRetriever as V1FallbackRetriever,
+)
+from src.retrieval.v2.context_retriever import (  # noqa: E402
+    ContextRetriever as V2ContextRetriever,
+)
+from src.retrieval.v2.fallback_retriever import (  # noqa: E402
+    FallbackRetriever as V2FallbackRetriever,
+)
 
 DEFAULT_QUESTIONS = ROOT / "data" / "questions_train.json"
 DEFAULT_CONTEXTS = ROOT / "data" / "contexts.json"
@@ -47,7 +54,10 @@ def parse_args() -> argparse.Namespace:
         "--v2-index",
         type=Path,
         default=None,
-        help="Índice de v2. Por defecto reutiliza --v1-index si usa el mismo bi-encoder.",
+        help=(
+            "Índice de v2. Por defecto reutiliza --v1-index "
+            "si usa el mismo bi-encoder."
+        ),
     )
     parser.add_argument("--test-size", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
@@ -123,8 +133,13 @@ def ranking_metrics(
     }
 
 
-def fallback_metrics(rows: list[dict[str, Any]], version: str) -> dict[str, Any]:
-    accepted = [row for row in rows if row[f"{version}_fallback_source"] != "none"]
+def fallback_metrics(
+    rows: list[dict[str, Any]], version: str
+) -> dict[str, Any]:
+    accepted = [
+        row for row in rows
+        if row[f"{version}_fallback_source"] != "none"
+    ]
     answerable = [row for row in rows if row["has_answer"]]
     unanswerable = [row for row in rows if not row["has_answer"]]
     accepted_answerable = [
@@ -149,7 +164,10 @@ def fallback_metrics(rows: list[dict[str, Any]], version: str) -> dict[str, Any]
             if unanswerable else 0.0
         ),
         "accepted_precision_proxy": (
-            round(sum(row["has_answer"] for row in accepted) / len(accepted), 4)
+            round(
+                sum(row["has_answer"] for row in accepted) / len(accepted),
+                4,
+            )
             if accepted else 0.0
         ),
         "local_rate": round(
@@ -266,7 +284,8 @@ def main() -> None:
                 safe_float(result.get("score")) for result in results
             ]
             output[f"{version}_retrieved_cross_encoder_scores"] = [
-                safe_float(result.get("cross_encoder_score")) for result in results
+                safe_float(result.get("cross_encoder_score"))
+                for result in results
             ]
 
         for version, fallback in (
@@ -330,7 +349,10 @@ def main() -> None:
     ) as file:
         writer = csv.DictWriter(
             file,
-            fieldnames=["version", "k", "n_labeled", "hit_rate", "recall_at_k", "mrr"],
+            fieldnames=[
+                "version", "k", "n_labeled", "hit_rate",
+                "recall_at_k", "mrr",
+            ],
         )
         writer.writeheader()
         writer.writerows(retrieval_summary)
@@ -360,7 +382,8 @@ def main() -> None:
         "elapsed_seconds": round(time.perf_counter() - started, 2),
         "note": (
             "Fallback accepted_precision_proxy mide aceptación en preguntas "
-            "marcadas como respondibles; no verifica la factualidad del contexto. "
+            "marcadas como respondibles; no verifica la factualidad "
+            "del contexto. "
             "Los resultados web no tienen gold context IDs."
         ),
     }

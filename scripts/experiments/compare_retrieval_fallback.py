@@ -24,14 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from src.preprocess.preprocess import prepare_dataset  # noqa: E402
-from src.retrieval.context_retriever import (  # noqa: E402
-    ContextRetriever as V1ContextRetriever,
-)
 from src.retrieval.fallback_retriever import (  # noqa: E402
     FallbackRetriever as V1FallbackRetriever,
-)
-from src.retrieval.v2.context_retriever import (  # noqa: E402
-    ContextRetriever as V2ContextRetriever,
 )
 from src.retrieval.v2.fallback_retriever import (  # noqa: E402
     FallbackRetriever as V2FallbackRetriever,

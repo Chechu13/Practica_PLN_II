@@ -2,7 +2,8 @@
 
 The script evaluates retrieval against gold context IDs and evaluates fallback
 as an abstention/routing policy using has_answer. Web results are reported
-separately because semantic similarity alone cannot establish factual correctness.
+separately because semantic similarity alone cannot establish
+factual correctness.
 """
 
 from __future__ import annotations
@@ -245,8 +246,8 @@ def main() -> None:
     print(f"Test: {len(records)} preguntas | dispositivo: {device}")
     print("Cargando retrievers v1 y v2...")
 
-    v1_retriever = V1ContextRetriever(str(args.v1_index), device=device)
-    v2_retriever = V2ContextRetriever(str(v2_index), device=device)
+    # Reuse the local retrievers owned by each fallback. This avoids
+    # loading duplicate embedding and cross-encoder models into VRAM.
     v1_fallback = make_fallback(
         V1FallbackRetriever, args.v1_index, device,
         args.threshold, args.margin, args.offline,
@@ -255,6 +256,8 @@ def main() -> None:
         V2FallbackRetriever, v2_index, device,
         args.threshold, args.margin, args.offline,
     )
+    v1_retriever = v1_fallback.local_retriever
+    v2_retriever = v2_fallback.local_retriever
 
     detailed_rows: list[dict[str, Any]] = []
     started = time.perf_counter()

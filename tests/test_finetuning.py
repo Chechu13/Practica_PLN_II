@@ -1,8 +1,14 @@
 from __future__ import annotations
 
+import sys
+import types
+from pathlib import Path
+
 import pytest
+import torch
 
 from src.training.finetuning import (
+    create_retriever,
     encode_prompt,
     filter_training_samples,
     select_demonstrations,
@@ -129,3 +135,32 @@ def test_filter_training_samples_keeps_everything_for_no_context_baseline():
 
     assert kept == samples
     assert excluded == []
+
+
+
+def test_create_retriever_v3_uses_configured_thresholds(monkeypatch):
+    captured = {}
+
+    class FakeFallbackRetriever:
+        def __init__(self, index_path, **kwargs):
+            captured["index_path"] = index_path
+            captured.update(kwargs)
+
+    fake_module = types.ModuleType(
+        "src.retrieval.v3.fallback_retriever"
+    )
+    fake_module.FallbackRetriever = FakeFallbackRetriever
+    monkeypatch.setitem(
+        sys.modules, "src.retrieval.v3.fallback_retriever", fake_module
+    )
+    monkeypatch.setattr(Path, "is_file", lambda self: True)
+
+    retriever = create_retriever(
+        "fallback_v3", Path("fake-index.pt"), torch.device("cpu")
+    )
+
+    assert isinstance(retriever, FakeFallbackRetriever)
+    assert captured["threshold"] == 0.60
+    assert captured["margin"] == 0.03
+    assert captured["min_score"] == 0.35
+    assert captured["use_cross_encoder"] is True

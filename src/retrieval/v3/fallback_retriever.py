@@ -33,14 +33,18 @@ class FallbackRetriever:
         margin=None,
         min_score=None,
         use_cross_encoder=True,
+        local_retriever=None,
+        web_retriever=None,
     ):
-        self.local_retriever = ContextRetriever(
+        # Permite compartir instancias durante evaluaciones comparativas
+        # y evitar cargar varias copias del mismo modelo en memoria.
+        self.local_retriever = local_retriever or ContextRetriever(
             index_path,
             device=device,
             use_cross_encoder=use_cross_encoder,
         )
 
-        self.web_retriever = WebRetriever(
+        self.web_retriever = web_retriever or WebRetriever(
             embedder=self.local_retriever.embedder
         )
 

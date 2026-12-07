@@ -36,8 +36,14 @@ uv run python scripts/training/run_finetuning.py --list-models
 - `fallback`: usa el fallback local + web de la implementación v2.
 - `none`: entrena y evalúa sin contexto.
 
+En los modos `gold`, `local` y `fallback`, los ejemplos respondibles de train
+que se quedan sin contexto se excluyen para no supervisar respuestas sin evidencia.
+La exclusión queda registrada en `excluded_training_samples.json`. El test no se
+filtra: se evalúa completo, incluidos los casos sin contexto. En el modo `none`
+se conservan los ejemplos para medir el baseline sin contexto.
+
 En los modos `local` y `fallback`, los fallos de retrieval se registran y se
-continúa con contexto vacío; no se confunden con una abstención del modelo.
+continúa con contexto vacío en evaluación; no se confunden con una abstención del modelo.
 
 ## Artefactos
 

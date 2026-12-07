@@ -150,6 +150,17 @@ class FallbackRetriever:
         }
 
     @staticmethod
+    def _comparison_score(source, candidate):
+        """
+        Usa similitud coseno en ambos retrievers para comparar local/web.
+        El score local combinado incluye un bonus léxico y no es directamente
+        comparable con el score web.
+        """
+        if source == "local":
+            return candidate.get("semantic_score", candidate["score"])
+        return candidate["score"]
+
+    @staticmethod
     def _margin_score(candidate):
         # Los candidatos están ordenados por Cross-Encoder cuando está
         # activado; el margen debe calcularse con ese mismo score.
@@ -209,10 +220,16 @@ class FallbackRetriever:
 
         candidates = []
 
-        if local_result is not None and local_result["score"] >= self.min_score:
+        if (
+            local_result is not None
+            and self._comparison_score("local", local_result) >= self.min_score
+        ):
             candidates.append(("local", local_result))
 
-        if web_result.get("context") and web_result.get("score", 0.0) >= self.min_score:
+        if (
+            web_result.get("context")
+            and self._comparison_score("web", web_result) >= self.min_score
+        ):
             candidates.append(("web", web_result))
 
         if not candidates:
@@ -224,14 +241,26 @@ class FallbackRetriever:
 
         selected_source, selected = max(
             candidates,
-            key=lambda item: item[1]["score"],
+            key=lambda item: self._comparison_score(item[0], item[1]),
         )
+
+        local_comparison_score = (
+            self._comparison_score("local", local_result)
+            if local_result is not None
+            else 0.0
+        )
+        web_comparison_score = (
+            self._comparison_score("web", web_result)
+            if web_result.get("context")
+            else 0.0
+        )
+        selected_score = self._comparison_score(selected_source, selected)
 
         print(
             f"🏁 v3 seleccionado: {selected_source} | "
-            f"score={selected['score']:.3f} | "
-            f"local={local_result['score'] if local_result else 0.0:.3f} | "
-            f"web={web_result.get('score', 0.0):.3f}"
+            f"comparison_score={selected_score:.3f} | "
+            f"local={local_comparison_score:.3f} | "
+            f"web={web_comparison_score:.3f}"
         )
 
         if selected_source == "local":

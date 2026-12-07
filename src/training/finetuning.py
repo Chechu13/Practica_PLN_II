@@ -10,10 +10,8 @@ import gc
 import json
 import math
 import random
-import re
 import shutil
 import time
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -67,12 +65,6 @@ def save_json(path: Path, payload: Any) -> None:
     )
 
 
-def normalize_tokens(text: str) -> list[str]:
-    text = text.lower()
-    text = re.sub(r"[^\\w\\s]", " ", text)
-    return text.split()
-
-
 def metric_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Compute project EM/F1/BLEU/ROUGE plus abstention and latency diagnostics."""
     from src.evaluate import evaluate_predictions
@@ -110,8 +102,8 @@ def render_messages(
     tokenizer: Any, system_prompt: str, question: str, context: str
 ) -> str:
     user_content = (
-        f"Context:\\n{context or 'No context is available.'}"
-        f"\\n\\nQuestion: {question}"
+        f"Context:\n{context or 'No context is available.'}"
+        f"\n\nQuestion: {question}"
     )
     messages = [
         {"role": "system", "content": system_prompt},
@@ -122,7 +114,7 @@ def render_messages(
             messages, tokenize=False, add_generation_prompt=True
         )
     return (
-        f"{system_prompt}\\n\\n{user_content}\\n\\nAnswer:"
+        f"{system_prompt}\n\n{user_content}\n\nAnswer:"
     )
 
 

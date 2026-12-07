@@ -343,6 +343,16 @@ def create_retriever(kind: str, index_path: Path, device: torch.device) -> Any:
         return FallbackRetriever(
             str(index_path), device=device, threshold=0.60, margin=0.03
         )
+    if kind == "fallback_v3":
+        from src.retrieval.v3.fallback_retriever import FallbackRetriever
+        return FallbackRetriever(
+            str(index_path),
+            device=device,
+            threshold=0.60,
+            margin=0.03,
+            min_score=0.35,
+            use_cross_encoder=True,
+        )
     raise ValueError(f"Retriever desconocido: {kind}")
 
 
@@ -621,7 +631,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--method", choices=("lora", "qlora"), default=None)
     parser.add_argument("--prompt-strategy", choices=("zero", "one", "few"), default="zero")
     parser.add_argument("--prompt-family", choices=("controlled", "reasoning"), default="controlled")
-    parser.add_argument("--context-source", choices=("gold", "local", "fallback", "none"), default="gold")
+    parser.add_argument("--context-source", choices=("gold", "local", "fallback", "fallback_v3", "none"), default="gold")
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS)
     parser.add_argument("--contexts", type=Path, default=DEFAULT_CONTEXTS)
     parser.add_argument("--context-index", type=Path, default=DEFAULT_INDEX)
@@ -706,7 +716,7 @@ def main() -> None:
     train_data, test_data = train_test_split(
         dataset, test_size=args.test_size, random_state=args.seed
     )
-    retriever = create_retriever(args.context_source if args.context_source in ("local", "fallback") else "none",
+    retriever = create_retriever(args.context_source if args.context_source in ("local", "fallback", "fallback_v3") else "none",
                                  args.context_index, device)
     train_samples = apply_context_source(
         train_data, args.context_source, retriever

@@ -1,9 +1,9 @@
-"""Compare local retrieval and fallback quality for RAG v1 and v2.
+"""Compare local retrieval and fallback quality for RAG v1, v2 and v3.
 
-The script evaluates retrieval against gold context IDs and evaluates fallback
-as an abstention/routing policy using has_answer. Web results are reported
-separately because semantic similarity alone cannot establish
-factual correctness.
+The script evaluates local retrieval against gold context IDs and evaluates
+fallback as an abstention/routing policy using has_answer. Web results are
+reported separately because semantic similarity alone cannot establish
+factual correctness. v3 shares v2's local retriever implementation.
 """
 
 from __future__ import annotations
@@ -30,6 +30,10 @@ from src.retrieval.fallback_retriever import (  # noqa: E402
 from src.retrieval.v2.fallback_retriever import (  # noqa: E402
     FallbackRetriever as V2FallbackRetriever,
 )
+from src.retrieval.v2.web_retriever import WebRetriever  # noqa: E402
+from src.retrieval.v3.fallback_retriever import (  # noqa: E402
+    FallbackRetriever as V3FallbackRetriever,
+)
 
 DEFAULT_QUESTIONS = ROOT / "data" / "questions_train.json"
 DEFAULT_CONTEXTS = ROOT / "data" / "contexts.json"
@@ -54,6 +58,12 @@ def parse_args() -> argparse.Namespace:
             "si usa el mismo bi-encoder."
         ),
     )
+    parser.add_argument(
+        "--v3-index",
+        type=Path,
+        default=None,
+        help="Índice de v3. Por defecto reutiliza el índice de v2.",
+    )
     parser.add_argument("--test-size", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
@@ -63,6 +73,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--threshold", type=float, default=None)
     parser.add_argument("--margin", type=float, default=None)
+    parser.add_argument(
+        "--min-score",
+        type=float,
+        default=0.35,
+        help="Umbral mínimo de aceptación de v3 (por defecto: 0.35).",
+    )
     parser.add_argument(
         "--offline",
         action="store_true",
@@ -223,7 +239,8 @@ def main() -> None:
         raise ValueError("--test-size debe estar entre 0 y 1.")
 
     v2_index = args.v2_index or args.v1_index
-    for index_path in (args.v1_index, v2_index):
+    v3_index = args.v3_index or v2_index
+    for index_path in (args.v1_index, v2_index, v3_index):
         if not index_path.is_file():
             raise FileNotFoundError(f"No existe el índice: {index_path}")
 
@@ -238,7 +255,7 @@ def main() -> None:
         args.questions, args.contexts, args.test_size, args.seed
     )
     print(f"Test: {len(records)} preguntas | dispositivo: {device}")
-    print("Cargando retrievers v1 y v2...")
+    print("Cargando retrievers v1, v2 y v3...")
 
     # Reuse the local retrievers owned by each fallback. This avoids
     # loading duplicate embedding and cross-encoder models into VRAM.
@@ -252,6 +269,31 @@ def main() -> None:
     )
     v1_retriever = v1_fallback.local_retriever
     v2_retriever = v2_fallback.local_retriever
+
+    # v3 utiliza el mismo ContextRetriever que v2. Compartimos la instancia
+    # local para evitar cargar otra copia del Bi-Encoder y Cross-Encoder.
+    v3_web_retriever = WebRetriever(embedder=v2_retriever.embedder)
+    v3_fallback = V3FallbackRetriever(
+        index_path=str(v3_index),
+        device=device,
+        threshold=args.threshold,
+        margin=args.margin,
+        min_score=args.min_score,
+        local_retriever=v2_retriever,
+        web_retriever=v3_web_retriever,
+    )
+    if args.offline:
+        def empty_v3_web_result(_question: str) -> dict[str, Any]:
+            return {
+                "context": "",
+                "context_id": "none",
+                "score": 0.0,
+                "source": "none",
+                "chunks": [],
+                "sources": [],
+            }
+        v3_fallback.web_retriever.retrieve = empty_v3_web_result
+    v3_retriever = v3_fallback.local_retriever
 
     detailed_rows: list[dict[str, Any]] = []
     started = time.perf_counter()
@@ -268,6 +310,9 @@ def main() -> None:
         for version, retriever in (
             ("v1", v1_retriever),
             ("v2", v2_retriever),
+            # v3 conserva el mismo retrieval local que v2; lo registramos
+            # también para que las salidas tengan las tres versiones.
+            ("v3", v3_retriever),
         ):
             tick = time.perf_counter()
             results = retriever.search(question, top_k=max(TOP_K_VALUES))
@@ -288,6 +333,7 @@ def main() -> None:
         for version, fallback in (
             ("v1", v1_fallback),
             ("v2", v2_fallback),
+            ("v3", v3_fallback),
         ):
             tick = time.perf_counter()
             result = fallback.retrieve(question)
@@ -313,7 +359,7 @@ def main() -> None:
             print(f"Evaluadas {position}/{len(records)} preguntas")
 
     retrieval_summary = []
-    for version in ("v1", "v2"):
+    for version in ("v1", "v2", "v3"):
         for k in TOP_K_VALUES:
             metrics = ranking_metrics(
                 detailed_rows, f"{version}_retrieved_ids", k
@@ -366,6 +412,7 @@ def main() -> None:
         "contexts": str(args.contexts),
         "v1_index": str(args.v1_index),
         "v2_index": str(v2_index),
+        "v3_index": str(v3_index),
         "test_size": args.test_size,
         "seed": args.seed,
         "test_examples": len(records),
@@ -375,13 +422,17 @@ def main() -> None:
         "device": str(device),
         "threshold_override": args.threshold,
         "margin_override": args.margin,
+        "v3_min_score": args.min_score,
         "offline": args.offline,
         "elapsed_seconds": round(time.perf_counter() - started, 2),
         "note": (
             "Fallback accepted_precision_proxy mide aceptación en preguntas "
             "marcadas como respondibles; no verifica la factualidad "
-            "del contexto. "
-            "Los resultados web no tienen gold context IDs."
+            "del contexto. Los resultados web no tienen gold context IDs. "
+            "v3 comparte el retrieval local de v2; sus métricas de ranking "
+            "local deben ser idénticas. La comparación de scores local/web "
+            "de v3 es una política experimental, no una calibración "
+            "probabilística."
         ),
     }
     (args.output / "run_config.json").write_text(

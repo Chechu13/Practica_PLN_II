@@ -692,7 +692,6 @@ def main() -> None:
 
     model = None
     tokenizer = None
-    training_started = time.perf_counter()
     try:
         model, model_info = load_model(
             spec["model_id"], method, spec["target_modules"], device,
@@ -761,6 +760,7 @@ def main() -> None:
         }
         save_json(result_dir / "experiment_config.json", config)
 
+        training_started = time.perf_counter()
         history = train_model(
             model, train_dataset, tokenizer, args.epochs,
             args.learning_rate, args.batch_size,

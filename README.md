@@ -235,3 +235,28 @@ El proyecto reúne experimentos de recuperación, generación y fine-tuning con 
 
 **Universidad Rey Juan Carlos — Grado en Inteligencia Artificial**  
 **Procesamiento del Lenguaje Natural II**
+
+
+## Pipeline unificado de fine-tuning supervisado
+
+Se ha incorporado un punto de entrada configurable para entrenar adaptadores LoRA/QLoRA
+y evaluar automáticamente el modelo sobre el mismo split reservado:
+
+- Modelos registrados: Qwen2.5-1.5B-Instruct, Qwen2.5-7B-Instruct y Qwen3.5-9B.
+- Estrategias: zero-shot, one-shot y few-shot; prompts controlados o de razonamiento.
+- Contexto: gold del dataset (predeterminado), retrieval local, fallback local/web o sin contexto.
+- Artefactos por ejecución: adaptador, configuración, split, prompt, demostraciones,
+  historial de entrenamiento, predicciones y métricas.
+
+Ejemplo:
+
+```bash
+uv run python scripts/training/run_finetuning.py --model qwen25-1.5b
+uv run python scripts/training/run_finetuning.py --model qwen25-1.5b --prompt-strategy one --prompt-family reasoning --context-source local
+uv run python scripts/training/run_finetuning.py --model qwen35-9b --prompt-strategy few
+uv run python scripts/training/run_finetuning.py --list-models
+```
+
+La tokenización compartida entre entrenamiento y evaluación preserva las instrucciones
+y la pregunta, y recorta únicamente el contexto cuando se supera el presupuesto.
+La documentación de opciones y artefactos está en `docs/finetuning.md`.

@@ -44,7 +44,7 @@ TOP_K_VALUES = (1, 3, 5, 10)
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Compara retrieval local y fallback de RAG v1 frente a v2."
+        description="Compara retrieval local y fallback de RAG v1, v2 y v3."
     )
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS)
     parser.add_argument("--contexts", type=Path, default=DEFAULT_CONTEXTS)
@@ -57,12 +57,6 @@ def parse_args() -> argparse.Namespace:
             "Índice de v2. Por defecto reutiliza --v1-index "
             "si usa el mismo bi-encoder."
         ),
-    )
-    parser.add_argument(
-        "--v3-index",
-        type=Path,
-        default=None,
-        help="Índice de v3. Por defecto reutiliza el índice de v2.",
     )
     parser.add_argument("--test-size", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
@@ -239,8 +233,7 @@ def main() -> None:
         raise ValueError("--test-size debe estar entre 0 y 1.")
 
     v2_index = args.v2_index or args.v1_index
-    v3_index = args.v3_index or v2_index
-    for index_path in (args.v1_index, v2_index, v3_index):
+    for index_path in (args.v1_index, v2_index):
         if not index_path.is_file():
             raise FileNotFoundError(f"No existe el índice: {index_path}")
 
@@ -274,7 +267,7 @@ def main() -> None:
     # local para evitar cargar otra copia del Bi-Encoder y Cross-Encoder.
     v3_web_retriever = WebRetriever(embedder=v2_retriever.embedder)
     v3_fallback = V3FallbackRetriever(
-        index_path=str(v3_index),
+        index_path=str(v2_index),
         device=device,
         threshold=args.threshold,
         margin=args.margin,
@@ -370,7 +363,7 @@ def main() -> None:
 
     fallback_summary = [
         fallback_metrics(detailed_rows, version)
-        for version in ("v1", "v2")
+        for version in ("v1", "v2", "v3")
     ]
 
     args.output.mkdir(parents=True, exist_ok=True)
@@ -412,7 +405,6 @@ def main() -> None:
         "contexts": str(args.contexts),
         "v1_index": str(args.v1_index),
         "v2_index": str(v2_index),
-        "v3_index": str(v3_index),
         "test_size": args.test_size,
         "seed": args.seed,
         "test_examples": len(records),

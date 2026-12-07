@@ -272,15 +272,15 @@ latencia.
 Primero se recomienda ejecutar el modo offline, que no depende de la disponibilidad
 del proveedor de búsqueda web:
 
-\`\`\`powershell
+```powershell
 uv run python scripts/experiments/compare_retrieval_fallback.py --offline
-\`\`\`
+```
 
 Para evaluar también las rutas web y la política completa de cada fallback:
 
-\`\`\`powershell
+```powershell
 uv run python scripts/experiments/compare_retrieval_fallback.py --output results/retrieval_fallback_comparison_online
-\`\`\`
+```
 
 Artefactos generados en la carpeta de salida:
 

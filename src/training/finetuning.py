@@ -11,6 +11,7 @@ import json
 import math
 import random
 import re
+import shutil
 import time
 from collections import Counter
 from pathlib import Path
@@ -188,40 +189,48 @@ def encode_prompt(
 
 
 def select_demonstrations(samples: list[dict[str, Any]], count: int) -> list[dict[str, str]]:
+    if count == 0:
+        return []
     answerable = [
         item for item in samples
         if item.get("has_answer") and item.get("answer") and item.get("context")
     ]
     unanswerable = [item for item in samples if not item.get("has_answer")]
-    if len(answerable) < count:
+    required_answerable = min(count, 3)
+    if len(answerable) < required_answerable:
         raise ValueError(
-            f"Se necesitan {count} ejemplos respondibles en train; "
-            f"solo hay {len(answerable)}."
+            f"Se necesitan al menos {required_answerable} ejemplos respondibles "
+            f"en train; solo hay {len(answerable)}."
         )
-    selected: list[dict[str, Any]] = []
-    selected.append(min(answerable, key=lambda x: len(x["answer"].split())))
-    if count > 1:
-        remaining = [x for x in answerable if x is not selected[0]]
+
+    selected = [min(answerable, key=lambda x: len(x["answer"].split()))]
+    if len(selected) < count:
+        remaining = [x for x in answerable if x not in selected]
         selected.append(min(
             remaining,
             key=lambda x: abs(len(x["answer"].split()) - 4),
         ))
-    if count > 2:
+    if len(selected) < count:
         remaining = [x for x in answerable if x not in selected]
         selected.append(max(remaining, key=lambda x: len(x["answer"].split())))
-    if count > 3 and unanswerable:
+    if len(selected) < count and unanswerable:
         selected.append(unanswerable[0])
     while len(selected) < count:
-        selected.append(next(x for x in answerable if x not in selected))
+        remaining = [x for x in answerable if x not in selected]
+        if not remaining:
+            raise ValueError(
+                f"No hay {count} demostraciones disponibles en la partición train."
+            )
+        selected.append(remaining[0])
+
     return [
         {
             "question": item["question"],
-            "context": item["context"],
+            "context": item.get("context") or "",
             "answer": item.get("answer") or "",
         }
         for item in selected[:count]
     ]
-
 
 def build_system_prompt(
     prompt_family: str,
@@ -457,6 +466,9 @@ def load_model(
         ),
     )
     model.config.use_cache = False
+    language_model = getattr(model, "language_model", None)
+    if language_model is not None and hasattr(language_model, "config"):
+        language_model.config.use_cache = False
     if hasattr(model, "enable_input_require_grads"):
         model.enable_input_require_grads()
     if hasattr(model, "gradient_checkpointing_enable"):
@@ -588,6 +600,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Fine-tuning configurable LoRA/QLoRA con evaluación automática."
     )
+    parser.add_argument("--list-models", action="store_true", help="Muestra los modelos registrados y termina.")
     parser.add_argument("--model", choices=sorted(registry), default="qwen25-1.5b")
     parser.add_argument("--method", choices=("lora", "qlora"), default=None)
     parser.add_argument("--prompt-strategy", choices=("zero", "one", "few"), default="zero")
@@ -620,6 +633,10 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     registry = load_registry()
+    if args.list_models:
+        for key, spec in registry.items():
+            print(f"{key}: {spec['model_id']} (método por defecto: {spec['default_method']})")
+        return
     spec = registry[args.model]
     method = args.method or spec["default_method"]
     if spec.get("requires_cuda") and not torch.cuda.is_available():
@@ -631,14 +648,21 @@ def main() -> None:
         raise ValueError("--test-size debe estar entre 0 y 1.")
     if args.max_seq_length <= args.max_target_tokens + 8:
         raise ValueError("--max-seq-length debe dejar espacio para prompt y respuesta.")
-    if args.max_new_tokens <= 0 or args.epochs <= 0:
-        raise ValueError("max-new-tokens y epochs deben ser positivos.")
+    if min(args.max_new_tokens, args.max_target_tokens, args.epochs,
+           args.batch_size, args.gradient_accumulation_steps,
+           args.max_demo_context_tokens) <= 0:
+        raise ValueError("Los límites de tokens, epochs y tamaños de batch deben ser positivos.")
 
     device = torch.device(
         "cuda" if args.device == "auto" and torch.cuda.is_available()
         else "cpu" if args.device == "auto"
         else args.device
     )
+    if device.type == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("Se ha solicitado CUDA, pero PyTorch no detecta ninguna GPU.")
+    if method == "qlora" and device.type != "cuda":
+        raise RuntimeError("QLoRA necesita que --device sea CUDA.")
+
     set_seed(args.seed)
 
     run_name = args.run_name or (
@@ -651,6 +675,10 @@ def main() -> None:
         raise FileExistsError(
             f"Ya existe el experimento {run_name}. Usa otro --run-name o --overwrite."
         )
+    if args.overwrite:
+        for output_path in (adapter_dir, result_dir):
+            if output_path.exists():
+                shutil.rmtree(output_path)
     adapter_dir.mkdir(parents=True, exist_ok=True)
     result_dir.mkdir(parents=True, exist_ok=True)
 
@@ -674,7 +702,11 @@ def main() -> None:
             args.lora_r, args.lora_alpha, args.lora_dropout,
         )
         tokenizer = model_info.pop("tokenizer")
-        max_input_tokens = args.max_seq_length - args.max_target_tokens - 1
+        max_input_tokens = (
+            args.max_seq_length
+            - max(args.max_target_tokens, args.max_new_tokens)
+            - 1
+        )
 
         demo_count = {"zero": 0, "one": 1, "few": 4}[args.prompt_strategy]
         examples = (
@@ -750,7 +782,9 @@ def main() -> None:
         save_json(result_dir / "training_history.json", history)
 
         if not args.skip_evaluation:
-            max_eval_input = args.max_seq_length - args.max_new_tokens
+            max_eval_input = max_input_tokens
+            if hasattr(model, "gradient_checkpointing_disable"):
+                model.gradient_checkpointing_disable()
             rows = evaluate_model(
                 model, tokenizer, test_samples, system_prompt,
                 max_eval_input, args.max_new_tokens, device,

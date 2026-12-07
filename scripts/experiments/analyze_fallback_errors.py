@@ -177,7 +177,7 @@ def write_markdown(rows: list[dict[str, Any]], path: Path) -> dict[str, Any]:
     lines = [
         "# Fallback error analysis",
         "",
-        "> Diagnóstico heurístico. \`wrong_local_context\` indica que el ID aceptado",
+        "> Diagnóstico heurístico. `wrong_local_context` indica que el ID aceptado",
         "> no coincide con el gold anotado; no demuestra que el contexto sea inútil.",
         "> Las rutas web tampoco se consideran correctas sin revisar la evidencia.",
         "",
@@ -190,7 +190,7 @@ def write_markdown(rows: list[dict[str, Any]], path: Path) -> dict[str, Any]:
     for version, counter in sorted(counts.items()):
         summary[version] = dict(counter)
         for category, count in sorted(counter.items()):
-            lines.append(f"| {version} | \`{category}\` | {count} |")
+            lines.append(f"| {version} | `{category}` | {count} |")
 
     review_categories = {
         "wrong_local_context", "local_to_web", "unnecessary_abstention",
@@ -209,7 +209,7 @@ def write_markdown(rows: list[dict[str, Any]], path: Path) -> dict[str, Any]:
             "",
             f"**Respuesta esperada:** {row['expected_answer'] or '(sin respuesta anotada)'}",
             "",
-            f"**Gold:** \`{row['gold_context_id'] or 'none'}\`",
+            f"**Gold:** `{row['gold_context_id'] or 'none'}`",
             "",
             f"**Decisión:** {row['fallback_source']} / {row['fallback_route']} "
             f"(score: {row['fallback_score']})",
@@ -227,14 +227,14 @@ def write_markdown(rows: list[dict[str, Any]], path: Path) -> dict[str, Any]:
             ])
             for item in row["top_contexts"]:
                 lines.append(
-                    f"| {item['rank']} | \`{item['context_id']}\` | "
+                    f"| {item['rank']} | `{item['context_id']}` | "
                     f"{item['bi_encoder_score']} | {item['cross_encoder_score']} |"
                 )
         else:
             lines.append("No hay resultados locales guardados.")
         lines.append("")
 
-    path.write_text("\\n".join(lines), encoding="utf-8")
+    path.write_text("\n".join(lines), encoding="utf-8")
     return summary
 
 
@@ -283,10 +283,10 @@ def main() -> None:
 
     print(f"Auditoría completada: {len(predictions)} predicciones.")
     for version, categories in summary.items():
-        print(f"\\n{version}:")
+        print(f"\n{version}:")
         for category, count in sorted(categories.items()):
             print(f"  {category}: {count}")
-    print(f"\\nCSV: {csv_path}")
+    print(f"\nCSV: {csv_path}")
     print(f"Markdown: {markdown_path}")
     print(f"Resumen: {summary_path}")
 

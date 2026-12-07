@@ -173,6 +173,10 @@ def build_per_question_rows(
                         row.get(f"{version}_retrieved_scores", []),
                         ensure_ascii=False,
                     ),
+                    "retrieved_cross_encoder_scores": json.dumps(
+                        row.get(f"{version}_retrieved_cross_encoder_scores", []),
+                        ensure_ascii=False,
+                    ),
                     "answer_string_matches_top_k": json.dumps(
                         row.get(f"{version}_retrieved_answer_matches", []),
                     ),
@@ -190,6 +194,9 @@ def build_per_question_rows(
                     ),
                     "fallback_score": row.get(
                         f"{version}_fallback_score"
+                    ),
+                    "fallback_context": row.get(
+                        f"{version}_fallback_context"
                     ),
                     "fallback_answer_in_context": row.get(
                         f"{version}_fallback_answer_in_context"

@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-from src.training.finetuning import encode_prompt, select_demonstrations
+from src.training.finetuning import (
+    encode_prompt,
+    filter_training_samples,
+    select_demonstrations,
+)
 
 
 class CharacterTokenizer:
@@ -84,3 +88,44 @@ def test_select_four_demonstrations_can_include_abstention_example():
 
 def test_select_zero_demonstrations_returns_empty_list():
     assert select_demonstrations([], 0) == []
+
+
+
+def test_filter_training_samples_drops_answerable_without_context():
+    samples = [
+        {
+            "question": "Answerable with evidence",
+            "answer": "Paris",
+            "context": "Paris is the capital of France.",
+            "has_answer": True,
+        },
+        {
+            "question": "Answerable without evidence",
+            "answer": "London",
+            "context": "",
+            "has_answer": True,
+        },
+        {
+            "question": "Unanswerable",
+            "answer": "",
+            "context": "",
+            "has_answer": False,
+        },
+    ]
+
+    kept, excluded = filter_training_samples(samples, "gold")
+
+    assert len(kept) == 2
+    assert len(excluded) == 1
+    assert excluded[0]["question"] == "Answerable without evidence"
+
+
+def test_filter_training_samples_keeps_everything_for_no_context_baseline():
+    samples = [
+        {"question": "Q", "answer": "A", "context": "", "has_answer": True}
+    ]
+
+    kept, excluded = filter_training_samples(samples, "none")
+
+    assert kept == samples
+    assert excluded == []

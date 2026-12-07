@@ -381,6 +381,27 @@ def apply_context_source(
     return prepared
 
 
+
+def filter_training_samples(
+    samples: list[dict[str, Any]], context_source: str
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Avoid supervising an answer when a context-based run has no evidence."""
+    if context_source == "none":
+        return samples, []
+    kept = []
+    excluded = []
+    for sample in samples:
+        if sample.get("has_answer") and not sample.get("context"):
+            excluded.append({
+                "question": sample["question"],
+                "answer": sample.get("answer") or "",
+                "reason": "answerable_without_context",
+            })
+        else:
+            kept.append(sample)
+    return kept, excluded
+
+
 def load_model(
     model_id: str,
     method: str,
@@ -687,8 +708,26 @@ def main() -> None:
     )
     retriever = create_retriever(args.context_source if args.context_source in ("local", "fallback") else "none",
                                  args.context_index, device)
-    train_samples = apply_context_source(train_data, args.context_source, retriever)
-    test_samples = apply_context_source(test_data, args.context_source, retriever)
+    train_samples = apply_context_source(
+        train_data, args.context_source, retriever
+    )
+    test_samples = apply_context_source(
+        test_data, args.context_source, retriever
+    )
+    train_samples, excluded_train_samples = filter_training_samples(
+        train_samples, args.context_source
+    )
+    if excluded_train_samples:
+        print(
+            "Ejemplos respondibles excluidos por no tener contexto: "
+            f"{len(excluded_train_samples)}",
+            flush=True,
+        )
+    if not train_samples:
+        raise ValueError(
+            "No quedan ejemplos de entrenamiento tras filtrar los casos "
+            "respondibles sin contexto."
+        )
 
     model = None
     tokenizer = None
@@ -717,6 +756,10 @@ def main() -> None:
             system_prompt, encoding="utf-8"
         )
         save_json(result_dir / "demonstrations.json", examples)
+        save_json(
+            result_dir / "excluded_training_samples.json",
+            excluded_train_samples,
+        )
 
         train_dataset = QADataset(
             train_samples, tokenizer, system_prompt,
@@ -726,6 +769,8 @@ def main() -> None:
             "seed": args.seed,
             "dataset_size": len(dataset),
             "train_size": len(train_data),
+            "effective_train_size": len(train_samples),
+            "excluded_train_size": len(excluded_train_samples),
             "test_size": len(test_data),
             "test_used_for_training": False,
             "train_questions": [item["question"] for item in train_data],
@@ -775,6 +820,7 @@ def main() -> None:
             "training_seconds": training_seconds,
             "training_context_truncations": train_dataset.truncations,
             "train_examples": len(train_samples),
+            "excluded_train_examples": len(excluded_train_samples),
         })
         save_json(result_dir / "training_history.json", history)
 

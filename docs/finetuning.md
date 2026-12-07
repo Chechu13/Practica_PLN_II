@@ -23,8 +23,8 @@ uv run python scripts/training/run_finetuning.py --model qwen25-1.5b --prompt-st
 # QLoRA Qwen3.5-9B, few-shot
 uv run python scripts/training/run_finetuning.py --model qwen35-9b --prompt-strategy few --context-source gold
 
-# Listar las opciones
-uv run python scripts/training/run_finetuning.py --help
+# Listar los modelos disponibles
+uv run python scripts/training/run_finetuning.py --list-models
 ```
 
 ## Contexto

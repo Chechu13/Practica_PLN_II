@@ -185,7 +185,7 @@ def select_demonstrations(samples: list[dict[str, Any]], count: int) -> list[dic
         return []
     answerable = [
         item for item in samples
-        if item.get("has_answer") and item.get("answer") and item.get("context")
+        if item.get("has_answer") and item.get("answer")
     ]
     unanswerable = [item for item in samples if not item.get("has_answer")]
     required_answerable = min(count, 3)

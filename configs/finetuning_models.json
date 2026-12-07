@@ -1,0 +1,23 @@
+{
+  "qwen25-1.5b": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "default_method": "lora",
+    "requires_cuda": false,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+  },
+  "qwen25-7b": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "default_method": "lora",
+    "requires_cuda": false,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+  },
+  "qwen35-9b": {
+    "model_id": "Qwen/Qwen3.5-9B",
+    "default_method": "qlora",
+    "requires_cuda": true,
+    "target_modules": [
+      "q_proj", "k_proj", "v_proj", "o_proj",
+      "in_proj_qkv", "in_proj_z", "out_proj"
+    ]
+  }
+}

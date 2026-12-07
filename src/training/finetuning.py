@@ -412,7 +412,7 @@ def load_model(
             model_id,
             quantization_config=quant_config,
             torch_dtype=compute_dtype,
-            device_map="auto",
+            device_map={"": device.index or 0},
         )
         available = {
             name.rsplit(".", 1)[-1]
@@ -539,6 +539,9 @@ def evaluate_model(
     rows = []
     model.eval()
     model.config.use_cache = True
+    language_model = getattr(model, "language_model", None)
+    if language_model is not None and hasattr(language_model, "config"):
+        language_model.config.use_cache = True
     for index, sample in enumerate(samples, start=1):
         input_ids, used_context, truncated = encode_prompt(
             tokenizer,
@@ -606,7 +609,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-seq-length", type=int, default=512)
     parser.add_argument("--max-target-tokens", type=int, default=96)
     parser.add_argument("--max-new-tokens", type=int, default=96)
-    parser.add_argument("--max-demo-context-tokens", type=int, default=48)
+    parser.add_argument("--max-demo-context-tokens", type=int, default=32)
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--learning-rate", type=float, default=2e-4)
     parser.add_argument("--batch-size", type=int, default=1)
@@ -638,7 +641,7 @@ def main() -> None:
 
     if not 0 < args.test_size < 1:
         raise ValueError("--test-size debe estar entre 0 y 1.")
-    if args.max_seq_length <= args.max_target_tokens + 8:
+    if args.max_seq_length <= max(args.max_target_tokens, args.max_new_tokens) + 8:
         raise ValueError("--max-seq-length debe dejar espacio para prompt y respuesta.")
     if min(args.max_new_tokens, args.max_target_tokens, args.epochs,
            args.batch_size, args.gradient_accumulation_steps,
@@ -659,8 +662,10 @@ def main() -> None:
 
     run_name = args.run_name or (
         f"{args.model}-{method}-{args.prompt_family}-{args.prompt_strategy}-"
-        f"{args.context_source}-seed{args.seed}"
+        f"{args.context_source}-e{args.epochs}-lr{args.learning_rate:g}-seed{args.seed}"
     )
+    if Path(run_name).name != run_name or run_name in {"", ".", ".."}:
+        raise ValueError("--run-name debe ser un nombre de carpeta simple, sin rutas.")
     adapter_dir = MODEL_OUTPUT_DIR / run_name
     result_dir = RESULT_OUTPUT_DIR / run_name
     if (adapter_dir.exists() or result_dir.exists()) and not args.overwrite:

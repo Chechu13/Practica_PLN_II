@@ -260,3 +260,44 @@ uv run python scripts/training/run_finetuning.py --list-models
 La tokenización compartida entre entrenamiento y evaluación preserva las instrucciones
 y la pregunta, y recorta únicamente el contexto cuando se supera el presupuesto.
 La documentación de opciones y artefactos está en `docs/finetuning.md`.
+
+
+## Evaluación de calidad de retrieval y fallback
+
+El script scripts/experiments/compare_retrieval_fallback.py compara v1, v2 y v3
+sobre la misma partición estratificada (por defecto, 20 % de test y semilla 42).
+Genera métricas de ranking local, decisiones de fallback, evidencia literal y
+latencia.
+
+Primero se recomienda ejecutar el modo offline, que no depende de la disponibilidad
+del proveedor de búsqueda web:
+
+\`\`\`powershell
+uv run python scripts/experiments/compare_retrieval_fallback.py --offline
+\`\`\`
+
+Para evaluar también las rutas web y la política completa de cada fallback:
+
+\`\`\`powershell
+uv run python scripts/experiments/compare_retrieval_fallback.py --output results/retrieval_fallback_comparison_online
+\`\`\`
+
+Artefactos generados en la carpeta de salida:
+
+- retrieval_metrics.csv/json: Hit Rate@K, Precision@K, Recall@K, MRR y nDCG@K,
+  además de una comprobación literal de presencia de la respuesta en los top-K.
+- fallback_metrics.csv/json: cobertura, aceptación de respondibles, abstención
+  de no respondibles, falsos aceptados, coincidencia con el contexto Gold,
+  presencia literal de la respuesta y latencia.
+- per_question.csv: diagnóstico por pregunta y versión.
+- predictions.json: resultados detallados, scores, rutas y contextos seleccionados.
+- report.md: informe resumido con las limitaciones metodológicas.
+- run_config.json: configuración exacta de la ejecución.
+
+Las métricas de ranking utilizan el único ID de contexto Gold anotado por pregunta.
+Por tanto, evalúan recuperación de esa evidencia concreta, no todos los documentos
+que podrían responder correctamente. La coincidencia literal de la respuesta es
+una heurística diagnóstica: no reconoce necesariamente alias o paráfrasis. Los
+resultados web no tienen etiquetas Gold equivalentes y deben revisarse por separado.
+v3 comparte el recuperador local de v2, por lo que sus métricas de ranking local
+deben coincidir; su diferencia principal está en la política de aceptación y fallback.

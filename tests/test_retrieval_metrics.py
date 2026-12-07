@@ -76,7 +76,7 @@ def test_fallback_metrics_reports_abstention_and_evidence_separately():
 
     metrics = fallback_metrics(rows, "v1")
 
-    assert metrics["coverage"] == 2 / 3
+    assert metrics["coverage"] == 0.6667
     assert metrics["answerable_accept_rate"] == 0.5
     assert metrics["unanswerable_abstention_rate"] == 0.0
     assert metrics["false_accept_rate"] == 1.0

@@ -33,7 +33,14 @@ def normalize_answer(answer: str) -> str:
     cleaned = answer.strip()
     if not cleaned:
         return ""
-    if cleaned.casefold() == ABSTENTION_MARKER.casefold():
+    if cleaned.casefold() in {
+        ABSTENTION_MARKER.casefold(),
+        "empty answer",
+        "no answer",
+        "no response",
+        "unknown",
+        "n/a",
+    }:
         return ""
     if any(re.search(pattern, cleaned, flags=re.IGNORECASE | re.DOTALL)
            for pattern in _ABSTENTION_PATTERNS):

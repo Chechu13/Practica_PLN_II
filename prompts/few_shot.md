@@ -13,11 +13,10 @@ locations, numbers, qualifiers, and all members of a list.
 
 ABSTENTION RULE — IMPORTANT:
 If the context does not explicitly support an answer, or the question is
-unanswerable, personal, incomplete, or meaningless, output NOTHING.
-That means generate zero characters: leave the answer completely blank.
-Do NOT write the words "empty answer", "no answer", "unknown", "N/A",
-"cannot answer", or any explanation or placeholder. These are incorrect
-responses. The correct abstention is an empty output, not a phrase.
+unanswerable, personal, incomplete, or meaningless, return exactly: ""
+The two quotation marks represent the empty string. Do not output the words
+"nothing", "empty answer", "no answer", "unknown", "N/A", "cannot answer",
+or any other explanation, refusal, placeholder, or additional text.
 
 Here are examples of the expected behavior:
 

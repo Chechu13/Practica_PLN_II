@@ -60,7 +60,10 @@ class SingleContextRetriever:
         self.retriever = retriever
 
     def retrieve(self, question: str) -> dict[str, Any]:
-        return self.retriever.search(question, top_k=1)[0] if self.retriever.search(question, top_k=1) else {
+        results = self.retriever.search(question, top_k=1)
+        if results:
+            return results[0]
+        return {
             "context": "", "context_id": None, "score": 0.0, "source": "none"
         }
 

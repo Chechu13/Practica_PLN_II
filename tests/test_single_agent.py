@@ -65,6 +65,8 @@ def test_single_agent_rejects_empty_question():
     "empty answer",
     "Empty Answer",
     "no answer",
+    "NOTHING",
+    '""',
     "I'm sorry, but I cannot provide an answer to your question.",
     'The question "What drug is sold under the brand name Wegovy?" cannot be answered based on the given context.',
     "There is not enough information in the context to answer.",

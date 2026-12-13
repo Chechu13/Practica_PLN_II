@@ -58,3 +58,29 @@ def test_single_agent_can_run_without_retriever():
 def test_single_agent_rejects_empty_question():
     with pytest.raises(ValueError, match="question must not be empty"):
         SingleAgent(FakeLLM(), None, "Prompt").run("  ")
+
+
+@pytest.mark.parametrize("model_refusal", [
+    "<ABSTAIN>",
+    "I'm sorry, but I cannot provide an answer to your question.",
+    'The question "What drug is sold under the brand name Wegovy?" cannot be answered based on the given context.',
+    "There is not enough information in the context to answer.",
+])
+def test_model_refusal_becomes_empty_abstention(model_refusal):
+    result = SingleAgent(
+        FakeLLM(model_refusal),
+        FakeRetriever({"context": "Some unrelated evidence.", "source": "local"}),
+        "Prompt",
+    ).run("Question")
+
+    assert result.answer == ""
+
+
+def test_empty_retrieved_context_abstains_without_calling_model():
+    llm = FakeLLM("This should never be generated.")
+    retriever = FakeRetriever({"context": "", "score": 0.0, "source": "none"})
+
+    result = SingleAgent(llm, retriever, "Prompt").run("Question")
+
+    assert result.answer == ""
+    assert llm.calls == []

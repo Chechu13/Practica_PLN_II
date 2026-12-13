@@ -40,6 +40,9 @@ def normalize_answer(answer: str) -> str:
         "no response",
         "unknown",
         "n/a",
+        "nothing",
+        '""',
+        "''",
     }:
         return ""
     if any(re.search(pattern, cleaned, flags=re.IGNORECASE | re.DOTALL)

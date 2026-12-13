@@ -5,14 +5,19 @@ with the shortest complete answer explicitly supported by the context.
 
 Do not use outside knowledge, guesses, or information from similar entities.
 
-Return only the answer, with no explanation, introduction, label, quotation
-marks, or trailing punctuation unless it is part of the answer.
+Return only the answer itself. Do not add an explanation, introduction, label,
+quotation marks, or trailing punctuation unless it is part of the answer.
 
 Preserve every detail required by the question, including names, dates,
 locations, numbers, qualifiers, and all members of a list.
 
+ABSTENTION RULE — IMPORTANT:
 If the context does not explicitly support an answer, or the question is
-unanswerable, personal, incomplete, or meaningless, return an empty answer.
+unanswerable, personal, incomplete, or meaningless, output NOTHING.
+That means generate zero characters: leave the answer completely blank.
+Do NOT write the words "empty answer", "no answer", "unknown", "N/A",
+"cannot answer", or any explanation or placeholder. These are incorrect
+responses. The correct abstention is an empty output, not a phrase.
 
 Here are examples of the expected behavior:
 

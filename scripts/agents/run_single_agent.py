@@ -185,6 +185,14 @@ def build_system_prompt(
     for key, value in replacements.items():
         template = template.replace("{" + key + "}", value)
 
+    # The stock prompt has four example slots. Clear unused slots when the
+    # caller requests fewer examples, rather than leaving raw placeholders.
+    for index in range(n_examples + 1, 5):
+        for field in ("context", "question", "answer"):
+            template = template.replace(
+                "{" + f"example_{index}_{field}" + "}", ""
+            )
+
     unresolved = [
         f"example_{index}_{field}"
         for index in range(1, n_examples + 1)

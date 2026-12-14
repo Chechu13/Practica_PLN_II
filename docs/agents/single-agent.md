@@ -26,3 +26,36 @@ Run the focused tests with:
 ```bash
 uv run pytest tests/test_single_agent.py -q
 ```
+
+
+## LangGraph experiment
+
+An alternative runner is available at `scripts/agents/run_single_agent_langgraph.py`. It expresses the same single-agent behavior as a LangGraph state graph:
+
+1. Retrieve one context using the selected retriever.
+2. If retrieval is enabled and the context is empty, abstain without calling the LLM.
+3. Otherwise, generate one answer and normalize explicit abstentions.
+
+This first LangGraph experiment intentionally preserves the baseline behavior. LangGraph itself does not improve answer quality; it provides explicit state and conditional routing that can be extended with context grading, retries, or answer verification in later experiments.
+
+Install the optional dependency with:
+
+```bash
+uv sync --extra agentic
+```
+
+Run it with the same model, adapter, prompt, split, and retriever as the baseline:
+
+```powershell
+uv run python scripts/agents/run_single_agent_langgraph.py `
+    --model Qwen/Qwen2.5-7B-Instruct `
+    --adapter models/prompt_training/qwen_lora_few `
+    --retriever fallback_v3 `
+    --prompt-mode few-shot `
+    --few-shot-examples 4 `
+    --seed 42 `
+    --max-length 2048 `
+    --output-dir results/agents/qwen25_7b_lora_fewshot_fallback_v3_langgraph
+```
+
+The runner writes the same three artifacts as the baseline: `predictions.json`, `metrics.json`, and `experiment_config.json`.

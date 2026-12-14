@@ -89,11 +89,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--retriever",
-        choices=("legacy", "current"),
+        choices=("legacy", "current", "fallback_v3"),
         default="legacy",
         help=(
-            "Implementación de retrieval: legacy usa src/retrieval/"
-            "context_retriever.py; current usa src/retrieval/v2."
+            "Estrategia de retrieval: legacy, current o fallback_v3 "
+            "(recuperación local con fallback web)."
         ),
     )
     parser.add_argument(
@@ -214,10 +214,20 @@ def build_retriever(
 ) -> SingleContextRetriever:
     if retriever_name == "legacy":
         from src.retrieval.context_retriever import ContextRetriever
-    else:
+
+        retriever = ContextRetriever(str(index_path), device=device)
+    elif retriever_name == "current":
         from src.retrieval.v2.context_retriever import ContextRetriever
 
-    return SingleContextRetriever(ContextRetriever(str(index_path), device=device))
+        retriever = ContextRetriever(str(index_path), device=device)
+    elif retriever_name == "fallback_v3":
+        from src.retrieval.v3.fallback_retriever import FallbackRetriever
+
+        retriever = FallbackRetriever(str(index_path), device=device)
+    else:
+        raise ValueError(f"Retriever desconocido: {retriever_name}")
+
+    return SingleContextRetriever(retriever)
 
 
 def main() -> None:

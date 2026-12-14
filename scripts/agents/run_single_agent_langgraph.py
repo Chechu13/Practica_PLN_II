@@ -18,6 +18,7 @@ from scripts.agents.run_single_agent import (
     build_retriever,
     load_splits,
     parse_args,
+    ROOT,
 )
 from scripts.experiments.infer_and_evaluate import (
     evaluate_by_answer_status,
@@ -104,8 +105,7 @@ def main() -> None:
         args.questions, args.contexts, args.test_size, args.seed
     )
     prompt_path = args.prompt or (
-        __import__("pathlib").Path(__file__).resolve().parents[2]
-        / "prompts"
+        ROOT / "prompts"
         / ("few_shot.md" if args.prompt_mode == "few-shot" else "primer.md")
     )
     if not prompt_path.is_file():

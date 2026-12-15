@@ -9,7 +9,18 @@ Los alias y sus IDs están en `configs/finetuning_models.json`:
 
 - `qwen25-1.5b`: Qwen2.5-1.5B-Instruct, LoRA por defecto.
 - `qwen25-7b`: Qwen2.5-7B-Instruct, LoRA por defecto.
+- `qwen35-4b`: Qwen3.5-4B, QLoRA por defecto.
 - `qwen35-9b`: Qwen3.5-9B, QLoRA por defecto y CUDA obligatoria.
+- `gemma4-e2b`: Gemma 4 E2B Instruction-Tuned, registrado para evaluación base.
+- `qwen4-35b-a3b`: Qwen4-35B-A3B, registrado para evaluación base.
+
+**Compatibilidad:** el registro permite resolver los IDs, pero no garantiza que
+los modelos multimodales funcionen con el loader causal actual. Gemma 4 y Qwen4
+requieren comprobar/implementar su carga multimodal en Transformers antes de
+usarlos en el sweep. Qwen4-35B-A3B es el checkpoint Qwen4 más pequeño publicado,
+pero tiene unos 35B parámetros principales y alrededor de 3.8B activos por
+token (más embeddings adicionales); no es viable cargarlo completo en una GPU
+de 16 GB. Gemma 4 E2B tiene 2.3B parámetros efectivos y 5.1B contando embeddings.
 
 ## Ejemplos
 

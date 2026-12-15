@@ -1,0 +1,33 @@
+{
+  "run_name": "qwen25-1.5b-rag-local",
+  "model_key": "qwen25-1.5b",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "method": "lora",
+  "prompt_family": "controlled",
+  "prompt_strategy": "few",
+  "context_source": "local",
+  "seed": 42,
+  "test_size": 0.2,
+  "max_seq_length": 512,
+  "max_target_tokens": 96,
+  "max_new_tokens": 96,
+  "epochs": 1,
+  "learning_rate": 0.0002,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "device": "cuda",
+  "adapter_dir": "C:\\Users\\chech\\Practica_PLN_II\\models\\finetuning\\qwen25-1.5b-rag-local",
+  "quantization": "none",
+  "compute_dtype": "bfloat16"
+}

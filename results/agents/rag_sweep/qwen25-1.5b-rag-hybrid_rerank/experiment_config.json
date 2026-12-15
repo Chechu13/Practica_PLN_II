@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": null,
+  "questions": "C:\\Users\\chech\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts": "C:\\Users\\chech\\Practica_PLN_II\\data\\contexts.json",
+  "context_mode": "retrieved",
+  "retriever": "hybrid_rerank",
+  "context_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "prompt_mode": "zero-shot",
+  "prompt": null,
+  "few_shot_examples": 4,
+  "test_size": 0.2,
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 96,
+  "device": "cuda",
+  "output_dir": "C:\\Users\\chech\\Practica_PLN_II\\results\\agents\\rag_sweep\\qwen25-1.5b-rag-hybrid_rerank",
+  "test_examples": 70,
+  "train_examples": 280,
+  "resolved_prompt": "C:\\Users\\chech\\Practica_PLN_II\\prompts\\primer.md",
+  "few_shot_examples_used": 0
+}

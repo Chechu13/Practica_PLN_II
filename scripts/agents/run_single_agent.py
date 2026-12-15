@@ -83,18 +83,19 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--context-mode",
-        choices=("retrieved", "none"),
+        choices=("retrieved", "original", "none"),
         default="retrieved",
-        help="Usar recuperación local o ejecutar sin contexto.",
+        help="Usar contexto recuperado, contexto gold del dataset o ningún contexto.",
     )
     parser.add_argument(
         "--retriever",
-        choices=("legacy", "current", "fallback_v3"),
-        default="legacy",
-        help=(
-            "Estrategia de retrieval: legacy, current o fallback_v3 "
-            "(recuperación local con fallback web)."
+        choices=(
+            "legacy", "current", "fallback_v3", "local_v2", "fallback",
+            "bm25", "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
+            "iterative", "parent_child", "context_compression", "agentic",
         ),
+        default="legacy",
+        help="Estrategia de recuperación que se evaluará.",
     )
     parser.add_argument(
         "--context-index",
@@ -212,22 +213,32 @@ def build_retriever(
     index_path: Path,
     device: torch.device,
 ) -> SingleContextRetriever:
-    if retriever_name == "legacy":
-        from src.retrieval.context_retriever import ContextRetriever
+    from src.training.finetuning import create_retriever
 
-        retriever = ContextRetriever(str(index_path), device=device)
-    elif retriever_name == "current":
-        from src.retrieval.v2.context_retriever import ContextRetriever
-
-        retriever = ContextRetriever(str(index_path), device=device)
-    elif retriever_name == "fallback_v3":
-        from src.retrieval.v3.fallback_retriever import FallbackRetriever
-
-        retriever = FallbackRetriever(str(index_path), device=device)
-    else:
-        raise ValueError(f"Retriever desconocido: {retriever_name}")
-
+    aliases = {"legacy": "local", "current": "local_v2"}
+    retriever = create_retriever(
+        aliases.get(retriever_name, retriever_name), index_path, device
+    )
     return SingleContextRetriever(retriever)
+
+
+class GoldContextRetriever:
+    """Return the dataset-provided context for each question."""
+
+    def __init__(self, samples: list[dict[str, Any]]) -> None:
+        self.contexts = {
+            sample["question"]: sample.get("context") or ""
+            for sample in samples
+        }
+
+    def retrieve(self, question: str) -> dict[str, Any]:
+        context = self.contexts.get(question, "")
+        return {
+            "context": context,
+            "context_id": "gold" if context else None,
+            "score": None,
+            "source": "gold" if context else "none",
+        }
 
 
 def main() -> None:
@@ -273,6 +284,8 @@ def main() -> None:
     retriever = None
     if args.context_mode == "retrieved":
         retriever = build_retriever(args.retriever, args.context_index, device)
+    elif args.context_mode == "original":
+        retriever = GoldContextRetriever(train_data + test_data)
 
     model, tokenizer = load_model(args.model, args.adapter, device)
     agent = SingleAgent(
@@ -292,7 +305,10 @@ def main() -> None:
             "prediction": result.answer,
             "has_answer": sample["has_answer"],
             "context_mode": args.context_mode,
-            "retriever": args.retriever if args.context_mode == "retrieved" else None,
+            "retriever": (
+                args.retriever if args.context_mode == "retrieved"
+                else args.context_mode
+            ),
             "prompt_mode": args.prompt_mode,
             "retrieved_context_id": result.context_id,
             "retrieval_score": result.retrieval_score,

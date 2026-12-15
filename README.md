@@ -230,7 +230,7 @@ El tiempo medido depende del hardware, la carga de la GPU y la configuración de
 
 🚧 **En desarrollo.**
 
-El proyecto reúne experimentos de recuperación, generación y fine-tuning con LoRA. La comparación más reciente sugiere que el ajuste mejora notablemente el rendimiento frente al modelo base y que `FT_zero` y `FT_few` ofrecen resultados globales cercanos, con distintas latencias. Conviene validar los prompts exactos y repetir las evaluaciones antes de formular conclusiones definitivas.
+El proyecto reúne experimentos de recuperación, generación, fine-tuning con LoRA/QLoRA y arquitecturas single-agent. Entre los resultados versionados destacan un F1 de 84.68% en la configuración Qwen2.5-7B LoRA Few + Fallback v3 + LangGraph y un Hit@5 de 97.20% para retrieval híbrido en la auditoría de 250 preguntas con contexto Gold. Son resultados de ejecuciones concretas y deben validarse con evaluaciones repetidas y un test final independiente antes de formular conclusiones generales.
 
 ---
 
@@ -302,6 +302,111 @@ una heurística diagnóstica: no reconoce necesariamente alias o paráfrasis. Lo
 resultados web no tienen etiquetas Gold equivalentes y deben revisarse por separado.
 v3 comparte el recuperador local de v2, por lo que sus métricas de ranking local
 deben coincidir; su diferencia principal está en la política de aceptación y fallback.
+
+
+## Resultados adicionales: modelos, retrieval y agentes
+
+Esta sección reúne experimentos adicionales versionados en `results/`. Las cifras se presentan separadas porque no todos los experimentos comparten exactamente el mismo prompt, adaptador, configuración de retrieval o protocolo. Por tanto, las tablas no deben interpretarse como una única competición controlada entre todos los sistemas.
+
+### Comparación de tamaños de modelo y estrategias de prompting
+
+Comparación registrada sobre 70 preguntas de test (`results/rag_prompt_comparison_6models/summary_metrics.csv`):
+
+| Modelo / condición | EM (%) | F1 (%) | F1 respondibles (%) | F1 no respondibles (%) |
+|---|---:|---:|---:|---:|
+| Qwen2.5-7B Base | 15.71 | 31.11 | 40.33 | 0.00 |
+| Qwen2.5-7B FT Zero | **78.57** | **81.86** | 78.34 | 93.75 |
+| Qwen2.5-7B FT One | 58.57 | 67.28 | 65.00 | 75.00 |
+| Qwen2.5-7B FT Few | 75.71 | 79.86 | 75.75 | 93.75 |
+| Qwen2.5-1.5B Base | 41.43 | 45.07 | 58.43 | 0.00 |
+| Qwen2.5-1.5B FT Zero | 67.14 | 75.14 | 69.63 | 93.75 |
+| Qwen2.5-1.5B FT One | 68.57 | 72.96 | 68.66 | 87.50 |
+| Qwen2.5-1.5B FT Few | 64.29 | 72.28 | 64.07 | 100.00 |
+| Qwen3.5-9B FT Zero (QLoRA) | 77.14 | 80.89 | 75.23 | 100.00 |
+| Qwen3.5-9B FT One (QLoRA) | 78.57 | 81.55 | 77.94 | 93.75 |
+| Qwen3.5-9B FT Few (QLoRA) | 77.14 | 79.64 | 73.61 | 100.00 |
+
+En esta ejecución, Qwen2.5-7B FT Zero obtiene el mayor F1 de esta comparativa (81.86%), muy cerca de Qwen3.5-9B FT One (81.55%). El resultado muestra que el tamaño del modelo por sí solo no determina el rendimiento y que la estrategia de prompting interactúa con el modelo y el fine-tuning.
+
+El experimento de prompts orientados al razonamiento con Qwen2.5-1.5B obtuvo los siguientes resultados:
+
+| Condición | F1 (%) |
+|---|---:|
+| Zero Reasoning | 71.88 |
+| One Reasoning | **79.49** |
+| Few Reasoning | 70.39 |
+
+One Reasoning mejora respecto a One-shot convencional en esta ejecución. El protocolo y sus limitaciones se describen en `docs/experiments/reasoning_prompt_experiment.md`.
+
+### Recuperación local: semantic, BM25 e híbrida
+
+La auditoría de retrieval del 29 de octubre evalúa 250 preguntas con un contexto Gold anotado (`results/rag_audit_2026-10-29/retrieval_metrics.csv`):
+
+| Método | Hit@1 | Hit@3 | Hit@5 | Hit@10 |
+|---|---:|---:|---:|---:|
+| Semantic | 80.40% | 89.60% | 93.20% | 96.00% |
+| BM25 | 80.40% | 88.80% | 91.20% | 96.40% |
+| Hybrid | **86.00%** | **95.20%** | **97.20%** | **98.00%** |
+
+La recuperación híbrida obtiene el mejor resultado en los cuatro cortes de esta auditoría. Hit Rate mide si el ID del único contexto Gold anotado aparece entre los primeros K resultados; no representa una evaluación exhaustiva de todos los contextos que podrían aportar evidencia válida.
+
+### Comparación de fallback v1, v2 y v3
+
+La evaluación online compara las tres políticas sobre 70 preguntas, con 51 preguntas que tienen contexto Gold anotado (`results/retrieval_fallback_comparison_online/`):
+
+| Métrica | v1 | v2 | v3 |
+|---|---:|---:|---:|
+| Coverage | 70.00% | 70.00% | **91.43%** |
+| Answerable accept rate | 76.67% | 78.33% | **100.00%** |
+| Unanswerable abstention rate | 70.00% | **80.00%** | 60.00% |
+| False accept rate | 30.00% | **20.00%** | 40.00% |
+| Gold-context match rate | 52.94% | 58.82% | **76.47%** |
+| Answer-string match rate | 71.74% | 82.98% | **85.00%** |
+| Mean fallback (s) | 2.972 | 3.027 | **2.226** |
+
+v3 prioriza la cobertura: acepta todas las preguntas etiquetadas como respondibles en esta partición, pero también aumenta los falsos aceptados y reduce la abstención de preguntas no respondibles. Por ello, no es una mejora universal respecto a v2: la elección depende del equilibrio deseado entre cobertura y abstención.
+
+El ranking local de v2 y v3 es idéntico por diseño, ya que ambas versiones comparten el mismo recuperador local. En Hit@1 obtienen 88.24%, y en Hit@3 alcanzan 94.12%, frente al 78.43% y 88.24% de v1, respectivamente.
+
+La coincidencia exacta del ID Gold no demuestra que otro contexto sea irrelevante: puede contener evidencia válida. Del mismo modo, Answer-string match es una comprobación literal y no una medida semántica de factualidad. Los resultados web no disponen de documentos Gold equivalentes y requieren revisión independiente.
+
+Para reproducir el análisis:
+
+```powershell
+# Evaluación offline
+uv run python scripts/experiments/compare_retrieval_fallback.py --offline
+
+# Evaluación con fallback web
+uv run python scripts/experiments/compare_retrieval_fallback.py --output results/retrieval_fallback_comparison_online
+```
+
+El protocolo completo está en `docs/experiments/retrieval_quality_evaluation.md`.
+
+### Experimentos single-agent y LangGraph
+
+También se han registrado experimentos de generación con diferentes configuraciones de agente (`results/agents/`):
+
+| Configuración | EM (%) | F1 (%) | F1 respondibles (%) | F1 no respondibles (%) |
+|---|---:|---:|---:|---:|
+| Single Agent Qwen2.5-1.5B, retrieval | 52.86 | 58.49 | 55.46 | 68.75 |
+| Single Agent Qwen2.5-1.5B, sin contexto | 22.86 | 23.05 | 0.25 | 100.00 |
+| Single Agent Qwen2.5-7B, retrieval | 55.71 | 62.97 | 57.55 | 81.25 |
+| Qwen2.5-7B LoRA Few + Fallback v3 | 78.57 | 84.17 | 81.33 | 93.75 |
+| Qwen2.5-7B LoRA Few + Fallback v3 + LangGraph | **78.57** | **84.68** | **82.00** | 93.75 |
+
+La configuración LangGraph obtiene el mayor F1 registrado en estos experimentos (84.68%). Frente a la ejecución equivalente sin LangGraph, la diferencia es de 0.51 puntos de F1 y no debe considerarse evidencia suficiente de una mejora estadísticamente significativa. Ambas configuraciones utilizan Qwen2.5-7B, el adaptador Few-shot, Fallback v3 y 70 preguntas de test; aun así, conviene repetir la comparación con varias semillas para confirmar diferencias pequeñas.
+
+La comparación sin contexto muestra la importancia de proporcionar evidencia para responder preguntas factuales: en ese experimento el F1 de las preguntas respondibles es prácticamente nulo, aunque el sistema identifica correctamente las preguntas no respondibles.
+
+### Interpretación y limitaciones
+
+- La mayoría de las comparativas de generación utilizan 70 preguntas de test. Las diferencias pequeñas pueden depender de la composición de este conjunto.
+- Algunos experimentos comparten semilla y partición; reutilizar repetidamente el test para seleccionar configuraciones puede introducir sobreajuste indirecto al conjunto de evaluación.
+- Las métricas de abstención dependen de que la referencia de las preguntas no respondibles sea vacía. Por ello, deben leerse junto con las métricas de preguntas respondibles y las tasas de falsos aceptados.
+- Los resultados de la auditoría híbrida (250 contextos Gold), de fallback (70 preguntas) y de generación no son directamente intercambiables.
+- Los experimentos piloto de ocho preguntas se consideran diagnósticos y no se mezclan con las evaluaciones de 70 preguntas.
+- Para afirmar superioridad entre configuraciones se necesitan evaluaciones repetidas, un test final independiente y, preferiblemente, intervalos de confianza o pruebas estadísticas.
+
 
 
 ## Arquitectura single-agent

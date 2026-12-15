@@ -29,59 +29,47 @@ uv run python scripts/training/run_finetuning.py --list-models
 
 ## Sweep de fine-tuning por estrategia de contexto
 
-Para comparar el efecto del contexto, `scripts/training/run_rag_sweep.py`
-lanza secuencialmente un fine-tuning independiente por cada una de las cinco
-fuentes soportadas por el pipeline: `gold`, `local`, `fallback`,
-`fallback_v3` y `none`. El entrenamiento se delega en
-`run_finetuning.py`; por tanto, se mantienen el mismo modelo, split, seed,
-prompt y parámetros salvo la fuente de contexto.
+El script `scripts/training/run_rag_sweep.py` ejecuta por defecto **15 experimentos independientes**. Cada estrategia usa el mismo pipeline, modelo, split, seed, prompt e hiperparámetros; solo cambia la forma de obtener el contexto.
+
+| Fuente | Estrategia |
+|---|---|
+| `gold` | Control: contexto de referencia del dataset. |
+| `local` | Retriever legacy: Bi-Encoder + bonus léxico. |
+| `local_v2` | Retriever v2: Bi-Encoder + bonus léxico + Cross-Encoder. |
+| `fallback` | Fallback local + web v2. |
+| `fallback_v3` | Fallback adaptativo local/web v3. |
+| `none` | Control sin contexto. |
+| `bm25` | Recuperación léxica BM25. |
+| `hybrid_rrf` | BM25 + búsqueda semántica fusionados con Reciprocal Rank Fusion. |
+| `hybrid_rerank` | Hybrid RRF seguido de Cross-Encoder. |
+| `multi_query` | Varias reformulaciones deterministas de la consulta, fusionadas con RRF. |
+| `hyde` | Recuperación densa mediante documento hipotético (HyDE). |
+| `iterative` | Dos pasadas: la segunda refina la consulta con términos de la primera evidencia. |
+| `parent_child` | Recupera una oración hija y devuelve el documento padre completo. |
+| `context_compression` | Recupera documentos y conserva las oraciones con términos relevantes para la pregunta. |
+| `agentic` | Router heurístico que selecciona BM25, semántica o híbrido según la consulta. |
+
+`gold` y `none` son controles, no retrievers. Los experimentos `multi_query`, `iterative`, `parent_child` y `context_compression` usan transformaciones deterministas para que la comparación sea reproducible y no requiera cargar otro LLM. HyDE construye por defecto un pseudo-documento determinista; para generar el documento hipotético con un modelo causal de Hugging Face, define `RAG_QUERY_GENERATOR_MODEL` con el identificador o ruta local del modelo. Esa generación se ejecuta en CPU para no reservar VRAM durante el fine-tuning. `agentic` es un router basado en reglas, no un agente LLM autónomo.
+
+### Ejecución
 
 ```powershell
-# Ejecutar los cinco experimentos con los valores por defecto
-uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b
-
-# Un epoch, prompt few-shot y Qwen2.5-7B
-uv run python scripts/training/run_rag_sweep.py --model qwen25-7b --epochs 1 --prompt-strategy few
-
-# Ejecutar solo algunas fuentes
-uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --sources local fallback fallback_v3
-
-# Comprobar los comandos sin lanzar entrenamientos
+# Mostrar los 15 comandos sin entrenar
 uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --dry-run
+
+# Ejecutar todos los experimentos
+uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --epochs 1 --prompt-strategy few
+
+# Ejecutar una selección
+uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --sources local_v2 bm25 hybrid_rrf hybrid_rerank
+
+# Permitir sobrescribir resultados anteriores
+uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --overwrite
 ```
 
-Cada ejecución usa un nombre independiente con el patrón
-`<modelo>-rag-<fuente>` y guarda su adaptador y resultados en las carpetas
-habituales. Los entrenamientos se ejecutan uno detrás de otro para no mantener
-varios modelos ocupando VRAM simultáneamente. Si uno falla, el sweep continúa
-con los siguientes; `--fail-fast` cambia ese comportamiento y detiene el
-proceso en el primer error. Los argumentos adicionales se reenvían al pipeline
-normal, excepto `--context-source` y `--run-name`, que controla el sweep.
+Cada ejecución usa un nombre independiente con el patrón `<modelo>-rag-<fuente>` y guarda su adaptador y resultados en las carpetas habituales. Los entrenamientos se ejecutan secuencialmente para no mantener varios modelos generativos ocupando VRAM a la vez. Si uno falla, el sweep continúa con los siguientes; `--fail-fast` detiene el proceso en el primer error.
 
-Nota: `gold` y `none` son controles de contexto (contexto de referencia y sin
-contexto), no retrievers RAG propiamente dichos. Se incluyen para comparar los
-retrievers contra referencias útiles.
-
-## Contexto
-
-- `gold`: contexto asociado originalmente a cada pregunta en el dataset. Es el
-  valor predeterminado para evitar entrenar con un retrieval potencialmente
-  incorrecto.
-- `local`: recupera contexto del índice local.
-- `fallback`: usa el fallback local + web de la implementación v2.
-- `fallback_v3`: usa el fallback híbrido v3, con umbral local 0.60, margen 0.03 y score mínimo 0.35.
-- `none`: entrena y evalúa sin contexto.
-
-En los modos `gold`, `local` y `fallback`, los ejemplos respondibles de train
-que se quedan sin contexto se excluyen para no supervisar respuestas sin evidencia.
-La exclusión queda registrada en `excluded_training_samples.json`. El test no se
-filtra: se evalúa completo, incluidos los casos sin contexto. En el modo `none`
-se conservan los ejemplos para medir el baseline sin contexto.
-
-En los modos `local`, `fallback` y `fallback_v3`, los fallos de retrieval se registran y se
-continúa con contexto vacío en evaluación; no se confunden con una abstención del modelo.
-El modo `fallback_v3` puede consultar la web cuando el resultado local no supera
-los criterios de aceptación.
+La implementación BM25 está incluida en el repositorio y no requiere una dependencia adicional. Los enfoques que usan Cross-Encoder comparten el Bi-Encoder dentro de cada retriever cuando es posible. Los métodos web (`fallback` y `fallback_v3`) dependen del proveedor externo y pueden variar entre ejecuciones.
 
 ## Artefactos
 

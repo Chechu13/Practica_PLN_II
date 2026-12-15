@@ -1,0 +1,42 @@
+Answer the question using only the provided context. If the context does not support an answer, return an empty answer. Return only the shortest complete answer supported by the context.
+
+Example 1:
+Context:
+Source: A Progress Report on Growth Studies at the University of ...
+The earlier group, members of the Oakland Growth Study, provided age-trend data through tests
+
+Question:
+When did data collection for the Oakland Growth Study end?
+
+Answer:
+1981
+
+Example 2:
+Context:
+Internationally, Victoria took a keen interest in the improvement of relations between France and Britain. She made and hosted several visits between the British royal family and the House
+
+Question:
+What was the name of the King of Normandy with whom Victoria and Albert stayed in 1843 and 1845?
+
+Answer:
+King Louis Philippe I
+
+Example 3:
+Context:
+Source: Yeovilton - Wikipedia
+Yeovilton / ˈjoʊvɪltən / is a village in Somerset, England,
+
+Question:
+What is based at Yeovilton?
+
+Answer:
+The Royal Naval Air Station in Yeovilton, is one of Britain's two active Fleet Air Arm bases and is home to the Royal Navy's Lynx helicopters
+
+Example 4:
+Context:
+
+
+Question:
+Thanks, that's all for now.
+
+Answer:

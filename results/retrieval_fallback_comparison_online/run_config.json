@@ -1,0 +1,18 @@
+{
+  "questions": "C:\\Users\\chech\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts": "C:\\Users\\chech\\Practica_PLN_II\\data\\contexts.json",
+  "v1_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "v2_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "test_size": 0.2,
+  "seed": 42,
+  "test_examples": 70,
+  "labeled_context_questions": 51,
+  "answerable_questions": 60,
+  "device": "cuda",
+  "threshold_override": null,
+  "margin_override": null,
+  "v3_min_score": 0.35,
+  "offline": false,
+  "elapsed_seconds": 628.82,
+  "note": "Las métricas de ranking usan el único context_id Gold anotado por pregunta. answer_string_hit_rate es una comprobación literal normalizada, no una evaluación semántica. v3 comparte el retrieval local de v2."
+}

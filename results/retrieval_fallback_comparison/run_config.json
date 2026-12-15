@@ -1,0 +1,17 @@
+{
+  "questions": "C:\\Users\\chech\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts": "C:\\Users\\chech\\Practica_PLN_II\\data\\contexts.json",
+  "v1_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "v2_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "test_size": 0.2,
+  "seed": 42,
+  "test_examples": 70,
+  "labeled_context_questions": 51,
+  "device": "cuda",
+  "threshold_override": null,
+  "margin_override": null,
+  "v3_min_score": 0.35,
+  "offline": false,
+  "elapsed_seconds": 426.39,
+  "note": "Fallback accepted_precision_proxy mide aceptación en preguntas marcadas como respondibles; no verifica la factualidad del contexto. Los resultados web no tienen gold context IDs. v3 comparte el retrieval local de v2; sus métricas de ranking local deben ser idénticas. La comparación de scores local/web de v3 es una política experimental, no una calibración probabilística."
+}

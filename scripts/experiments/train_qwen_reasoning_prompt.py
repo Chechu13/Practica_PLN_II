@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.preprocess.preprocess import prepare_dataset
 from src.retrieval.v2.context_retriever import ContextRetriever
-from src.retrieval.v2.fallback_retriever import FallbackRetriever
+from src.retrieval.v3.fallback_retriever import FallbackRetriever
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 SEED = 42

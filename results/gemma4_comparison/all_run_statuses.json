@@ -1,0 +1,114 @@
+[
+  {
+    "model_key": "gemma4_e4b",
+    "model_id": "google/gemma-4-E4B-it",
+    "status": "completed",
+    "config": {
+      "seed": 42,
+      "test_size": 0.2,
+      "epochs": 1,
+      "learning_rate": 0.0002,
+      "max_seq_length": 2048,
+      "max_new_tokens": 96,
+      "batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "context_source": "fallback_v3",
+      "prompt": "controlled_one_reasoning",
+      "compute_dtype": "torch.bfloat16"
+    },
+    "training_seconds": 431.1340526000131,
+    "base_peak_vram_gb": 9.532,
+    "training_peak_vram_gb": 21.962,
+    "train_examples": 279,
+    "excluded_answerable_without_context": 1,
+    "test_examples": 70,
+    "base_metrics": {
+      "overall": {
+        "exact_match": 4.29,
+        "f1_score": 20.15,
+        "bleu_score": 17.62,
+        "rouge_score": 26.98,
+        "total_evaluated": 70
+      },
+      "answerable": {
+        "exact_match": 5.0,
+        "f1_score": 23.5,
+        "bleu_score": 20.56,
+        "rouge_score": 31.47,
+        "total_evaluated": 60
+      },
+      "unanswerable": {
+        "exact_match": 0.0,
+        "f1_score": 0.0,
+        "bleu_score": 0.0,
+        "rouge_score": 0.0,
+        "total_evaluated": 10
+      },
+      "diagnostics": {
+        "abstention_rate_pct": 2.86,
+        "correct_abstentions": 0,
+        "unanswerable_abstention_rate_pct": 0.0,
+        "false_answers": 10,
+        "false_answer_rate_pct": 100.0,
+        "mean_generation_seconds": 1.6928,
+        "mean_generated_tokens": 19.76
+      }
+    },
+    "finetuned_metrics": {
+      "overall": {
+        "exact_match": 0.0,
+        "f1_score": 18.89,
+        "bleu_score": 16.28,
+        "rouge_score": 22.93,
+        "total_evaluated": 70
+      },
+      "answerable": {
+        "exact_match": 0.0,
+        "f1_score": 22.04,
+        "bleu_score": 18.99,
+        "rouge_score": 26.75,
+        "total_evaluated": 60
+      },
+      "unanswerable": {
+        "exact_match": 0.0,
+        "f1_score": 0.0,
+        "bleu_score": 0.0,
+        "rouge_score": 0.0,
+        "total_evaluated": 10
+      },
+      "diagnostics": {
+        "abstention_rate_pct": 0.0,
+        "correct_abstentions": 0,
+        "unanswerable_abstention_rate_pct": 0.0,
+        "false_answers": 10,
+        "false_answer_rate_pct": 100.0,
+        "mean_generation_seconds": 0.881,
+        "mean_generated_tokens": 6.26
+      }
+    }
+  },
+  {
+    "model_key": "gemma4_12b",
+    "model_id": "google/gemma-4-12B-it",
+    "status": "error",
+    "config": {
+      "seed": 42,
+      "test_size": 0.2,
+      "epochs": 1,
+      "learning_rate": 0.0002,
+      "max_seq_length": 2048,
+      "max_new_tokens": 96,
+      "batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "context_source": "fallback_v3",
+      "prompt": "controlled_one_reasoning",
+      "compute_dtype": "torch.bfloat16"
+    },
+    "error": "ValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU or the disk while keeping these modules in 32-bit, you need to set `llm_int8_enable_fp32_cpu_offload=True` and pass a custom `device_map` to `from_pretrained`. Check https://huggingface.co/docs/transformers/main/en/main_classes/quantization#offload-between-cpu-and-gpu for more details. ",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\chech\\AppData\\Local\\Temp\\ipykernel_124892\\970624392.py\", line 49, in run_model\n    base_model = AutoModelForMultimodalLM.from_pretrained(\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Users\\chech\\Practica_PLN_II\\.venv\\Lib\\site-packages\\transformers\\models\\auto\\auto_factory.py\", line 471, in from_pretrained\n    return model_class.from_pretrained(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Users\\chech\\Practica_PLN_II\\.venv\\Lib\\site-packages\\transformers\\modeling_utils.py\", line 4465, in from_pretrained\n    device_map = _get_device_map(model, device_map, max_memory, hf_quantizer)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Users\\chech\\Practica_PLN_II\\.venv\\Lib\\site-packages\\transformers\\integrations\\accelerate.py\", line 376, in _get_device_map\n    hf_quantizer.validate_environment(device_map=device_map)\n  File \"c:\\Users\\chech\\Practica_PLN_II\\.venv\\Lib\\site-packages\\transformers\\quantizers\\quantizer_bnb_4bit.py\", line 74, in validate_environment\n    raise ValueError(\nValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU or the disk while keeping these modules in 32-bit, you need to set `llm_int8_enable_fp32_cpu_offload=True` and pass a custom `device_map` to `from_pretrained`. Check https://huggingface.co/docs/transformers/main/en/main_classes/quantization#offload-between-cpu-and-gpu for more details. \n"
+  }
+]

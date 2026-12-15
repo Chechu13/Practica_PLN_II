@@ -1,0 +1,4 @@
+version,total,coverage,answerable_accept_rate,unanswerable_abstention_rate,accepted_precision_proxy,local_rate,web_rate,abstention_rate
+v1,70,0.7,0.7833,0.8,0.9592,0.4714,0.2286,0.3
+v2,70,0.6429,0.7333,0.9,0.9778,0.4714,0.1714,0.3571
+v3,70,0.8857,0.9833,0.7,0.9516,0.6429,0.2429,0.1143

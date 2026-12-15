@@ -1,0 +1,33 @@
+{
+  "predictions_file": "C:\\Users\\chech\\Practica_PLN_II\\results\\retrieval_fallback_comparison\\predictions.json",
+  "questions_file": "C:\\Users\\chech\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts_file": "C:\\Users\\chech\\Practica_PLN_II\\data\\contexts.json",
+  "top_k": 5,
+  "versions": [
+    "v1",
+    "v2"
+  ],
+  "total_prediction_version_rows": 140,
+  "categories": {
+    "v1": {
+      "correct_local": 27,
+      "correct_abstention": 7,
+      "web_only_accepted_unverified": 5,
+      "local_accept_without_gold": 1,
+      "unnecessary_abstention": 12,
+      "wrong_local_context": 5,
+      "local_to_web": 10,
+      "web_false_accept": 3
+    },
+    "v2": {
+      "correct_local": 30,
+      "correct_abstention": 8,
+      "web_only_accepted_unverified": 4,
+      "unnecessary_abstention": 14,
+      "local_to_web": 9,
+      "wrong_local_context": 3,
+      "web_false_accept": 2
+    }
+  },
+  "interpretation_note": "La diferencia respecto al gold se marca para revisión; no equivale automáticamente a evidencia incorrecta. Los resultados web no se verifican factual ni semánticamente por este script."
+}

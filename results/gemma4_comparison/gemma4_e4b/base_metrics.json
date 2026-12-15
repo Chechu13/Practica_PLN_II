@@ -1,0 +1,32 @@
+{
+  "overall": {
+    "exact_match": 4.29,
+    "f1_score": 20.15,
+    "bleu_score": 17.62,
+    "rouge_score": 26.98,
+    "total_evaluated": 70
+  },
+  "answerable": {
+    "exact_match": 5.0,
+    "f1_score": 23.5,
+    "bleu_score": 20.56,
+    "rouge_score": 31.47,
+    "total_evaluated": 60
+  },
+  "unanswerable": {
+    "exact_match": 0.0,
+    "f1_score": 0.0,
+    "bleu_score": 0.0,
+    "rouge_score": 0.0,
+    "total_evaluated": 10
+  },
+  "diagnostics": {
+    "abstention_rate_pct": 2.86,
+    "correct_abstentions": 0,
+    "unanswerable_abstention_rate_pct": 0.0,
+    "false_answers": 10,
+    "false_answer_rate_pct": 100.0,
+    "mean_generation_seconds": 1.6928,
+    "mean_generated_tokens": 19.76
+  }
+}

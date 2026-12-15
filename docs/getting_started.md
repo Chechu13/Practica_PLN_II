@@ -34,7 +34,8 @@ uv sync --extra test --extra quality
 uv run pytest
 ```
 
-Los detalles y el alcance de las pruebas están en [TESTING.md](TESTING.md).
+Los detalles y el alcance de las pruebas están en
+[testing_guide.md](testing_guide.md).
 El extra `agentic` se utiliza para los experimentos basados en LangGraph:
 
 ```bash

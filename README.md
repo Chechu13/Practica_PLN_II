@@ -152,7 +152,7 @@ constituyen una única clasificación controlada.
 
 ### Propuestas y resultados
 
-El código de los Transformers propios está en `src/modelos/`; los modelos,
+El código de los Transformers propios está en `src/models/`; los modelos,
 LoRA/QLoRA y GRPO en `src/training/` y `scripts/`; retrieval en `src/retrieval/`;
 los agentes en `src/agents/` y `scripts/agents/`; y las plantillas en `prompts/`.
 

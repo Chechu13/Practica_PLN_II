@@ -11,7 +11,7 @@ Este índice reúne guías para entender, ejecutar y evaluar el proyecto. El
   retrieval, generación y evaluación.
 - [Convenciones](conventions.md): idioma y formato de nombres, docstrings y
   comentarios.
-- [Pruebas y calidad](TESTING.md): comandos locales y alcance de la suite.
+- [Pruebas y calidad](testing_guide.md): comandos locales y alcance de la suite.
 
 ## Entrenamiento y experimentos
 

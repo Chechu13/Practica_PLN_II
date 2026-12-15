@@ -108,7 +108,7 @@ La estructura puede evolucionar entre experimentos. Las carpetas principales son
 ├── src/
 │   ├── agents/
 │   ├── evaluation/
-│   ├── modelos/
+│   ├── models/
 │   ├── preprocess/
 │   ├── retrieval/
 │   ├── training/
@@ -128,7 +128,7 @@ individuales. Las convenciones de idioma y nombres están en
 - `models/prompt_training/qwen_lora_one/`: adaptador one-shot.
 - `models/prompt_training/qwen_lora_few/`: adaptador few-shot.
 - `results/prompt_training/`: prompts guardados durante el entrenamiento, si están disponibles localmente.
-- `notebooks/comparacion_finetuning_prompts.ipynb`: notebook de comparación.
+- `notebooks/finetuning_prompt_comparison.ipynb`: notebook de comparación.
 - `notebooks/gemma4_comparison.ipynb`: comparación de Gemma 4 E4B y 12B mediante QLoRA, con contextos congelados de `fallback_v3`, evaluación base/fine-tuned y análisis de errores.
 - `results/rag_prompt_comparison/`: métricas, tablas, contextos recuperados y predicciones generadas.
 

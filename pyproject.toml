@@ -39,7 +39,7 @@ quality = [
 ]
 
 [tool.bandit]
-exclude_dirs = ["tests", "notebooks", "models"]
+exclude_dirs = ["tests", "notebooks"]
 skips = ["B101"]
 
 [tool.mypy]
@@ -51,7 +51,7 @@ show_error_codes = true
 
 [tool.vulture]
 paths = ["src"]
-exclude = ["*/notebooks/*", "*/models/*"]
+exclude = ["*/notebooks/*"]
 min_confidence = 80
 
 [[tool.uv.index]]

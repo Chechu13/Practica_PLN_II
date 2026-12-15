@@ -61,4 +61,4 @@ retrieval. Los detalles del pipeline supervisado se encuentran en
 - `results/` contiene predicciones, métricas, configuraciones e informes de
   ejecuciones.
 - `tests/` contiene pruebas automatizadas; su alcance está descrito en
-  [Pruebas y calidad](TESTING.md).
+  [Pruebas y calidad](testing_guide.md).

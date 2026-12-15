@@ -90,7 +90,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--retriever",
         choices=(
-            "legacy", "current", "fallback_v3", "local_v2", "fallback",
+            "legacy", "current", "local", "fallback_v3", "local_v2", "fallback",
             "bm25", "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
             "iterative", "parent_child", "context_compression", "agentic",
         ),

@@ -11,6 +11,15 @@
     "requires_cuda": false,
     "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
   },
+  "qwen35-4b": {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "default_method": "qlora",
+    "requires_cuda": true,
+    "target_modules": [
+      "q_proj", "k_proj", "v_proj", "o_proj",
+      "in_proj_qkv", "in_proj_z", "out_proj"
+    ]
+  },
   "qwen35-9b": {
     "model_id": "Qwen/Qwen3.5-9B",
     "default_method": "qlora",
@@ -19,5 +28,17 @@
       "q_proj", "k_proj", "v_proj", "o_proj",
       "in_proj_qkv", "in_proj_z", "out_proj"
     ]
+  },
+  "gemma4-e2b": {
+    "model_id": "google/gemma-4-E2B-it",
+    "default_method": "qlora",
+    "requires_cuda": true,
+    "target_modules": []
+  },
+  "qwen4-35b-a3b": {
+    "model_id": "Qwen/Qwen4-35B-A3B",
+    "default_method": "qlora",
+    "requires_cuda": true,
+    "target_modules": []
   }
 }

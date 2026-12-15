@@ -14,8 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TRAIN_SCRIPT = ROOT / "scripts" / "training" / "run_finetuning.py"
 
-# These are the five context modes currently supported by src.training.finetuning.
-DEFAULT_SOURCES = ("gold", "local", "fallback", "fallback_v3", "none")
+# Every source is an independent retrieval/context experiment. gold and none
+# are controls; the remaining entries are actual retrieval strategies.
+DEFAULT_SOURCES = (
+    "gold", "local", "local_v2", "fallback", "fallback_v3", "none",
+    "bm25", "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
+    "iterative", "parent_child", "context_compression", "agentic",
+)
 CONTROLLED_OPTIONS = {
     "--context-source",
     "--run-name",
@@ -41,7 +46,7 @@ def parse_args() -> argparse.Namespace:
         nargs="+",
         choices=DEFAULT_SOURCES,
         default=list(DEFAULT_SOURCES),
-        help="Fuentes que se entrenarán. Por defecto, las cinco disponibles.",
+        help="Estrategias que se entrenarán. Por defecto, todas las disponibles.",
     )
     parser.add_argument(
         "--run-prefix",

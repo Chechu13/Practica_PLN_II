@@ -1,4 +1,4 @@
-"""CLI entry point for the supervised fine-tuning framework."""
+"""Punto de entrada CLI para el sistema de ajuste fino supervisado."""
 from pathlib import Path
 import sys
 

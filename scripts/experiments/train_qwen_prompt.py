@@ -16,7 +16,7 @@ from peft import LoraConfig, get_peft_model
 
 
 # ============================================================
-# PATHS AND CONFIGURATION
+# RUTAS Y CONFIGURACIÓN
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -49,7 +49,7 @@ DEVICE = torch.device(
 
 
 # ============================================================
-# REPRODUCIBILITY
+# REPRODUCIBILIDAD
 # ============================================================
 
 def set_seed(seed=SEED):
@@ -62,7 +62,7 @@ def set_seed(seed=SEED):
 
 
 # ============================================================
-# PROMPTS
+# INSTRUCCIONES
 # ============================================================
 
 PROMPT_FILES = {
@@ -120,7 +120,7 @@ def build_system_prompt(prompt_name, examples):
 
 
 # ============================================================
-# LOCAL RETRIEVAL
+# RECUPERACIÓN LOCAL
 # ============================================================
 
 def retrieve_samples(samples, retriever):
@@ -151,12 +151,12 @@ def retrieve_samples(samples, retriever):
 
 
 # ============================================================
-# EXAMPLE SELECTION
+# SELECCIÓN DE EJEMPLOS
 # ============================================================
 
 def select_examples(train_data):
     """
-    Selecciona ejemplos únicamente del train split.
+    Selecciona ejemplos únicamente de la partición de entrenamiento.
     Se reutilizan los mismos ejemplos durante todo el
     entrenamiento de cada estrategia.
     """
@@ -229,7 +229,7 @@ def select_examples(train_data):
 
 
 # ============================================================
-# DATASET
+# CONJUNTO DE DATOS
 # ============================================================
 
 class QuestionAnsweringDataset(Dataset):
@@ -267,9 +267,9 @@ class QuestionAnsweringDataset(Dataset):
             add_generation_prompt=True,
         )
 
-        # Reserve tokens for the target answer.
-        # Left truncation preserves the current question
-        # at the end of the prompt if it is too long.
+        # Reserva tokens para la respuesta objetivo.
+        # El truncamiento por la izquierda conserva la pregunta actual
+        # al final de las instrucciones si son demasiado largas.
         prompt_ids = self.tokenizer(
             prompt,
             add_special_tokens=False,
@@ -334,7 +334,7 @@ def collate_batch(batch, pad_token_id):
 
 
 # ============================================================
-# MODEL AND LORA
+# MODELO Y LORA
 # ============================================================
 
 def load_tokenizer():
@@ -343,8 +343,8 @@ def load_tokenizer():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    # Keep the end of long prompts, where the current
-    # question and its context appear.
+    # Conserva el final de las instrucciones largas, donde aparecen
+    # la pregunta actual y su contexto.
     tokenizer.truncation_side = "left"
 
     return tokenizer
@@ -387,7 +387,7 @@ def load_finetunable_model():
 
 
 # ============================================================
-# TRAINING
+# ENTRENAMIENTO
 # ============================================================
 
 def train_model(model, samples, tokenizer, system_prompt):
@@ -471,7 +471,7 @@ def train_model(model, samples, tokenizer, system_prompt):
 
 
 # ============================================================
-# MAIN
+# EJECUCIÓN PRINCIPAL
 # ============================================================
 
 def main():
@@ -497,7 +497,7 @@ def main():
     print(f"Modelo base: {MODEL_ID}")
 
     # --------------------------------------------------------
-    # DATA SPLIT
+    # PARTICIÓN DE DATOS
     # --------------------------------------------------------
 
     dataset = prepare_dataset(
@@ -517,7 +517,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # LOCAL RETRIEVAL ONLY
+    # SOLO RECUPERACIÓN LOCAL
     # --------------------------------------------------------
 
     retriever = ContextRetriever(
@@ -533,7 +533,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # EXAMPLES FROM TRAIN ONLY
+    # EJEMPLOS SOLO DEL CONJUNTO DE ENTRENAMIENTO
     # --------------------------------------------------------
 
     if prompt_name == "zero":
@@ -555,7 +555,7 @@ def main():
         examples,
     )
 
-    # Save the exact prompt and examples used.
+    # Guarda las instrucciones exactas y los ejemplos utilizados.
     experiment_dir = RESULTS_DIR / prompt_name
     experiment_dir.mkdir(parents=True, exist_ok=True)
 
@@ -579,7 +579,7 @@ def main():
         )
 
     # --------------------------------------------------------
-    # LOAD AND TRAIN
+    # CARGAR Y ENTRENAR
     # --------------------------------------------------------
 
     tokenizer = load_tokenizer()
@@ -595,7 +595,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # SAVE ADAPTER
+    # GUARDAR ADAPTADOR
     # --------------------------------------------------------
 
     adapter_name = ADAPTER_NAMES[prompt_name]

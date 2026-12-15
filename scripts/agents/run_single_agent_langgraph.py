@@ -1,8 +1,8 @@
-"""Evaluate the single-agent RAG workflow orchestrated with LangGraph.
+"""Evalúa el flujo RAG de agente único orquestado con LangGraph.
 
-This is an architectural comparison with run_single_agent.py: it deliberately
-keeps retrieval and generation behavior unchanged so any differences can be
-attributed to orchestration/runtime rather than a different QA strategy.
+Esta comparación arquitectónica con run_single_agent.py conserva el
+comportamiento de recuperación y generación para atribuir las diferencias a
+la orquestación o al entorno de ejecución, no a otra estrategia de respuesta.
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ class AgentState(TypedDict, total=False):
 
 def build_agent_graph(generator: HuggingFaceGenerator, retriever: Any,
                       system_prompt: str):
-    """Build retrieve -> conditional answer/abstain graph."""
+    """Construye el grafo de recuperación y respuesta o abstención."""
     def retrieve_node(state: AgentState) -> dict[str, Any]:
         result = retriever.retrieve(state["question"]) if retriever else {}
         return {
@@ -58,8 +58,8 @@ def build_agent_graph(generator: HuggingFaceGenerator, retriever: Any,
         return {"answer": ""}
 
     def route_after_retrieval(state: AgentState) -> str:
-        # Match SingleAgent semantics: with retrieval enabled, empty evidence
-        # means abstention without an LLM call.
+        # Igual que SingleAgent, si la recuperación está activa y no hay
+        # evidencia, se abstiene sin llamar al LLM.
         if retriever is not None and not state.get("context", "").strip():
             return "abstain"
         return "generate"

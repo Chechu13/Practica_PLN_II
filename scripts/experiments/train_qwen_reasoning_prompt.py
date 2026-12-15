@@ -1,6 +1,6 @@
-"""Fine-tune Qwen2.5-7B LoRA adapters with structured reasoning prompts.
+"""Ajusta adaptadores LoRA de Qwen2.5-7B con instrucciones de razonamiento.
 
-This experiment is intentionally isolated from existing controlled adapters.
+Este experimento se mantiene independiente de los adaptadores controlados existentes.
 """
 from __future__ import annotations
 
@@ -86,7 +86,7 @@ def retrieve_samples(
 
 
 def select_examples(train_samples: list[dict]) -> list[dict]:
-    """Select up to four demonstrations from the training partition only."""
+    """Selecciona hasta cuatro ejemplos solo de la partición de entrenamiento."""
     answerable = [
         item for item in train_samples
         if item.get("has_answer") and item.get("answer") and item.get("context")
@@ -154,7 +154,7 @@ def build_system_prompt(condition: str, examples: list[dict]) -> str:
 
 
 class QuestionAnsweringDataset(Dataset):
-    """The target is only the concise gold answer, never private analysis."""
+    """El objetivo es la respuesta de referencia concisa, nunca el análisis privado."""
 
     def __init__(
         self, samples: list[dict], tokenizer: Any, system_prompt: str
@@ -311,8 +311,9 @@ def main() -> None:
     args = parser.parse_args()
     condition = args.prompt
 
-    # Each run replaces only the artifacts belonging to the selected condition.
-    # Do this before loading the retriever or model to fail fast and avoid stale outputs.
+    # Cada ejecución reemplaza solo los artefactos de la condición seleccionada.
+    # Se hace antes de cargar el recuperador o modelo para detectar errores y
+    # evitar resultados obsoletos.
     experiment_dir = RESULTS_DIR / condition
     adapter_dir = MODELS_DIR / ADAPTER_NAMES[condition]
     for output_dir in (experiment_dir, adapter_dir):

@@ -1,9 +1,9 @@
-"""Evaluate local ranking and end-to-end fallback quality for RAG v1/v2/v3.
+"""Evalúa la ordenación local y la calidad integral del respaldo en RAG v1/v2/v3.
 
-Gold-context ranking metrics measure retrieval of the single annotated context
-per question. Exact answer-string matching is only a diagnostic heuristic.
-Web snippets are not considered factually correct merely because they were
-returned by a search provider.
+Las métricas de ordenación miden la recuperación del único contexto anotado por
+pregunta. La coincidencia literal de respuestas es solo una heurística
+diagnóstica. Los fragmentos web no se consideran correctos por el mero hecho
+de que los devuelva un proveedor de búsqueda.
 """
 from __future__ import annotations
 

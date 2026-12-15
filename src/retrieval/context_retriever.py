@@ -15,11 +15,11 @@ class ContextRetriever:
     Busca los contextos más relevantes para una pregunta.
 
     La puntuación combina:
-    - similitud semántica mediante embeddings
-    - un pequeño bonus léxico para términos poco frecuentes
+    - similitud semántica mediante vectores de representación
+    - una pequeña bonificación léxica para términos poco frecuentes
 
     Importante:
-    el score NO es una probabilidad. Es una métrica de relevancia.
+    la puntuación NO es una probabilidad, sino una métrica de relevancia.
     """
 
     def __init__(self, index_path, device=None):
@@ -246,9 +246,9 @@ class ContextRetriever:
             dtype=semantic_scores.dtype,
         )
 
-        # Reducimos el bonus léxico de 0.5 -> 0.15.
+        # Reducimos la bonificación léxica de 0.5 -> 0.15.
         # Esto evita que un simple término coincidente
-        # dispare artificialmente el score.
+        # dispare artificialmente la puntuación.
         scores = semantic_scores + lexical_bonus
 
         values, indices = torch.topk(

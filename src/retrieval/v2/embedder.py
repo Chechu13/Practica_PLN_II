@@ -11,8 +11,8 @@ class Embedder:
     """
     Bi-encoder único para todo el sistema (índice local y web).
 
-    - Se carga una sola vez y se comparte entre retrievers.
-    - Devuelve embeddings normalizados (coseno = producto escalar).
+    - Se carga una sola vez y se comparte entre los recuperadores.
+    - Devuelve vectores de representación normalizados (coseno = producto escalar).
     """
 
     def __init__(
@@ -44,7 +44,7 @@ class Embedder:
 
     @staticmethod
     def _pool(model_output, attention_mask):
-        """Mean pooling con máscara + normalización L2."""
+        """Calcula el promedio con máscara y aplica normalización L2."""
         token_embeddings = model_output.last_hidden_state
 
         mask = (

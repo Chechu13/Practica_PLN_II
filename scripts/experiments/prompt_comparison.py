@@ -23,7 +23,7 @@ from src.retrieval.context_retriever import ContextRetriever
 
 
 # ============================================================
-# CONFIG
+# CONFIGURACIÓN
 # ============================================================
 
 MODEL_ID = "Qwen/Qwen2.5-7B-Instruct"
@@ -61,7 +61,7 @@ DEVICE = torch.device(
 
 
 # ============================================================
-# SEED
+# SEMILLA
 # ============================================================
 
 def set_seed(seed=42):
@@ -74,7 +74,7 @@ def set_seed(seed=42):
 
 
 # ============================================================
-# PROMPTS
+# INSTRUCCIONES
 # ============================================================
 
 def load_prompt(name):
@@ -93,7 +93,7 @@ def load_prompt(name):
 
 def build_system_prompt(prompt_name, examples):
     """
-    Construye el prompt de sistema.
+    Construye las instrucciones del sistema.
 
     Zero-shot:
         no necesita ejemplos.
@@ -140,7 +140,7 @@ def build_system_prompt(prompt_name, examples):
 
 
 # ============================================================
-# EXAMPLES
+# EJEMPLOS
 # ============================================================
 
 def select_examples(train_data):
@@ -217,7 +217,7 @@ def select_examples(train_data):
 
 
 # ============================================================
-# MODEL
+# MODELO
 # ============================================================
 
 def load_base_model(tokenizer):
@@ -270,7 +270,7 @@ def load_finetuned_model(tokenizer):
 
 
 # ============================================================
-# GENERATION
+# GENERACIÓN
 # ============================================================
 
 def make_messages(
@@ -349,7 +349,7 @@ def generate_answer(
 
 
 # ============================================================
-# RETRIEVAL
+# RECUPERACIÓN
 # ============================================================
 
 def resolve_test_contexts(
@@ -361,7 +361,7 @@ def resolve_test_contexts(
     índice local.
 
     No se utiliza búsqueda web.
-    Todos los prompts reciben exactamente los
+    Todas las instrucciones reciben exactamente los
     mismos contextos recuperados.
     """
 
@@ -383,7 +383,7 @@ def resolve_test_contexts(
 
 
 # ============================================================
-# EVALUATION
+# EVALUACIÓN
 # ============================================================
 
 def evaluate_condition(
@@ -488,7 +488,7 @@ def evaluate_condition(
 
 
 # ============================================================
-# CLEANUP
+# LIMPIEZA
 # ============================================================
 
 def unload_model(model):
@@ -501,7 +501,7 @@ def unload_model(model):
 
 
 # ============================================================
-# MAIN
+# EJECUCIÓN PRINCIPAL
 # ============================================================
 
 def main():
@@ -518,7 +518,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # DATA
+    # DATOS
     # --------------------------------------------------------
 
     dataset = prepare_dataset(
@@ -546,7 +546,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # EXAMPLES
+    # EJEMPLOS
     # --------------------------------------------------------
 
     examples = select_examples(
@@ -574,7 +574,7 @@ def main():
         )
 
     # --------------------------------------------------------
-    # RETRIEVER LOCAL
+    # RECUPERADOR LOCAL
     # --------------------------------------------------------
 
     retriever = ContextRetriever(
@@ -593,7 +593,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # TOKENIZER
+    # TOKENIZADOR
     # --------------------------------------------------------
 
     tokenizer = AutoTokenizer.from_pretrained(
@@ -604,7 +604,7 @@ def main():
         tokenizer.pad_token = tokenizer.eos_token
 
     # --------------------------------------------------------
-    # PROMPTS
+    # INSTRUCCIONES
     # --------------------------------------------------------
 
     prompts = [
@@ -616,7 +616,7 @@ def main():
     all_results = []
 
     # ========================================================
-    # BASE MODEL
+    # MODELO BASE
     # ========================================================
 
     print(
@@ -655,7 +655,7 @@ def main():
     )
 
     # ========================================================
-    # FINE-TUNED MODEL
+    # MODELO AJUSTADO
     # ========================================================
 
     print(
@@ -698,7 +698,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # SAVE RESULTS
+    # GUARDAR RESULTADOS
     # --------------------------------------------------------
 
     results_path = os.path.join(
@@ -719,7 +719,7 @@ def main():
         )
 
     # --------------------------------------------------------
-    # SUMMARY
+    # RESUMEN
     # --------------------------------------------------------
 
     summary = []
@@ -763,7 +763,7 @@ def main():
         )
 
     # --------------------------------------------------------
-    # PRINT RESULTS
+    # MOSTRAR RESULTADOS
     # --------------------------------------------------------
 
     print(

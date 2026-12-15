@@ -1,7 +1,8 @@
-"""Paired evaluation of baseline and reasoning-oriented prompt adapters.
+"""Evalúa en pares los adaptadores base y los orientados al razonamiento.
 
-Evaluation uses the exact held-out split from training and retrieves each
-question's context once, so every condition receives identical evidence.
+La evaluación usa la misma partición reservada durante el entrenamiento y
+recupera una sola vez el contexto de cada pregunta, de modo que todas las
+condiciones reciben la misma evidencia.
 """
 from __future__ import annotations
 
@@ -52,7 +53,7 @@ OUTPUT_DIR = ROOT / "results" / "reasoning_prompt_comparison"
 def load_evaluation_records(
     device: torch.device,
 ) -> list[dict[str, Any]]:
-    """Build the frozen evaluation set from the same deterministic split."""
+    """Construye el conjunto fijo de evaluación con la misma partición reproducible."""
     dataset = prepare_dataset(
         str(ROOT / "data" / "questions_train.json"),
         str(ROOT / "data" / "contexts.json"),
@@ -233,7 +234,7 @@ def main() -> None:
         raise ValueError("No hay registros en el conjunto de evaluación.")
 
     args.output.mkdir(parents=True, exist_ok=True)
-    # Persist the exact question/context pairing used in every condition.
+    # Guarda la misma combinación de pregunta y contexto para cada condición.
     frozen_records = [
         {
             "index": record["index"],

@@ -17,15 +17,15 @@ class FallbackRetriever:
     en el LLM.
     """
 
-    # Score mínimo para aceptar contexto local.
+    # Puntuación mínima para aceptar contexto local.
     LOCAL_THRESHOLD = 0.60
 
     # Diferencia mínima entre el primer y segundo resultado.
     # Si los dos resultados son prácticamente igual de buenos,
-    # significa que el retrieval no tiene un ganador claro.
+    # significa que la recuperación no tiene un resultado claramente superior.
     LOCAL_MARGIN = 0.03
 
-    # Score mínimo de la búsqueda web.
+    # Puntuación mínima de la búsqueda web.
     WEB_THRESHOLD = 0.45
 
     def __init__(
@@ -41,7 +41,7 @@ class FallbackRetriever:
             device=device
         )
 
-        # Un único modelo de embeddings para local y web.
+        # Un único modelo de vectores de representación para búsqueda local y web.
         self.web_retriever = WebRetriever(
             embedder=self.local_retriever.embedder
         )

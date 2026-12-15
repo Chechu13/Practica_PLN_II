@@ -25,11 +25,11 @@ class ContextRetriever:
 
     La recuperación combina:
     - Similitud semántica mediante Bi-Encoder.
-    - Un pequeño bonus léxico para términos poco frecuentes.
+    - Una pequeña bonificación léxica para términos poco frecuentes.
     - Reordenación opcional mediante Cross-Encoder.
 
     Importante:
-    Los scores no son probabilidades. Son métricas de relevancia.
+    Las puntuaciones no son probabilidades, sino métricas de relevancia.
     """
 
     def __init__(
@@ -244,7 +244,7 @@ class ContextRetriever:
         Devuelve los contextos más relevantes.
 
         1. Recupera candidatos mediante Bi-Encoder.
-        2. Calcula un bonus léxico.
+        2. Calcula una bonificación léxica.
         3. Opcionalmente, reordena los candidatos mediante Cross-Encoder.
 
         Args:
@@ -259,7 +259,7 @@ class ContextRetriever:
         if not self.context_ids or top_k <= 0:
             return []
 
-        # 1. Generar embedding de la pregunta.
+        # 1. Generar el vector de representación de la pregunta.
         question_embedding = self.embedder.encode([question])
 
         # 2. Calcular similitud semántica.
@@ -278,7 +278,7 @@ class ContextRetriever:
             if self.term_document_frequency.get(term, 0) <= 5
         }
 
-        # 4. Calcular bonus léxico.
+        # 4. Calcular la bonificación léxica.
         lexical_bonus = torch.tensor(
             [
                 0.15

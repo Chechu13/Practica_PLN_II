@@ -1,7 +1,8 @@
-"""Pure metrics for evaluating retrieval rankings and fallback decisions.
+"""Métricas puras para evaluar ordenaciones de recuperación y decisiones de respaldo.
 
-Gold-context metrics use the single annotated context ID available per question.
-Answer-string matching is a diagnostic heuristic, not a semantic relevance label.
+Las métricas de contexto de referencia usan el único ID de contexto anotado por
+pregunta. La coincidencia literal de respuestas es una heurística diagnóstica,
+no una etiqueta de relevancia semántica.
 """
 from __future__ import annotations
 
@@ -12,14 +13,17 @@ from typing import Any
 
 
 def normalize_for_match(text: Any) -> str:
-    """Normalize text for conservative exact phrase matching."""
+    """Normaliza el texto para comparar frases exactas de forma conservadora."""
     if text is None:
         return ""
     return " ".join(re.findall(r"\w+", str(text).casefold(), flags=re.UNICODE))
 
 
 def answer_in_context(answer: Any, context: Any) -> bool | None:
-    """Return exact normalized phrase presence; None when no answer is labeled."""
+    """Indica si aparece la frase normalizada.
+
+    Devuelve None si no hay una respuesta etiquetada.
+    """
     normalized_answer = normalize_for_match(answer)
     normalized_context = normalize_for_match(context)
     if not normalized_answer:
@@ -34,7 +38,7 @@ def ranking_metrics(
     ranked_ids_key: str,
     k: int,
 ) -> dict[str, Any]:
-    """Compute ranking metrics against one annotated relevant context per query."""
+    """Calcula métricas de ordenación con un contexto relevante anotado por consulta."""
     if k <= 0:
         raise ValueError("k debe ser mayor que cero.")
 
@@ -78,7 +82,7 @@ def answer_match_at_k(
     matches_key: str,
     k: int,
 ) -> dict[str, Any]:
-    """Diagnostic answer-string presence among top-k retrieved contexts."""
+    """Diagnostica la presencia literal de la respuesta en los contextos recuperados."""
     if k <= 0:
         raise ValueError("k debe ser mayor que cero.")
 
@@ -97,7 +101,7 @@ def fallback_metrics(
     rows: list[dict[str, Any]],
     version: str,
 ) -> dict[str, Any]:
-    """Summarize fallback routing, abstention, evidence and latency."""
+    """Resume el enrutamiento de respaldo, la abstención, la evidencia y la latencia."""
     source_key = f"{version}_fallback_source"
     accepted = [row for row in rows if row.get(source_key, "none") != "none"]
     answerable = [row for row in rows if row.get("has_answer")]

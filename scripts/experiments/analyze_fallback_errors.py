@@ -1,8 +1,9 @@
-"""Audit fallback routing decisions from a saved comparison run.
+"""Audita las decisiones de enrutamiento de respaldo de una comparación guardada.
 
-This is diagnostic, not an automatic factuality evaluator: a local context
-different from the annotated gold context is flagged for review, not declared
-incorrect. A successful web route is not proof that its snippet contains the answer.
+El análisis es diagnóstico, no un evaluador automático de veracidad: si un
+contexto local difiere del contexto de referencia anotado, se marca para
+revisión, pero no se declara incorrecto. Una búsqueda web exitosa tampoco
+demuestra que el fragmento obtenido contenga la respuesta.
 """
 from __future__ import annotations
 

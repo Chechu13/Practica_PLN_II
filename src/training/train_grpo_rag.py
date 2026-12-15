@@ -1,6 +1,6 @@
 """GRPO con ContextRetriever y particiones FIT/DEV/TEST congeladas.
 
-Compatible con TRL 1.17.0: limita los prompts antes de GRPOConfig.
+Compatible con TRL 1.17.0: limita las instrucciones antes de GRPOConfig.
 Solo FIT se utiliza para entrenar. DEV y TEST quedan reservados.
 """
 
@@ -56,7 +56,7 @@ def save_json(path: Path, data) -> None:
 
 
 def completion_text(completion) -> str:
-    """Admite completions en formato string o chat."""
+    """Admite respuestas generadas por TRL en formato de cadena o chat."""
     if isinstance(completion, str):
         return completion.strip()
     if isinstance(completion, dict):
@@ -74,7 +74,10 @@ def completion_text(completion) -> str:
 
 
 def reward_answer_f1(completions, reference, **_kwargs):
-    """Reward basado en el F1 token-level del evaluador del proyecto."""
+    """Recompensa basada en F1 a nivel de token.
+
+    La calcula el evaluador del proyecto.
+    """
     if len(completions) != len(reference):
         raise ValueError(
             f"Número de completions ({len(completions)}) distinto "

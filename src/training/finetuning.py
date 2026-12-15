@@ -1,7 +1,8 @@
-"""Configurable supervised fine-tuning (LoRA/QLoRA) and automatic evaluation.
+"""Ajuste fino supervisado configurable (LoRA/QLoRA) y evaluación automática.
 
-Training and inference share the same prompt renderer and context truncation
-policy so the system message and question are never silently truncated.
+El entrenamiento y la inferencia comparten el formateo de las instrucciones y la
+política de truncamiento del contexto, para no truncar silenciosamente las
+instrucciones del sistema ni la pregunta.
 """
 from __future__ import annotations
 
@@ -66,7 +67,7 @@ def save_json(path: Path, payload: Any) -> None:
 
 
 def metric_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Compute project EM/F1/BLEU/ROUGE plus abstention and latency diagnostics."""
+    """Calcula EM/F1/BLEU/ROUGE y diagnósticos de abstención y latencia del proyecto."""
     from src.evaluate import evaluate_predictions
 
     answerable = [row for row in rows if row["has_answer"]]
@@ -125,7 +126,7 @@ def encode_prompt(
     context: str,
     max_input_tokens: int,
 ) -> tuple[list[int], str, bool]:
-    """Truncate only context; preserve system instructions and the full question."""
+    """Trunca solo el contexto y conserva las instrucciones y la pregunta completas."""
     empty_rendered = render_messages(tokenizer, system_prompt, question, "")
     empty_ids = tokenizer(
         empty_rendered, add_special_tokens=False
@@ -159,8 +160,8 @@ def encode_prompt(
         rendered, add_special_tokens=False
     )["input_ids"]
 
-    # Chat-template boundary tokenization can make the combined sequence a
-    # few tokens longer than the separately tokenized estimate.
+    # La tokenización en el límite de la plantilla de chat puede alargar la
+    # secuencia combinada unos tokens respecto a la estimación por separado.
     while len(input_ids) > max_input_tokens and context_ids:
         overflow = len(input_ids) - max_input_tokens
         context_ids = context_ids[: max(0, len(context_ids) - max(overflow, 1))]
@@ -379,7 +380,7 @@ def apply_context_source(
                 item["context_id"] = result.get("context_id")
                 item["retrieval_score"] = result.get("score")
                 item["context_source"] = result.get("source", context_source)
-            except Exception as exc:  # network providers can fail independently
+            except Exception as exc:  # Cualquier proveedor de red puede fallar.
                 item["context"] = ""
                 item["context_id"] = None
                 item["retrieval_score"] = None
@@ -395,7 +396,7 @@ def apply_context_source(
 def filter_training_samples(
     samples: list[dict[str, Any]], context_source: str
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Avoid supervising an answer when a context-based run has no evidence."""
+    """Evita entrenar respuestas sin evidencia en ejecuciones basadas en contexto."""
     if context_source == "none":
         return samples, []
     kept = []

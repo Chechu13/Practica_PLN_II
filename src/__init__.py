@@ -1,1 +1,1 @@
-"""Project source package."""
+"""Paquete de código fuente del proyecto."""

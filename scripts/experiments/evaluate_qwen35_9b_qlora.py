@@ -1,7 +1,7 @@
-"""Paired DEV evaluation for the Qwen3.5-9B QLoRA adapters.
+"""Evaluación por pares en DEV de los adaptadores QLoRA de Qwen3.5-9B.
 
-The base model and adapter are loaded with the same 4-bit configuration and
-are evaluated on the frozen DEV rankings used by generation_audit.py.
+El modelo base y el adaptador se cargan con la misma configuración de 4 bits y
+se evalúan con las ordenaciones fijas de DEV usadas por generation_audit.py.
 """
 
 from __future__ import annotations

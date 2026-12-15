@@ -1,7 +1,8 @@
-"""DEV audit of the number of contexts passed to Qwen 1.5B.
+"""Auditoría en DEV del número de contextos enviados a Qwen 1.5B.
 
-The retrieval rankings, production retriever, dataset, and LoRA adapter are
-read-only inputs. Results are written to a new context_count directory.
+Las ordenaciones de recuperación, el recuperador de producción, el conjunto de
+datos y el adaptador LoRA son entradas de solo lectura. Los resultados se
+guardan en un nuevo directorio context_count.
 """
 
 from __future__ import annotations

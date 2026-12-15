@@ -61,7 +61,7 @@ def load_prompt(prompt_name):
 
 
 def build_system_prompt(prompt_name, examples):
-    """Construye los prompts controlados usados en el experimento de 7B."""
+    """Construye las instrucciones controladas usadas en el experimento de 7B."""
     template = load_prompt(prompt_name)
     if prompt_name == "zero":
         return template
@@ -93,7 +93,7 @@ def build_system_prompt(prompt_name, examples):
 
 
 def retrieve_samples(samples, retriever):
-    """Recupera contextos del índice local, sin búsqueda web ni fallback."""
+    """Recupera contextos del índice local, sin búsqueda web ni respaldo externo."""
     retrieved_samples = []
     for i, sample in enumerate(samples, start=1):
         result = retriever.retrieve(sample["question"])
@@ -109,7 +109,7 @@ def retrieve_samples(samples, retriever):
 
 
 def select_examples(train_samples):
-    """Selecciona hasta cuatro demostraciones exclusivamente de train."""
+    """Selecciona hasta cuatro ejemplos del conjunto de entrenamiento."""
     answerable = [
         x for x in train_samples
         if x.get("has_answer") and x.get("answer") and x.get("context")

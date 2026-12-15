@@ -6,19 +6,19 @@ from src.retrieval.v2.web_retriever import WebRetriever
 
 class FallbackRetriever:
     """
-    Fallback híbrido v3.
+    Respaldo híbrido v3.
 
     1. Busca primero en el corpus local.
     2. Si el resultado local supera LOCAL_THRESHOLD y LOCAL_MARGIN,
        lo acepta directamente sin consultar la web.
     3. Si no supera alguno de esos criterios, consulta la web.
-    4. Compara el mejor resultado local y web por score y conserva
+    4. Compara el mejor resultado local y web por puntuación y conserva
        el de mayor puntuación.
     5. Solo se abstiene si ninguno alcanza MIN_SCORE.
 
-    Nota: los scores no son probabilidades. La comparación local/web
+    Nota: las puntuaciones no son probabilidades. La comparación local/web
     sigue la política experimental solicitada y debe validarse
-    empíricamente, ya que el score local incluye bonus léxico.
+    empíricamente, ya que la puntuación local incluye una bonificación léxica.
     """
 
     LOCAL_THRESHOLD = 0.60
@@ -156,9 +156,9 @@ class FallbackRetriever:
     @staticmethod
     def _comparison_score(source, candidate):
         """
-        Usa similitud coseno en ambos retrievers para comparar local/web.
-        El score local combinado incluye un bonus léxico y no es directamente
-        comparable con el score web.
+        Usa similitud coseno en ambos recuperadores para comparar resultados
+        locales y web. La puntuación local combinada incluye una bonificación
+        léxica y no es directamente comparable con la puntuación web.
         """
         if source == "local":
             return candidate.get("semantic_score", candidate["score"])
@@ -167,7 +167,7 @@ class FallbackRetriever:
     @staticmethod
     def _margin_score(candidate):
         # Los candidatos están ordenados por Cross-Encoder cuando está
-        # activado; el margen debe calcularse con ese mismo score.
+        # activado; el margen debe calcularse con esa misma puntuación.
         return candidate.get(
             "cross_encoder_score",
             candidate["score"],

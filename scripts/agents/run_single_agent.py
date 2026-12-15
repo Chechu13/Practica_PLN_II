@@ -1,4 +1,4 @@
-"""Run and evaluate the single-agent RAG baseline on the test split."""
+"""Ejecuta y evalúa la línea base RAG de agente único en la partición de prueba."""
 from __future__ import annotations
 
 import argparse
@@ -24,7 +24,7 @@ from src.preprocess.preprocess import prepare_dataset  # noqa: E402
 
 
 class HuggingFaceGenerator:
-    """Adapt the project's existing Transformers inference to AnswerGenerator."""
+    """Adapta la inferencia existente de Transformers a AnswerGenerator."""
 
     def __init__(
         self,
@@ -55,7 +55,7 @@ class HuggingFaceGenerator:
 
 
 class SingleContextRetriever:
-    """Adapt either local ContextRetriever implementation to the agent API."""
+    """Adapta cualquiera de las implementaciones locales a la interfaz del agente."""
 
     def __init__(self, retriever: Any) -> None:
         self.retriever = retriever
@@ -137,7 +137,7 @@ def load_splits(
     test_size: float,
     seed: int,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Return reproducible train/test splits using the shared evaluation split."""
+    """Devuelve particiones reproducibles usando la partición de evaluación común."""
     dataset = prepare_dataset(str(questions_path), str(contexts_path))
     train_data, test_data = train_test_split(
         dataset,
@@ -174,7 +174,7 @@ def build_system_prompt(
             f"{len(eligible)} ejemplos respondibles con contexto en train."
         )
 
-    # Deterministic sampling, isolated from the test split to prevent leakage.
+    # La selección aleatoria es reproducible y excluye la partición de prueba.
     examples = random.Random(seed).sample(eligible, n_examples)
     replacements: dict[str, str] = {}
     for index, example in enumerate(examples, start=1):
@@ -185,8 +185,8 @@ def build_system_prompt(
     for key, value in replacements.items():
         template = template.replace("{" + key + "}", value)
 
-    # The stock prompt has four example slots. Clear unused slots when the
-    # caller requests fewer examples, rather than leaving raw placeholders.
+    # La plantilla incluye cuatro espacios para ejemplos. Se limpian los que
+    # no se usan para evitar dejar marcadores sin sustituir.
     for index in range(n_examples + 1, 5):
         for field in ("context", "question", "answer"):
             template = template.replace(

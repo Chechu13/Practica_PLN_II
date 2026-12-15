@@ -3,7 +3,7 @@ import torch.nn as nn
 
 
 class SimpleDecoder(nn.Module):
-    """Arquitectura de un Decoder Transformer desde cero."""
+    """Arquitectura de un decodificador Transformer desde cero."""
 
     def __init__(self, vocab_size, d_model=128, nhead=4, num_layers=2, max_seq_len=512):
         super().__init__()

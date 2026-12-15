@@ -1,8 +1,8 @@
-"""Single-agent RAG baseline for factual question answering.
+"""Línea base RAG de agente único para responder preguntas con evidencia.
 
-The agent owns the complete workflow: retrieve one context, then generate
-one answer with a single LLM. Model loading is injected so the architecture
-can be compared independently of the selected Hugging Face model.
+El agente gestiona el flujo completo: recupera un contexto y genera una
+respuesta con un único LLM. La carga del modelo se inyecta para comparar la
+arquitectura independientemente del modelo de Hugging Face seleccionado.
 """
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ from typing import Any, Protocol
 
 ABSTENTION_MARKER = "<ABSTAIN>"
 
-# Models often ignore instructions to emit an empty string and explain their
-# refusal instead. Normalize common refusal formulations to a true abstention.
+# Los modelos suelen ignorar la instrucción de devolver una cadena vacía y
+# explicar el rechazo. Se normalizan esas respuestas para representar abstención.
 _ABSTENTION_PATTERNS = (
     r"\b(i'?m sorry|sorry),?\s+but\s+i\s+(cannot|can not|can't)\s+"
     r"(provide|give|answer)",
@@ -29,7 +29,7 @@ _ABSTENTION_PATTERNS = (
 
 
 def normalize_answer(answer: str) -> str:
-    """Convert explicit abstention markers and common refusal text to empty."""
+    """Convierte marcadores de abstención y rechazos comunes en una cadena vacía."""
     cleaned = answer.strip()
     if not cleaned:
         return ""
@@ -52,17 +52,17 @@ def normalize_answer(answer: str) -> str:
 
 
 class AnswerGenerator(Protocol):
-    """Minimal interface required from a text-generation backend."""
+    """Interfaz mínima requerida para un generador de texto."""
 
     def generate(self, question: str, context: str, system_prompt: str) -> str:
-        """Generate an answer grounded in the supplied context."""
+        """Genera una respuesta fundamentada en el contexto proporcionado."""
 
 
 class Retriever(Protocol):
-    """Minimal interface required from a context retriever."""
+    """Interfaz mínima requerida para un recuperador de contextos."""
 
     def retrieve(self, question: str) -> dict[str, Any]:
-        """Return the best context and retrieval metadata."""
+        """Devuelve el mejor contexto y los metadatos de recuperación."""
 
 
 @dataclass(frozen=True)
@@ -76,10 +76,11 @@ class SingleAgentResult:
 
 
 class SingleAgent:
-    """One LLM agent that retrieves evidence and answers the question.
+    """Agente con un único LLM que recupera evidencia y responde la pregunta.
 
-    There is no delegation, inter-agent communication, critic, or planning
-    loop. Retrieval is a conventional tool; only answer generation uses an LLM.
+    No incluye delegación, comunicación entre agentes, crítica ni planificación
+    iterativa. La recuperación es una herramienta convencional; el LLM solo
+    interviene para generar la respuesta.
     """
 
     def __init__(
@@ -102,8 +103,8 @@ class SingleAgent:
             retrieved = self.retriever.retrieve(question)
 
         context = str(retrieved.get("context") or "")
-        # In retrieval mode, no evidence means no answer. Avoid asking the
-        # model to hallucinate or produce a natural-language refusal.
+        # Si la recuperación está activa y no hay evidencia, no se responde.
+        # Así se evita que el modelo alucine o genere un rechazo en lenguaje natural.
         if self.retriever is not None and not context.strip():
             answer = ""
         else:

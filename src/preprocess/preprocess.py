@@ -22,8 +22,8 @@ def clean_text(text):
 
 def prepare_dataset(questions_path, contexts_path=None):
     """
-    Carga y limpia las preguntas. Si se proporciona el path de contextos,
-    los cruza usando el 'context_id'.
+    Carga y limpia las preguntas. Si se proporciona la ruta de contextos,
+    los cruza usando el campo 'context_id'.
     """
     questions = load_json(questions_path)
 

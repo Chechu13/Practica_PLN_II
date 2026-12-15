@@ -338,6 +338,30 @@ def create_retriever(kind: str, index_path: Path, device: torch.device) -> Any:
     if kind == "local":
         from src.retrieval.context_retriever import ContextRetriever
         return ContextRetriever(str(index_path), device=device)
+    if kind == "local_v2":
+        from src.retrieval.v2.context_retriever import ContextRetriever
+        return ContextRetriever(str(index_path), device=device, use_cross_encoder=True)
+    if kind in {
+        "bm25", "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
+        "iterative", "parent_child", "context_compression", "agentic",
+    }:
+        from src.retrieval.advanced_retrievers import (
+            AgenticRetriever, BM25Retriever, ContextualCompressionRetriever,
+            HybridReranker, HybridRRF, HyDERetriever, IterativeRetriever,
+            MultiQueryRetriever, ParentChildRetriever,
+        )
+        retrievers = {
+            "bm25": BM25Retriever,
+            "hybrid_rrf": HybridRRF,
+            "hybrid_rerank": HybridReranker,
+            "multi_query": MultiQueryRetriever,
+            "hyde": HyDERetriever,
+            "iterative": IterativeRetriever,
+            "parent_child": ParentChildRetriever,
+            "context_compression": ContextualCompressionRetriever,
+            "agentic": AgenticRetriever,
+        }
+        return retrievers[kind](str(index_path), device=device)
     if kind == "fallback":
         from src.retrieval.v2.fallback_retriever import FallbackRetriever
         return FallbackRetriever(
@@ -631,7 +655,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--method", choices=("lora", "qlora"), default=None)
     parser.add_argument("--prompt-strategy", choices=("zero", "one", "few"), default="zero")
     parser.add_argument("--prompt-family", choices=("controlled", "reasoning"), default="controlled")
-    parser.add_argument("--context-source", choices=("gold", "local", "fallback", "fallback_v3", "none"), default="gold")
+    parser.add_argument("--context-source", choices=(
+            "gold", "local", "local_v2", "fallback", "fallback_v3", "none",
+            "bm25", "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
+            "iterative", "parent_child", "context_compression", "agentic",
+        ), default="gold")
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS)
     parser.add_argument("--contexts", type=Path, default=DEFAULT_CONTEXTS)
     parser.add_argument("--context-index", type=Path, default=DEFAULT_INDEX)
@@ -716,8 +744,16 @@ def main() -> None:
     train_data, test_data = train_test_split(
         dataset, test_size=args.test_size, random_state=args.seed
     )
-    retriever = create_retriever(args.context_source if args.context_source in ("local", "fallback", "fallback_v3") else "none",
-                                 args.context_index, device)
+    retrieval_sources = {
+        "local", "local_v2", "fallback", "fallback_v3", "bm25",
+        "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
+        "iterative", "parent_child", "context_compression", "agentic",
+    }
+    retriever = create_retriever(
+        args.context_source if args.context_source in retrieval_sources else "none",
+        args.context_index,
+        device,
+    )
     train_samples = apply_context_source(
         train_data, args.context_source, retriever
     )

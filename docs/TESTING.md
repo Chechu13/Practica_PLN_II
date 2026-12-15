@@ -1,39 +1,40 @@
-# Testing and code quality
+# Pruebas y calidad de código
 
-The project uses **pytest**. The unit suite is designed to run on CPU without
-downloading Transformer checkpoints, making live web requests, or training
-models. Model loading, search-engine access and filesystem operations are
-mocked where appropriate; small tensor-level tests exercise the PyTorch models.
+El proyecto usa **pytest**. La suite unitaria está diseñada para ejecutarse en
+CPU sin descargar checkpoints de Transformers, realizar búsquedas web reales ni
+entrenar modelos. La carga de modelos, el acceso a buscadores y las operaciones
+de sistema de archivos se simulan cuando corresponde; algunas pruebas pequeñas
+ejercitan los modelos PyTorch con tensores.
 
-## Install development dependencies
+## Instalar dependencias de desarrollo
 
 ```bash
 uv sync --extra test --extra quality
 ```
 
-## Run tests
+## Ejecutar pruebas
 
 ```bash
 uv run pytest
 ```
 
-Run a specific module or subset:
+Para ejecutar un módulo o subconjunto concreto:
 
 ```bash
 uv run pytest tests/test_preprocess.py
 uv run pytest tests/test_fallback_retriever.py -k threshold
 ```
 
-Coverage report:
+Para generar un informe de cobertura:
 
 ```bash
 uv run pytest --cov=src --cov-report=term-missing
 ```
 
-## Static analysis
+## Análisis estático
 
-The static-analysis tools are optional development dependencies. Run them from
-the repository root:
+Las herramientas de análisis estático son dependencias opcionales de desarrollo.
+Ejecútalas desde la raíz del repositorio:
 
 ```bash
 uv run flake8 src tests
@@ -42,27 +43,32 @@ uv run vulture src --min-confidence 80
 uv run mypy src
 ```
 
-The configuration is intentionally conservative at first. Review each finding
-in context rather than suppressing warnings globally: some dynamic patterns
-used by PyTorch and Transformers can be difficult for static analyzers to
-infer. Add narrow, documented exclusions only when a finding is confirmed to
-be a false positive.
+La configuración es deliberadamente conservadora. Revisa cada resultado en su
+contexto en vez de suprimir avisos de forma global: algunos patrones dinámicos
+de PyTorch y Transformers pueden ser difíciles de inferir para los analizadores.
+Añade exclusiones específicas y documentadas solo después de confirmar que un
+resultado es un falso positivo.
 
-## Scope
+## Alcance
 
-The suite covers preprocessing and tokenization, QA metrics, semantic retrieval
-ranking and lexical scoring, hybrid local/web fallback decisions, web snippet
-filtering/ranking/error handling, Transformer tensor shapes and positional
-boundaries, and pure GRPO reward/seed helpers.
+La suite cubre preprocesamiento y tokenización, métricas de QA, ranking de
+retrieval semántico y puntuación léxica, decisiones de fallback local/web,
+filtrado, ranking y errores de fragmentos web, dimensiones y límites
+posicionales de tensores Transformer, y funciones puras de recompensa/semilla
+de GRPO.
 
-Training loops, pretrained checkpoint loading, real search-engine calls, and
-full-corpus embedding generation are integration or hardware-dependent tasks.
-They are intentionally excluded from the default unit test run.
+Los bucles de entrenamiento, la carga de checkpoints preentrenados, las
+búsquedas reales y la generación de embeddings para todo el corpus son tareas de
+integración o dependen del hardware. Se excluyen intencionadamente de la
+ejecución unitaria predeterminada.
 
-## Continuous integration
+## Integración continua
 
-GitHub Actions runs the CPU unit-test suite on pushes and pull requests to
-`master` and `main`. On pushes to `master`, `main` and `feature/**`, GitHub Actions runs the unit tests
-and then executes Flake8, Bandit and Vulture. The static-analysis steps use
-`continue-on-error: true`: findings are reported in the workflow logs but do not
-fail the CI job. The unit-test step remains blocking.
+GitHub Actions ejecuta este job en pushes a `master`, `main`, `feature/**` y
+`parallel/**`, en pull requests dirigidos a `master` o `main`, y mediante
+ejecución manual (`workflow_dispatch`). En cada caso ejecuta las pruebas y,
+después, Flake8, Bandit, Vulture y Mypy.
+
+El paso de pruebas es bloqueante. Los cuatro pasos de análisis estático usan
+`continue-on-error: true`: sus resultados aparecen en los logs, pero un hallazgo
+no hace fallar el job.

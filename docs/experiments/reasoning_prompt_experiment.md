@@ -72,6 +72,9 @@ Los artefactos se guardan en `results/reasoning_prompt_comparison/`:
   estadística ni generalización.
 - El coste, tiempo y memoria pueden variar con el hardware.
 
-No se incluyen puntuaciones hasta ejecutar entrenamiento y evaluación. Nunca
-se deben copiar métricas de experimentos anteriores como si fueran resultados
-de esta comparación.
+Los resultados registrados para prompts de razonamiento con Qwen2.5-1.5B
+(F1: zero 71.88, one 79.49 y few 70.39) pertenecen a una ejecución distinta y
+se resumen en el README y en
+`results/rag_prompt_comparison_6models/summary_metrics.csv`. No corresponden al
+experimento Qwen2.5-7B descrito en este protocolo; sus puntuaciones deben
+publicarse solo después de ejecutar esa evaluación.

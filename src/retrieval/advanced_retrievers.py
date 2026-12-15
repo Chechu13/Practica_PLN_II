@@ -102,14 +102,17 @@ class BM25Index:
 
 
 class _CorpusRetriever:
-    def __init__(self, index_path: str, device: Any = None):
+    def __init__(
+        self, index_path: str, device: Any = None, use_semantic: bool = True
+    ):
         self.index = _load_index(index_path)
         self.ids = self.index["context_ids"]
         self.contexts = self.index["contexts"]
         self.metadata = self.index["metadata"]
         self.bm25 = BM25Index(self.contexts)
-        self.semantic = ContextRetriever(
-            index_path, device=device, use_cross_encoder=False
+        self.semantic = (
+            ContextRetriever(index_path, device=device, use_cross_encoder=False)
+            if use_semantic else None
         )
 
     def _candidate(self, index: int, score: float, **extra: Any) -> dict[str, Any]:
@@ -130,10 +133,15 @@ class _CorpusRetriever:
         ]
 
     def semantic_search(self, query: str, top_k: int = 5) -> list[dict[str, Any]]:
+        if self.semantic is None:
+            raise RuntimeError("La búsqueda semántica no está inicializada.")
         return self.semantic.search(query, top_k=top_k, candidate_k=top_k)
 
 
 class BM25Retriever(_CorpusRetriever):
+    def __init__(self, index_path: str, device: Any = None):
+        super().__init__(index_path, device, use_semantic=False)
+
     def retrieve(self, question: str) -> dict[str, Any]:
         candidates = self.bm25_search(question, 1)
         return _result(candidates[0], "bm25") if candidates else _result({}, "bm25")
@@ -282,7 +290,7 @@ class ParentChildRetriever(_CorpusRetriever):
     """Retrieve sentence-sized children, then return their complete parent doc."""
 
     def __init__(self, index_path: str, device: Any = None):
-        super().__init__(index_path, device)
+        super().__init__(index_path, device, use_semantic=False)
         self.children: list[tuple[int, str]] = []
         for parent_index, document in enumerate(self.contexts):
             sentences = re.split(r"(?<=[.!?])\s+", document)

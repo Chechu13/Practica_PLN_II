@@ -27,13 +27,18 @@ uv run python scripts/training/run_finetuning.py --model qwen35-9b --prompt-stra
 uv run python scripts/training/run_finetuning.py --list-models
 ```
 
-## Sweep de fine-tuning por estrategia de contexto
+## Comparación de estrategias RAG
 
-El script `scripts/training/run_rag_sweep.py` ejecuta por defecto **15 experimentos independientes**. Cada estrategia usa el mismo pipeline, modelo, split, seed, prompt e hiperparámetros; solo cambia la forma de obtener el contexto.
+El script `scripts/training/run_rag_sweep.py` compara por defecto **15 estrategias/controles**. Permite dos modos:
+
+- `--mode base`: evalúa el modelo preentrenado original, sin adaptador LoRA/QLoRA. Es el modo recomendado para comparar el efecto del RAG sin mezclarlo con fine-tuning.
+- `--mode finetune`: entrena un adaptador independiente para cada fuente de contexto. Es el modo anterior y sigue siendo el predeterminado para mantener compatibilidad.
+
+En ambos modos se usa el mismo split reproducible y se guarda un directorio de resultados separado por estrategia. En modo `base`, el modelo se resuelve desde `configs/finetuning_models.json` y los resultados se guardan en `results/agents/rag_sweep/<run-name>/`. En modo `finetune`, los adaptadores y métricas se guardan en las carpetas habituales de fine-tuning.
 
 | Fuente | Estrategia |
 |---|---|
-| `gold` | Control: contexto de referencia del dataset. |
+| `gold` | Control superior: contexto asociado a la pregunta en el dataset. |
 | `local` | Retriever legacy: Bi-Encoder + bonus léxico. |
 | `local_v2` | Retriever v2: Bi-Encoder + bonus léxico + Cross-Encoder. |
 | `fallback` | Fallback local + web v2. |
@@ -49,27 +54,30 @@ El script `scripts/training/run_rag_sweep.py` ejecuta por defecto **15 experimen
 | `context_compression` | Recupera documentos y conserva las oraciones con términos relevantes para la pregunta. |
 | `agentic` | Router heurístico que selecciona BM25, semántica o híbrido según la consulta. |
 
-`gold` y `none` son controles, no retrievers. Los experimentos `multi_query`, `iterative`, `parent_child` y `context_compression` usan transformaciones deterministas para que la comparación sea reproducible y no requiera cargar otro LLM. HyDE construye por defecto un pseudo-documento determinista; para generar el documento hipotético con un modelo causal de Hugging Face, define `RAG_QUERY_GENERATOR_MODEL` con el identificador o ruta local del modelo. Esa generación se ejecuta en CPU para no reservar VRAM durante el fine-tuning. `agentic` es un router basado en reglas, no un agente LLM autónomo.
+`gold` y `none` son controles, no retrievers. Los experimentos `multi_query`, `iterative`, `parent_child` y `context_compression` usan transformaciones deterministas para que la comparación sea reproducible y no requiera cargar otro LLM. HyDE construye por defecto un pseudo-documento determinista; para generar el documento hipotético con un modelo causal de Hugging Face, define `RAG_QUERY_GENERATOR_MODEL`. `agentic` es un router basado en reglas, no un agente LLM autónomo.
 
 ### Ejecución
 
 ```powershell
-# Mostrar los 15 comandos sin entrenar
-uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --dry-run
+# Comparar las 15 estrategias con el modelo base (sin fine-tuning)
+uv run python scripts/training/run_rag_sweep.py --mode base --model qwen25-1.5b --device cuda
 
-# Ejecutar todos los experimentos
-uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --epochs 1 --prompt-strategy few
+# Probar primero los comandos sin ejecutar inferencia
+uv run python scripts/training/run_rag_sweep.py --mode base --model qwen25-1.5b --dry-run
 
-# Ejecutar una selección
-uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --sources local_v2 bm25 hybrid_rrf hybrid_rerank
+# Comparar solo algunos métodos con el modelo base
+uv run python scripts/training/run_rag_sweep.py --mode base --model qwen25-1.5b --sources local bm25 hybrid_rrf hybrid_rerank --device cuda
 
-# Permitir sobrescribir resultados anteriores
-uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --overwrite
+# Mantener el experimento de fine-tuning
+uv run python scripts/training/run_rag_sweep.py --mode finetune --model qwen25-1.5b --epochs 1 --prompt-strategy few
+
+# Sobrescribir resultados de un sweep base existente
+uv run python scripts/training/run_rag_sweep.py --mode base --model qwen25-1.5b --overwrite --device cuda
 ```
 
-Cada ejecución usa un nombre independiente con el patrón `<modelo>-rag-<fuente>` y guarda su adaptador y resultados en las carpetas habituales. Los entrenamientos se ejecutan secuencialmente para no mantener varios modelos generativos ocupando VRAM a la vez. Si uno falla, el sweep continúa con los siguientes; `--fail-fast` detiene el proceso en el primer error.
+En modo base se pueden reenviar opciones del evaluador como `--device`, `--max-length`, `--max-new-tokens`, `--prompt-mode`, `--test-size` y `--seed`. En modo fine-tuning se pueden reenviar opciones como `--epochs`, `--prompt-strategy` y `--prompt-family`. No se admite pasar un adaptador en modo base.
 
-La implementación BM25 está incluida en el repositorio y no requiere una dependencia adicional. Los enfoques que usan Cross-Encoder comparten el Bi-Encoder dentro de cada retriever cuando es posible. Los métodos web (`fallback` y `fallback_v3`) dependen del proveedor externo y pueden variar entre ejecuciones.
+**Interpretación:** el modo base mide el rendimiento downstream de cada estrategia RAG con el mismo generador congelado; no es una métrica aislada del retriever. Para medir exclusivamente la recuperación, utiliza además el audit de retrieval (Hit@k, MRR y NDCG). El modo fine-tune mide el rendimiento después de adaptar el generador a cada fuente de contexto.
 
 ## Artefactos
 

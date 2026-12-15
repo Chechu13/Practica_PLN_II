@@ -27,6 +27,41 @@ uv run python scripts/training/run_finetuning.py --model qwen35-9b --prompt-stra
 uv run python scripts/training/run_finetuning.py --list-models
 ```
 
+## Sweep de fine-tuning por estrategia de contexto
+
+Para comparar el efecto del contexto, `scripts/training/run_rag_sweep.py`
+lanza secuencialmente un fine-tuning independiente por cada una de las cinco
+fuentes soportadas por el pipeline: `gold`, `local`, `fallback`,
+`fallback_v3` y `none`. El entrenamiento se delega en
+`run_finetuning.py`; por tanto, se mantienen el mismo modelo, split, seed,
+prompt y parámetros salvo la fuente de contexto.
+
+```powershell
+# Ejecutar los cinco experimentos con los valores por defecto
+uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b
+
+# Un epoch, prompt few-shot y Qwen2.5-7B
+uv run python scripts/training/run_rag_sweep.py --model qwen25-7b --epochs 1 --prompt-strategy few
+
+# Ejecutar solo algunas fuentes
+uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --sources local fallback fallback_v3
+
+# Comprobar los comandos sin lanzar entrenamientos
+uv run python scripts/training/run_rag_sweep.py --model qwen25-1.5b --dry-run
+```
+
+Cada ejecución usa un nombre independiente con el patrón
+`<modelo>-rag-<fuente>` y guarda su adaptador y resultados en las carpetas
+habituales. Los entrenamientos se ejecutan uno detrás de otro para no mantener
+varios modelos ocupando VRAM simultáneamente. Si uno falla, el sweep continúa
+con los siguientes; `--fail-fast` cambia ese comportamiento y detiene el
+proceso en el primer error. Los argumentos adicionales se reenvían al pipeline
+normal, excepto `--context-source` y `--run-name`, que controla el sweep.
+
+Nota: `gold` y `none` son controles de contexto (contexto de referencia y sin
+contexto), no retrievers RAG propiamente dichos. Se incluyen para comparar los
+retrievers contra referencias útiles.
+
 ## Contexto
 
 - `gold`: contexto asociado originalmente a cada pregunta en el dataset. Es el

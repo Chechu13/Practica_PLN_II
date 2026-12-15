@@ -289,12 +289,12 @@ class ParentChildRetriever(_CorpusRetriever):
             for sentence in sentences:
                 if len(_tokens(sentence)) >= 4:
                     self.children.append((parent_index, sentence))
+        self.child_index = BM25Index([sentence for _, sentence in self.children])
 
     def retrieve(self, question: str) -> dict[str, Any]:
         if not self.children:
             return _result({}, "parent_child")
-        child_index = BM25Index([sentence for _, sentence in self.children])
-        ranked = child_index.search(question, 1)
+        ranked = self.child_index.search(question, 1)
         if not ranked or ranked[0][1] <= 0:
             return _result({}, "parent_child")
         child_position, score = ranked[0]

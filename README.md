@@ -302,3 +302,14 @@ una heurística diagnóstica: no reconoce necesariamente alias o paráfrasis. Lo
 resultados web no tienen etiquetas Gold equivalentes y deben revisarse por separado.
 v3 comparte el recuperador local de v2, por lo que sus métricas de ranking local
 deben coincidir; su diferencia principal está en la política de aceptación y fallback.
+
+
+## Arquitectura single-agent
+
+Se incorpora un primer baseline agentic para QA factual: un único agente recibe la pregunta, consulta el retriever configurado una vez y genera la respuesta mediante una única llamada al LLM. El retriever es una herramienta convencional, no un segundo agente. No hay delegación, comunicación entre agentes ni bucle de crítica.
+
+- Implementación: `src/agents/single_agent.py`.
+- Diseño y protocolo experimental: `docs/agents/single-agent.md`.
+- Tests: `tests/test_single_agent.py`.
+
+El agente no carga ni entrena modelos: recibe un backend de generación y un retriever por inyección de dependencias. Así podremos comparar agente único y multiagente manteniendo fijo el modelo, prompt, retrieval y conjunto de evaluación.

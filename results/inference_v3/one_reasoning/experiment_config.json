@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "models/prompt_training_reasoning/qwen25_1.5b_lora_one_reasoning",
+  "questions": "C:\\Users\\chech\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts": "C:\\Users\\chech\\Practica_PLN_II\\data\\contexts.json",
+  "context_mode": "retrieved",
+  "context_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "prompt": "results\\prompt_training_reasoning\\one_reasoning\\training_prompt.txt",
+  "test_size": 0.2,
+  "seed": 42,
+  "test_examples": 70,
+  "max_length": 512,
+  "max_new_tokens": 96,
+  "device": "cuda"
+}

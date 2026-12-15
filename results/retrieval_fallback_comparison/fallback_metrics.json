@@ -1,0 +1,35 @@
+[
+  {
+    "version": "v1",
+    "total": 70,
+    "coverage": 0.7,
+    "answerable_accept_rate": 0.7833,
+    "unanswerable_abstention_rate": 0.8,
+    "accepted_precision_proxy": 0.9592,
+    "local_rate": 0.4714,
+    "web_rate": 0.2286,
+    "abstention_rate": 0.3
+  },
+  {
+    "version": "v2",
+    "total": 70,
+    "coverage": 0.6429,
+    "answerable_accept_rate": 0.7333,
+    "unanswerable_abstention_rate": 0.9,
+    "accepted_precision_proxy": 0.9778,
+    "local_rate": 0.4714,
+    "web_rate": 0.1714,
+    "abstention_rate": 0.3571
+  },
+  {
+    "version": "v3",
+    "total": 70,
+    "coverage": 0.8857,
+    "answerable_accept_rate": 0.9833,
+    "unanswerable_abstention_rate": 0.7,
+    "accepted_precision_proxy": 0.9516,
+    "local_rate": 0.6429,
+    "web_rate": 0.2429,
+    "abstention_rate": 0.1143
+  }
+]

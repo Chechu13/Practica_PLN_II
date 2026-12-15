@@ -1,0 +1,4 @@
+version,total,coverage,answerable_accept_rate,unanswerable_abstention_rate,false_accept_rate,accepted_precision_proxy,gold_context_match_rate,gold_context_labeled,answer_string_match_rate,answer_string_checks,local_rate,web_rate,abstention_rate,mean_local_retrieval_seconds,mean_fallback_seconds
+v1,70,0.7,0.7667,0.7,0.3,0.9388,0.5294,51,0.7174,46,0.4714,0.2286,0.3,0.251972,2.971569
+v2,70,0.7,0.7833,0.8,0.2,0.9592,0.5882,51,0.8298,47,0.4714,0.2286,0.3,0.254675,3.026975
+v3,70,0.9143,1.0,0.6,0.4,0.9375,0.7647,51,0.85,60,0.6286,0.2857,0.0857,0.250609,2.226465

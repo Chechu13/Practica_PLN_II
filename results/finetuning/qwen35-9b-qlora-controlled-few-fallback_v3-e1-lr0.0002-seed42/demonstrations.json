@@ -1,0 +1,22 @@
+[
+  {
+    "question": "When did data collection for the Oakland Growth Study end?",
+    "context": "Source: A Progress Report on Growth Studies at the University of ...\nThe earlier group, members of the Oakland Growth Study, provided age-trend data through tests given at regular intervals over a seven-year period from 1932 to 1938.\n\nSource: Intergenerational Studies, 1932-1982 - Harvard Dataverse ...\nIt included three adult waves of the Oakland Growth Study (N=22) and the Berkeley Guidance Study (N=22), and two adult waves of the Berkeley Growth Study (N=61). The IGS also collected data from participants' spouses and children. Data collection occurred during 1958-1959, 1965, 1969-1971, and 1982.",
+    "answer": "1981"
+  },
+  {
+    "question": "What was the name of the King of Normandy with whom Victoria and Albert stayed in 1843 and 1845?",
+    "context": "Internationally, Victoria took a keen interest in the improvement of relations between France and Britain. She made and hosted several visits between the British royal family and the House of Orleans, who were related by marriage through the Coburgs. In 1843 and 1845, she and Albert stayed with King Louis Philippe I at château d'Eu in Normandy; she was the first British or English monarch to visit a French one since the meeting of Henry VIII of England and Francis I of France on the Field of the Cloth of Gold in 1520. When Louis Philippe made a reciprocal trip in 1844, he became the first French king to visit a British sovereign. Louis Philippe was deposed in the revolutions of 1848, and fled to exile in England. At the height of a revolutionary scare in the United Kingdom in April 1848, Victoria and her family left London for the greater safety of Osborne House, a private estate on the Isle of Wight that they had purchased in 1845 and redeveloped. Demonstrations by Chartists and Irish nationalists failed to attract widespread support, and the scare died down without any major disturbances. Victoria's first visit to Ireland in 1849 was a public relations success, but it had no lasting impact or effect on the growth of Irish nationalism.",
+    "answer": "King Louis Philippe I"
+  },
+  {
+    "question": "What is based at Yeovilton?",
+    "context": "Source: Yeovilton - Wikipedia\nYeovilton / ˈjoʊvɪltən / is a village in Somerset, England, 1 mile (1.6 km) east of Ilchester and 5 miles (8.0 km) north of Yeovil. It had a population of 1,226 in the 2011 census, [1] estimated at 1,418 in 2019.\n\nSource: RNAS Yeovilton - Wikipedia\nRoyal Naval Air Station Yeovilton, commonly referred to as RNAS Yeovilton, (IATA: YEO, ICAO: EGDY) (commissioned HMS Heron) is an airbase of the Royal Navy, sited a few miles north of Yeovil, in the English county of Somerset. It is one of two active Fleet Air Arm bases, the other being RNAS Culdrose.",
+    "answer": "The Royal Naval Air Station in Yeovilton, is one of Britain's two active Fleet Air Arm bases and is home to the Royal Navy's Lynx helicopters"
+  },
+  {
+    "question": "Thanks, that's all for now.",
+    "context": "",
+    "answer": ""
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "run_name": "qwen25-1.5b-lora-reasoning-one-gold-e3-lr0.0002-seed42",
+  "model_key": "qwen25-1.5b",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "method": "lora",
+  "prompt_family": "reasoning",
+  "prompt_strategy": "one",
+  "context_source": "gold",
+  "seed": 42,
+  "test_size": 0.2,
+  "max_seq_length": 512,
+  "max_target_tokens": 96,
+  "max_new_tokens": 96,
+  "epochs": 3,
+  "learning_rate": 0.0002,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "device": "cuda",
+  "adapter_dir": "C:\\Users\\chech\\Practica_PLN_II\\models\\finetuning\\qwen25-1.5b-lora-reasoning-one-gold-e3-lr0.0002-seed42",
+  "quantization": "none",
+  "compute_dtype": "bfloat16",
+  "training_history": [
+    {
+      "epoch": 1,
+      "mean_loss": 0.7478186597027537
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 0.2009138001290726
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 0.13357090264746282
+    }
+  ],
+  "training_seconds": 180.1247016999987,
+  "training_context_truncations": 219,
+  "train_examples": 242,
+  "excluded_train_examples": 38
+}

@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from src.evaluate import evaluate_predictions  # noqa: E402
 from src.preprocess.preprocess import prepare_dataset  # noqa: E402
 from src.retrieval.context_retriever import ContextRetriever  # noqa: E402
+from src.retrieval.v3.fallback_retriever import FallbackRetriever
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 DEFAULT_PROMPT = ROOT / "prompts" / "primer.md"
@@ -281,12 +282,26 @@ def main() -> None:
     if not args.prompt.is_file():
         raise FileNotFoundError(f"No existe el prompt: {args.prompt}")
     system_prompt = args.prompt.read_text(encoding="utf-8").strip()
-
+    
+    retriever = (
+        FallbackRetriever(
+            str(args.context_index),
+            device=device,
+            threshold=0.60,
+            margin=0.03,
+            min_score=0.35,
+            )
+        if args.context_mode == "retrieved"
+        else None
+    )
+    
+    """
     retriever = (
         ContextRetriever(str(args.context_index), device=device)
         if args.context_mode == "retrieved"
         else None
     )
+    """
     model, tokenizer = load_model(args.model, args.adapter, device)
     rows = evaluate_model(
         model,

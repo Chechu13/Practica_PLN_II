@@ -1,0 +1,22 @@
+{
+  "model_key": "gemma4_12b",
+  "model_id": "google/gemma-4-12B-it",
+  "status": "error",
+  "config": {
+    "seed": 42,
+    "test_size": 0.2,
+    "epochs": 1,
+    "learning_rate": 0.0002,
+    "max_seq_length": 2048,
+    "max_new_tokens": 96,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "context_source": "fallback_v3",
+    "prompt": "controlled_one_reasoning",
+    "compute_dtype": "torch.bfloat16"
+  },
+  "error": "ValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU or the disk while keeping these modules in 32-bit, you need to set `llm_int8_enable_fp32_cpu_offload=True` and pass a custom `device_map` to `from_pretrained`. Check https://huggingface.co/docs/transformers/main/en/main_classes/quantization#offload-between-cpu-and-gpu for more details. ",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\chech\\AppData\\Local\\Temp\\ipykernel_124892\\970624392.py\", line 49, in run_model\n    base_model = AutoModelForMultimodalLM.from_pretrained(\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Users\\chech\\Practica_PLN_II\\.venv\\Lib\\site-packages\\transformers\\models\\auto\\auto_factory.py\", line 471, in from_pretrained\n    return model_class.from_pretrained(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Users\\chech\\Practica_PLN_II\\.venv\\Lib\\site-packages\\transformers\\modeling_utils.py\", line 4465, in from_pretrained\n    device_map = _get_device_map(model, device_map, max_memory, hf_quantizer)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Users\\chech\\Practica_PLN_II\\.venv\\Lib\\site-packages\\transformers\\integrations\\accelerate.py\", line 376, in _get_device_map\n    hf_quantizer.validate_environment(device_map=device_map)\n  File \"c:\\Users\\chech\\Practica_PLN_II\\.venv\\Lib\\site-packages\\transformers\\quantizers\\quantizer_bnb_4bit.py\", line 74, in validate_environment\n    raise ValueError(\nValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU or the disk while keeping these modules in 32-bit, you need to set `llm_int8_enable_fp32_cpu_offload=True` and pass a custom `device_map` to `from_pretrained`. Check https://huggingface.co/docs/transformers/main/en/main_classes/quantization#offload-between-cpu-and-gpu for more details. \n"
+}

@@ -1,0 +1,632 @@
+[
+  {
+    "question": "Who established the progressive-education movement?",
+    "reference": "John Dewey and Francis Parker",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "By what other term is anti-aircraft warfare known?",
+    "reference": "counter-air defence",
+    "prediction": "Anti-aircraft warfare is also known as air defense.",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which two countries are connected by the Viking Link power cable?",
+    "reference": "Denmark and the United Kingdom",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "In what year did Hudson first present his two-hour daylight-saving theory to the Wellington Philosophical Society?",
+    "reference": "1895",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What reward did the Great Internet Mersenne Prime Search offer for discovering a prime number with at least ten million digits?",
+    "reference": "US$100,000",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which authors contributed to shaping the post-punk movement?",
+    "reference": "William S. Burroughs and J.G. Ballard",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which scientist received the 2022 Nobel Prize in Physiology or Medicine?",
+    "reference": "Svante Pääbo",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which HBO series about House Targaryen is a prequel to Game of Thrones?",
+    "reference": "House of the Dragon",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Who designed the Manuscript Society building?",
+    "reference": "King Lui-Wu",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What was Callimachus' catalog at the Library of Alexandria called?",
+    "reference": "Pinakes",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What is Alaska's ferry network called?",
+    "reference": "the Alaska Marine Highway",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What name was Pope Saint John XXIII given at birth?",
+    "reference": "Angelo Giuseppe Roncalli",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "When did the Meymandi Theater first open?",
+    "reference": "2008",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What is in my left pocket right now?",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "From which century do the earliest dissertations on clothing date?",
+    "reference": "19th",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "By what other designation is 25 October known, keeping the Battle of Agincourt dated 25 October 1415?",
+    "reference": "Saint Crispin's Day",
+    "prediction": "ABSTAIN",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Who constructed a plant at Clover Field?",
+    "reference": "Donald Wills Douglas, Sr",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What drug is sold under the brand name Wegovy?",
+    "reference": "Semaglutide",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "42.",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which renowned theatre can be found in Georgs Palace?",
+    "reference": "GOP Variety theatre",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "How many Nobel Prize winners have had an affiliation with Washington University?",
+    "reference": "Twenty-five",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which city is home to the Merdeka 118 skyscraper?",
+    "reference": "Kuala Lumpur",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Who constructed the temple at Göbekli Tepe?",
+    "reference": "nomadic hunter-gatherer tribes",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What was the location of the BBC's second studio?",
+    "reference": "16 Portland Place, London",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What term does the Internet Archive use to characterize the Wayback Machine?",
+    "reference": "three dimensional index",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "...",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "When is my birthday?",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Whom did Darwin help with research into marine invertebrates?",
+    "reference": "Robert Grant",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "When did development of the ASCII standard get underway?",
+    "reference": "October 6, 1960",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What is the square root of a banana?",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What game won Game of the Year at The Game Awards 2024?",
+    "reference": "Astro Bot",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What system allows composers to specify a musical work's pitches, tempo, meter, and rhythms to performers?",
+    "reference": "Western staff notation",
+    "prediction": "ABSTAIN",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Who characterized the Windows 8 interface as awkward and impractical?",
+    "reference": "Adrian Kingsley-Hughes",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What does the Royal Institute of British Architects recognize with the Stirling Prize?",
+    "reference": "the best new building of the year",
+    "prediction": "The Royal Institute of British Architects recognizes buildings with the Stirling Prize.",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Where",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Fine by me.",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "In which state did Kanye, Shakira, and Rage Against the Machine refuse to perform because of a new law targeting illegal aliens?",
+    "reference": "Arizona",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "How was a Vestal punished for losing her chastity?",
+    "reference": "buried alive",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "When did the earliest whole-genome duplication event take place?",
+    "reference": "319 million years ago",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which word was named Cambridge Dictionary's Word of the Year for 2024?",
+    "reference": "Manifest",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which shoes am I wearing?",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Who initiated analytic philosophy's discussion of the problem concerning time's passage?",
+    "reference": "J. M. E. McTaggart",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which newspaper bought Wordle in 2022?",
+    "reference": "The New York Times",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What is the airtight glass enclosure of an incandescent bulb called?",
+    "reference": "the envelope",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What caused damage to Westminster Abbey on 15 November 1940?",
+    "reference": "the Blitz",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Who made up the senate that counseled consuls in the Roman government?",
+    "reference": "appointed magistrates",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What PC magazine said that the iPod had \"altered the landscape for portable audio players\"?",
+    "reference": "PC World",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which Spanish lagoon was granted legal personhood in 2022?",
+    "reference": "Mar Menor",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "When was Planck awarded the Nobel Prize in Physics for discovering energy quanta?",
+    "reference": "1918",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Approximately how many people may have inhabited the Amazon region in AD 1500?",
+    "reference": "5 million",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which two applications of zinc ore are described in the Rasaratna Samuccaya?",
+    "reference": "metal extraction and another used for medicinal purposes",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Is that the one you meant?",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "At what age were British Gas plc employees required to retire?",
+    "reference": "women retire at age 60 and men at 65",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "How fast may vehicles travel on the Sui-Yu Expressway?",
+    "reference": "80 km/h (50 mph)",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "No.",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Hello.",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which designer was behind the westernized character designs in Digimon?",
+    "reference": "Kenji Watanabe",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Actually, never mind.",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "?",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which classic title was initially available through Xbox Live Arcade?",
+    "reference": "Ms. Pac-Man",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Undo that.",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "How many books are on the shelf behind me?",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which Mexican city did US forces occupy during the Revolution?",
+    "reference": "Veracruz",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What online learning platform was acquired by 2U in 2021?",
+    "reference": "edX",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which toy inspired the 2023 film directed by Greta Gerwig?",
+    "reference": "Barbie",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Exposure to therapy dogs reduced what in children with ADHD?",
+    "reference": "antisocial and violent behavior",
+    "prediction": "ABSTAIN",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "wq wq wq",
+    "reference": "",
+    "prediction": "",
+    "has_answer": false,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "What is the name of the nuclear fusion facility inaugurated in Japan in 2023?",
+    "reference": "JT-60SA",
+    "prediction": "",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "Which form of materialism characterized Marxist philosophy?",
+    "reference": "dialectical materialism",
+    "prediction": "Abstain",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  },
+  {
+    "question": "On which two concepts does the Neo-Eriksonian identity-status paradigm center?",
+    "reference": "exploration and commitment",
+    "prediction": "ABSTAIN",
+    "has_answer": true,
+    "context_mode": "none",
+    "retrieved_context_id": null,
+    "retrieval_score": null
+  }
+]

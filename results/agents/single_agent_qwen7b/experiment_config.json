@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "adapter": null,
+  "questions": "C:\\Users\\chech\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts": "C:\\Users\\chech\\Practica_PLN_II\\data\\contexts.json",
+  "context_mode": "retrieved",
+  "context_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "prompt": "C:\\Users\\chech\\Practica_PLN_II\\prompts\\primer.md",
+  "test_size": 0.2,
+  "seed": 42,
+  "max_length": 512,
+  "max_new_tokens": 96,
+  "device": "cuda",
+  "output_dir": "results\\agents\\single_agent_qwen7b",
+  "test_examples": 70
+}

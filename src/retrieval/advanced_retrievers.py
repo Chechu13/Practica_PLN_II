@@ -217,7 +217,11 @@ class MultiQueryRetriever(_QueryTransformRetriever):
                     fused[key] = {**candidate, "score": 0.0}
                 fused[key]["score"] += 1.0 / (60 + rank)
         ranked = sorted(fused.values(), key=lambda item: item["score"], reverse=True)
-        return _result(ranked[0], "multi_query", query_variants=self._variants(question)) if ranked else _result({}, "multi_query")
+        if not ranked:
+            return _result({}, "multi_query")
+        return _result(
+            ranked[0], "multi_query", query_variants=self._variants(question)
+        )
 
 
 class HyDERetriever(_QueryTransformRetriever):
@@ -343,11 +347,10 @@ class AgenticRetriever(_CorpusRetriever):
     def retrieve(self, question: str) -> dict[str, Any]:
         terms = _tokens(question)
         has_identifier = any(any(char.isdigit() for char in term) for term in terms)
-        lexical_density = len(set(terms)) / max(1, len(terms))
         if has_identifier or len(terms) <= 4:
             candidates = self.bm25_search(question, 1)
             route = "bm25"
-        elif lexical_density > 0.85:
+        elif len(terms) >= 12:
             lexical = self.bm25_search(question, 5)
             dense = self.semantic_search(question, 5)
             fused: dict[str, dict[str, Any]] = {}
@@ -364,4 +367,6 @@ class AgenticRetriever(_CorpusRetriever):
         else:
             candidates = self.semantic_search(question, 1)
             route = "semantic"
-        return _result(candidates[0], "agentic", selected_route=route) if candidates else _result({}, "agentic", selected_route=route)
+        if not candidates:
+            return _result({}, "agentic", selected_route=route)
+        return _result(candidates[0], "agentic", selected_route=route)

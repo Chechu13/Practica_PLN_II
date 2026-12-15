@@ -16,7 +16,7 @@ TRAIN_SCRIPT = ROOT / "scripts" / "training" / "run_finetuning.py"
 
 # These are the five context modes currently supported by src.training.finetuning.
 DEFAULT_SOURCES = ("gold", "local", "fallback", "fallback_v3", "none")
-OVERRIDDEN_OPTIONS = {
+CONTROLLED_OPTIONS = {
     "--context-source",
     "--run-name",
     "--overwrite",
@@ -49,6 +49,11 @@ def parse_args() -> argparse.Namespace:
         help="Prefijo de los nombres de experimento y adaptador.",
     )
     parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Permite reemplazar los resultados existentes de este sweep.",
+    )
+    parser.add_argument(
         "--fail-fast",
         action="store_true",
         help="Detiene el sweep en el primer entrenamiento fallido.",
@@ -62,7 +67,7 @@ def parse_args() -> argparse.Namespace:
 
     forbidden = [
         token for token in extra_args
-        if token.split("=", 1)[0] in OVERRIDDEN_OPTIONS
+        if token.split("=", 1)[0] in CONTROLLED_OPTIONS
     ]
     if forbidden:
         parser.error(
@@ -85,6 +90,8 @@ def main() -> int:
         raise ValueError("--run-prefix debe ser un nombre simple, sin rutas.")
 
     failures: list[tuple[str, int]] = []
+    completed_sources: list[str] = []
+    attempted = 0
     total = len(args.sources)
 
     for index, source in enumerate(args.sources, start=1):
@@ -100,6 +107,8 @@ def main() -> int:
             run_name,
             *args.extra_args,
         ]
+        if args.overwrite:
+            command.append("--overwrite")
 
         print(
             f"\n{'=' * 72}\n"
@@ -108,12 +117,17 @@ def main() -> int:
             f"{'=' * 72}",
             flush=True,
         )
-        print("Comando:", " ".join(f'"{part}"' if " " in part else part
-                                   for part in command), flush=True)
+        print(
+            "Comando:",
+            " ".join(f'"{part}"' if " " in part else part
+                     for part in command),
+            flush=True,
+        )
 
         if args.dry_run:
             continue
 
+        attempted += 1
         completed = subprocess.run(command, cwd=ROOT, check=False)
         if completed.returncode != 0:
             failures.append((source, completed.returncode))
@@ -124,6 +138,7 @@ def main() -> int:
             if args.fail_fast:
                 break
         else:
+            completed_sources.append(source)
             print(f"OK: {source} completado.", flush=True)
 
     if args.dry_run:
@@ -131,7 +146,8 @@ def main() -> int:
         return 0
 
     print("\nResumen del sweep")
-    print(f"Completados: {total - len(failures)}")
+    print(f"Intentados: {attempted}/{total}")
+    print(f"Completados: {len(completed_sources)}")
     print(f"Fallidos: {len(failures)}")
     for source, return_code in failures:
         print(f"  - {source}: código {return_code}")

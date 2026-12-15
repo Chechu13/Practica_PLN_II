@@ -95,3 +95,29 @@ El prompt de sistema y la pregunta se preservan durante la tokenización. Cuando
 la entrada supera el presupuesto, solo se recorta el contexto. La misma función
 se usa en entrenamiento y evaluación. Los artefactos existentes no se sobrescriben
 salvo que se pase `--overwrite`.
+
+
+### CSV comparativo de resultados
+
+Al terminar un sweep, `run_rag_sweep.py` recopila automáticamente todos los
+`metrics.json` encontrados bajo `results/agents/rag_sweep/` y genera
+`comparison.csv`. Incluye una fila por experimento, metadatos de configuración
+y métricas globales, de preguntas respondibles y no respondibles (EM, F1, BLEU
+y ROUGE).
+
+También se puede regenerar el CSV a partir de resultados ya existentes, sin
+cargar modelos ni ejecutar inferencias:
+
+```powershell
+uv run python scripts/training/run_rag_sweep.py --aggregate-only
+```
+
+Para indicar otra carpeta o una ruta de salida:
+
+```powershell
+uv run python scripts/training/run_rag_sweep.py --aggregate-only --results-dir results/agents/rag_sweep --csv-output results/agents/rag_sweep/comparison.csv
+```
+
+Los resultados sin `metrics.json` no se incluyen; los ficheros JSON inválidos
+se notifican como omitidos. El CSV se escribe en UTF-8 con BOM para facilitar
+su apertura en Excel.

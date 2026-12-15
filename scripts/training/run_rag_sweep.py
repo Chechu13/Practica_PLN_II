@@ -39,12 +39,18 @@ def parse_args() -> argparse.Namespace:
             "Compara estrategias RAG usando el modelo base o fine-tuning."
         ),
         epilog=(
-            "Argumentos adicionales del runner: finetune acepta --epochs 1 --prompt-strategy few; "
+            "Argumentos adicionales: finetune acepta --epochs 1 --prompt-strategy few; "
             "base acepta --device cuda --max-new-tokens 96 --prompt-mode zero-shot."
         ),
     )
-    parser.add_argument("--model", default="qwen25-1.5b", help="Alias definido en configs/finetuning_models.json.")
-    parser.add_argument("--mode", choices=("finetune", "base"), default="finetune", help="Entrenar un adaptador o evaluar el modelo base sin adaptador.")
+    parser.add_argument(
+        "--model", default="qwen25-1.5b",
+        help="Alias definido en configs/finetuning_models.json.",
+    )
+    parser.add_argument(
+        "--mode", choices=("finetune", "base"), default="finetune",
+        help="Entrenar un adaptador o evaluar el modelo base sin adaptador.",
+    )
     parser.add_argument(
         "--sources",
         nargs="+",
@@ -65,12 +71,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--fail-fast",
         action="store_true",
-        help="Detiene el sweep en el primer entrenamiento fallido.",
+        help="Detiene el sweep en el primer experimento fallido.",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Muestra los comandos sin ejecutar ningún entrenamiento.",
+        help="Muestra los comandos sin ejecutar inferencia ni entrenamiento.",
     )
     args, extra_args = parser.parse_known_args()
 
@@ -138,7 +144,8 @@ def main() -> int:
             if output_dir.exists() and not args.dry_run:
                 if not args.overwrite:
                     raise FileExistsError(
-                        f"Ya existen resultados para {run_name}. Usa --overwrite o cambia --run-prefix."
+                        "Ya existen resultados para " + run_name
+                        + ". Usa --overwrite o cambia --run-prefix."
                     )
                 shutil.rmtree(output_dir)
 
@@ -174,7 +181,7 @@ def main() -> int:
             print(f"OK: {source} completado.", flush=True)
 
     if args.dry_run:
-        print("\nDry run completado: no se ha entrenado ningún modelo.")
+        print("\nDry run completado: no se ha ejecutado ningún experimento.")
         return 0
 
     print(f"Modo: {args.mode}")

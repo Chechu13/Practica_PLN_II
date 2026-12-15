@@ -16,7 +16,6 @@ TRAIN_SCRIPT = ROOT / "scripts" / "training" / "run_finetuning.py"
 BASE_SCRIPT = ROOT / "scripts" / "agents" / "run_single_agent.py"
 MODEL_REGISTRY = ROOT / "configs" / "finetuning_models.json"
 DEFAULT_RESULTS_DIR = ROOT / "results" / "agents" / "rag_sweep"
-DEFAULT_CSV = DEFAULT_RESULTS_DIR / "comparison.csv"
 
 DEFAULT_SOURCES = (
     "gold", "local", "local_v2", "fallback", "fallback_v3", "none",
@@ -87,12 +86,11 @@ def _metric_fields(metrics: dict[str, Any], section: str) -> dict[str, Any]:
     values = metrics.get(section, {})
     if not isinstance(values, dict):
         values = {}
-    prefix = section + "_"
-    fields: dict[str, Any] = {}
-    for key in ("exact_match", "f1_score", "bleu_score", "rouge_score",
-                "total_evaluated"):
-        fields[prefix + key] = values.get(key, "")
-    return fields
+    return {
+        f"{section}_{key}": values.get(key, "")
+        for key in ("exact_match", "f1_score", "bleu_score", "rouge_score",
+                    "total_evaluated")
+    }
 
 
 def aggregate_results(results_dir: Path, csv_output: Path) -> int:
@@ -115,8 +113,6 @@ def aggregate_results(results_dir: Path, csv_output: Path) -> int:
     skipped: list[str] = []
 
     for metrics_path in sorted(results_dir.rglob("metrics.json")):
-        if metrics_path.resolve() == csv_output.resolve():
-            continue
         experiment_dir = metrics_path.parent
         config_path = experiment_dir / "experiment_config.json"
         try:
@@ -150,7 +146,7 @@ def aggregate_results(results_dir: Path, csv_output: Path) -> int:
         writer.writeheader()
         writer.writerows(rows)
 
-    print(f"CSV comparativo: {csv_output}")
+    print(f"CSV comparativo: {csv_output.resolve()}")
     print(f"Experimentos incluidos: {len(rows)}")
     if skipped:
         print(f"Resultados omitidos: {len(skipped)}")
@@ -248,8 +244,9 @@ def main() -> int:
     for source, return_code in failures:
         print(f"  - {source}: código {return_code}")
 
-    # Consolidate all available runs in the results directory, including
-    # experiments from previous sweeps that were not part of this invocation.
     aggregate_results(args.results_dir, csv_output)
     return 1 if failures else 0
 
+
+if __name__ == "__main__":
+    raise SystemExit(main())

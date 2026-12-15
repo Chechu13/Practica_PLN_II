@@ -10,6 +10,7 @@ used so experiments remain reproducible and do not load a second LLM in VRAM.
 """
 from __future__ import annotations
 
+import math
 import os
 import re
 from collections import Counter
@@ -80,9 +81,7 @@ class BM25Index:
             df = self.document_frequency.get(term, 0)
             if not df:
                 continue
-            idf = max(0.0, torch.log(torch.tensor(
-                1.0 + (n_docs - df + 0.5) / (df + 0.5)
-            )).item())
+            idf = math.log(1.0 + (n_docs - df + 0.5) / (df + 0.5))
             for index, counts in enumerate(self.term_counts):
                 frequency = counts.get(term, 0)
                 if not frequency:
@@ -171,7 +170,8 @@ class HybridReranker(HybridRRF):
         super().__init__(index_path, device)
         self.candidate_k = candidate_k
         self.reranker = ContextRetriever(
-            index_path, device=device, use_cross_encoder=True
+            index_path, device=device, embedder=self.semantic.embedder,
+            use_cross_encoder=True
         )
 
     def retrieve(self, question: str) -> dict[str, Any]:
@@ -331,7 +331,6 @@ class AgenticRetriever(_CorpusRetriever):
 
     def __init__(self, index_path: str, device: Any = None):
         super().__init__(index_path, device)
-        self.hybrid = HybridRRF(index_path, device)
 
     def retrieve(self, question: str) -> dict[str, Any]:
         terms = _tokens(question)
@@ -341,7 +340,18 @@ class AgenticRetriever(_CorpusRetriever):
             candidates = self.bm25_search(question, 1)
             route = "bm25"
         elif lexical_density > 0.85:
-            candidates = self.hybrid.search(question, 1)
+            lexical = self.bm25_search(question, 5)
+            dense = self.semantic_search(question, 5)
+            fused: dict[str, dict[str, Any]] = {}
+            for ranking in (lexical, dense):
+                for rank, candidate in enumerate(ranking, start=1):
+                    key = str(candidate["context_id"])
+                    if key not in fused:
+                        fused[key] = {**candidate, "score": 0.0}
+                    fused[key]["score"] += 1.0 / (60 + rank)
+            candidates = sorted(
+                fused.values(), key=lambda item: item["score"], reverse=True
+            )[:1]
             route = "hybrid"
         else:
             candidates = self.semantic_search(question, 1)

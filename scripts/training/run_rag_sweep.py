@@ -23,6 +23,10 @@ DEFAULT_SOURCES = (
 )
 CONTROLLED_OPTIONS = {
     "--context-source",
+    "--context-mode",
+    "--retriever",
+    "--output-dir",
+    "--adapter",
     "--run-name",
     "--overwrite",
     "--list-models",
@@ -32,8 +36,7 @@ CONTROLLED_OPTIONS = {
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Lanza entrenamientos independientes del mismo modelo, uno por "
-            "cada estrategia de contexto/RAG."
+            "Compara estrategias RAG usando el modelo base o fine-tuning."
         ),
         epilog=(
             "Argumentos adicionales del runner: finetune acepta --epochs 1 --prompt-strategy few; "
@@ -47,7 +50,7 @@ def parse_args() -> argparse.Namespace:
         nargs="+",
         choices=DEFAULT_SOURCES,
         default=list(DEFAULT_SOURCES),
-        help="Estrategias que se entrenarán. Por defecto, todas las disponibles.",
+        help="Estrategias que se evaluarán. Por defecto, todas las disponibles.",
     )
     parser.add_argument(
         "--run-prefix",

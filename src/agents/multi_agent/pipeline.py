@@ -136,8 +136,8 @@ class ExtractorAgent(Agent):
         question = state["question"]
         plan = state.get("plan", {})
         pending = list(state.get("subtasks", [])) or [question]
-        evidence: list[dict[str, Any]] = []
-        seen: set[str] = set()
+        evidence: list[dict[str, Any]] = list(state.get("evidence", []))
+        seen: set[str] = {str(item.get("context_id") or item.get("context")) for item in evidence}
         decisions: list[dict[str, Any]] = []
 
         for task in pending:
@@ -292,6 +292,7 @@ class MultiAgentPipeline:
         graph.add_node("extractor", self.extractor.run)
         graph.add_node("synthesizer", self.synthesizer.run)
         graph.add_node("validator", self.validator.run)
+        graph.add_node("prepare_retry", self._prepare_retry)
         graph.add_edge(START, "planner")
         graph.add_edge("planner", "step_definer")
         graph.add_edge("step_definer", "extractor")
@@ -300,8 +301,9 @@ class MultiAgentPipeline:
         graph.add_conditional_edges(
             "validator",
             self._after_validation,
-            {"retry": "extractor", "finish": END},
+            {"retry": "prepare_retry", "finish": END},
         )
+        graph.add_edge("prepare_retry", "extractor")
         return graph.compile()
 
     def _after_validation(self, state: QAState) -> str:
@@ -332,8 +334,6 @@ class MultiAgentPipeline:
             "trace": [],
             "evidence": [],
         }
-        # The retry edge first returns to the extractor. Update its input with
-        # follow-up queries and increment the bounded retry counter.
         state = self.graph.invoke(initial)
         validation = state.get("validation", {})
         answer = state.get("draft_answer", "") if validation.get("supported") else ""

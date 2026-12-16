@@ -1,8 +1,8 @@
 """Five role-specialized agents coordinated with LangGraph.
 
 Each role owns its prompt, decision policy and bounded execution loop. The
-Extractor is an agent: it decides retrieval queries, invokes fallback_v3,
-judges evidence coverage and can reformulate a query.
+Extractor invokes fallback_v3 but only retains evidence relevant to the
+current subtask; an empty retrieval can never be considered sufficient.
 """
 from __future__ import annotations
 
@@ -69,21 +69,32 @@ class PlannerAgent(Agent):
 
     def run(self, state: QAState) -> dict[str, Any]:
         prompt = (
-            "You are the Planner agent. Analyze the question, identify the goal, "
-            "the facts needed and dependencies. Decide whether multiple aspects "
-            "must be investigated. Do not answer. Return JSON with keys goal, "
-            "information_needs (array), strategy, needs_multiple_steps (boolean)."
+            "You are the Planner agent. Identify exactly what information is "
+            "needed to answer the question. Prefer one direct information need "
+            "for a simple factual question. Set needs_multiple_steps=true only "
+            "when the question requires two or more independent facts or "
+            "dependent research steps. Do not invent subquestions and do not "
+            "answer. Return JSON with keys goal, information_needs (array), "
+            "strategy, needs_multiple_steps (boolean)."
         )
         raw = self.ask(prompt, state["question"])
         plan = _json_object(raw) or {
-            "goal": raw,
+            "goal": state["question"],
             "information_needs": [state["question"]],
-            "strategy": "Search for directly relevant evidence.",
+            "strategy": "Retrieve evidence directly relevant to the question.",
             "needs_multiple_steps": False,
         }
         needs = plan.get("information_needs")
         if not isinstance(needs, list) or not needs:
             plan["information_needs"] = [state["question"]]
+        plan["information_needs"] = [
+            item.strip() for item in plan["information_needs"]
+            if isinstance(item, str) and item.strip()
+        ] or [state["question"]]
+        plan["needs_multiple_steps"] = (
+            plan.get("needs_multiple_steps") is True
+            and len(plan["information_needs"]) > 1
+        )
         return {
             "plan": plan,
             "trace": self.record(state, self.role, decision=plan),
@@ -101,10 +112,12 @@ class StepDefinerAgent(Agent):
 
     def run(self, state: QAState) -> dict[str, Any]:
         prompt = (
-            "You are the Step Definer agent. Convert the plan into 1 to "
-            f"{self.max_steps} focused, non-overlapping retrieval questions. "
-            "Use the smallest useful decomposition. Return JSON: "
-            '{"steps": ["query 1", "query 2"]}. Do not answer.'
+            "You are the Step Definer agent. Create the smallest useful set of "
+            "non-overlapping retrieval questions. For a simple question, return "
+            "exactly one step that preserves the requested fact. Split only if "
+            "the plan contains genuinely independent information needs or a "
+            "dependency that must be resolved first. Do not turn one question "
+            "into paraphrases. Return JSON: {\"steps\":[...]}. Do not answer."
         )
         raw = self.ask(
             prompt,
@@ -115,10 +128,16 @@ class StepDefinerAgent(Agent):
         steps = parsed.get("steps", [])
         if not isinstance(steps, list):
             steps = []
-        steps = [x.strip() for x in steps if isinstance(x, str) and x.strip()]
+        steps = [
+            item.strip() for item in steps
+            if isinstance(item, str) and item.strip()
+        ]
+        steps = list(dict.fromkeys(steps))[: self.max_steps]
         if not steps:
             steps = [state["question"]]
-        steps = list(dict.fromkeys(steps))[: self.max_steps]
+        # A simple plan must not be expanded into model-invented subtasks.
+        if state.get("plan", {}).get("needs_multiple_steps") is not True:
+            steps = [state["question"]]
         return {
             "subtasks": steps,
             "trace": self.record(state, self.role, subtasks=steps),
@@ -126,7 +145,7 @@ class StepDefinerAgent(Agent):
 
 
 class ExtractorAgent(Agent):
-    """Autonomously searches, assesses coverage and reformulates retrieval."""
+    """Searches, judges subtask-specific evidence and reformulates queries."""
 
     role = "extractor"
 
@@ -135,25 +154,83 @@ class ExtractorAgent(Agent):
         self.retriever = retriever
         self.max_queries = max_queries
 
+    def _assess_evidence(
+        self, question: str, plan: dict[str, Any], task: str,
+        candidates: list[dict[str, Any]], attempt: int,
+    ) -> dict[str, Any]:
+        # Deterministic guard: the LLM cannot approve an empty evidence set.
+        if not candidates:
+            return {
+                "coverage": "insufficient",
+                "relevant_ids": [],
+                "next_query": "",
+                "reason": "No non-empty passages were retrieved.",
+            }
+        prompt = (
+            "You are the evidence assessment part of the Extractor agent. "
+            "Assess ONLY the current subtask, not the general topic. A passage "
+            "is relevant only if it contains information that directly helps "
+            "answer this exact subtask. Shared names, broad topic overlap, or "
+            "a passage about a different entity/person are not evidence. "
+            "Return relevant_ids containing only passage IDs that directly "
+            "support the requested fact. Set coverage=sufficient only when "
+            "those passages contain the fact needed; otherwise insufficient "
+            "and propose one focused alternative query. Never answer. "
+            "Return one JSON object with coverage, relevant_ids, next_query, reason."
+        )
+        raw = self.ask(
+            prompt,
+            question,
+            json.dumps({
+                "plan": plan,
+                "current_subtask": task,
+                "candidate_passages": [
+                    {"id": item["id"], "context": item["context"][:1800]}
+                    for item in candidates
+                ],
+                "attempt": attempt,
+            }, ensure_ascii=False),
+        )
+        decision = _json_object(raw)
+        valid_ids = {item["id"] for item in candidates}
+        relevant_ids = decision.get("relevant_ids", [])
+        if not isinstance(relevant_ids, list):
+            relevant_ids = []
+        relevant_ids = [
+            item for item in relevant_ids
+            if isinstance(item, str) and item in valid_ids
+        ]
+        # Coverage cannot be sufficient without explicitly identified evidence.
+        if not relevant_ids or decision.get("coverage") != "sufficient":
+            decision["coverage"] = "insufficient"
+        else:
+            decision["coverage"] = "sufficient"
+        decision["relevant_ids"] = relevant_ids
+        return decision
+
     def run(self, state: QAState) -> dict[str, Any]:
         question = state["question"]
         plan = state.get("plan", {})
         pending = list(state.get("subtasks", [])) or [question]
         evidence: list[dict[str, Any]] = list(state.get("evidence", []))
-        seen: set[str] = {str(item.get("context_id") or item.get("context")) for item in evidence}
+        known = {
+            str(item.get("context_id") or item.get("context"))
+            for item in evidence
+        }
         decisions: list[dict[str, Any]] = []
 
         for task in pending:
             query = task
+            task_covered = False
             for attempt in range(self.max_queries):
                 result = self.retriever.retrieve(query) or {}
                 context = str(result.get("context") or "").strip()
                 context_id = str(result.get("context_id") or "")
+                candidates: list[dict[str, Any]] = []
                 key = context_id or context
-                if context and key not in seen:
-                    seen.add(key)
-                    evidence.append({
-                        "id": f"E{len(evidence) + 1}",
+                if context and key not in known:
+                    candidates.append({
+                        "id": f"C{len(evidence) + len(candidates) + 1}",
                         "query": query,
                         "context": context,
                         "context_id": result.get("context_id"),
@@ -161,39 +238,25 @@ class ExtractorAgent(Agent):
                         "score": result.get("score"),
                         "metadata": result.get("metadata", {}),
                     })
-
-                compact = [
-                    {"id": item["id"], "context": item["context"][:1800]}
-                    for item in evidence
-                ]
-                decision_prompt = (
-                    "Role: evidence-retrieval agent. Decide only whether the supplied "
-                    "passages explicitly contain the fact needed for the current subtask. "
-                    "Related names or topic overlap are not enough. If the answer is "
-                    "present, use coverage=sufficient. Otherwise use insufficient and "
-                    "give one different, focused search query. Return exactly one JSON "
-                    "object and no prose: "
-                    '{"coverage":"sufficient|insufficient","next_query":"...","reason":"..."} '
-                    "Use an empty next_query when sufficient. Never answer the question."
+                # Previously accepted evidence is not silently reused for a
+                # different subtask; it is assessed explicitly for this task.
+                task_candidates = candidates
+                decision = self._assess_evidence(
+                    question, plan, task, task_candidates, attempt + 1
                 )
-                raw = self.ask(
-                    decision_prompt,
-                    question,
-                    json.dumps({
-                        "plan": plan,
-                        "current_subtask": task,
-                        "evidence": compact,
-                        "attempt": attempt + 1,
-                    }, ensure_ascii=False),
-                )
-                decision = _json_object(raw)
+                relevant = set(decision.get("relevant_ids", []))
+                for item in task_candidates:
+                    if item["id"] in relevant:
+                        known.add(str(item.get("context_id") or item["context"]))
+                        evidence.append(item)
+                task_covered = decision.get("coverage") == "sufficient"
                 decisions.append({
                     "task": task,
                     "query": query,
                     "attempt": attempt + 1,
-                    "decision": decision or {"raw": raw},
+                    "decision": decision,
                 })
-                if decision.get("coverage") == "sufficient":
+                if task_covered:
                     break
                 next_query = decision.get("next_query")
                 if not isinstance(next_query, str) or not next_query.strip():
@@ -211,86 +274,87 @@ class ExtractorAgent(Agent):
 
 
 class SynthesizerAgent(Agent):
-    """Produces a concise answer and links claims to evidence identifiers."""
+    """Produces a concise answer using only accepted evidence."""
 
     role = "synthesizer"
 
     def run(self, state: QAState) -> dict[str, Any]:
-        extraction_trace = next(
-            (item for item in reversed(state.get("trace", []))
-             if item.get("agent") == "extractor"),
-            {},
-        )
-        query_decisions = extraction_trace.get("queries", [])
-        coverage = [
-            decision.get("decision", {}).get("coverage", "unknown")
-            for decision in query_decisions
-        ]
+        evidence_items = state.get("evidence", [])
         prompt = (
-            "Role: evidence-grounded answer synthesizer. Answer briefly using only "
-            "the supplied evidence. Do not use parametric knowledge. If no passage "
-            "directly supports the requested fact, return exactly <ABSTAIN>. "
-            "Do not infer a fact from a related topic. Output only the answer, "
-            "without reasoning, preamble, or evidence citations."
+            "You are the QA/Synthesizer agent. Answer the exact question briefly "
+            "using only the supplied passages. Every factual detail must be "
+            "supported by those passages. Focus on the requested entity and "
+            "attribute; do not substitute a related person, company, place, or "
+            "concept. Do not add general background or guesses. If the evidence "
+            "does not directly contain the answer, output exactly <ABSTAIN>. "
+            "Output only the answer."
         )
-        evidence = json.dumps({
-            "extractor_coverage": coverage,
-            "evidence": state.get("evidence", []),
-        }, ensure_ascii=False)
-        answer = normalize_answer(self.ask(prompt, state["question"], evidence))
-        if not state.get("evidence"):
+        answer = ""
+        if evidence_items:
+            answer = normalize_answer(self.ask(
+                prompt,
+                state["question"],
+                json.dumps({"evidence": evidence_items}, ensure_ascii=False),
+            ))
+        if answer.strip().casefold() in {"<abstain>", "abstain", "n/a"}:
             answer = ""
         return {
             "draft_answer": answer,
-            "trace": self.record(
-                state, self.role, draft_answer=answer
-            ),
+            "trace": self.record(state, self.role, draft_answer=answer),
         }
 
 
 class ValidatorAgent(Agent):
-    """Checks each factual claim against the evidence and decides next action."""
+    """Checks the answer against concrete evidence and decides next action."""
 
     role = "validator"
 
     def run(self, state: QAState) -> dict[str, Any]:
+        draft = state.get("draft_answer", "").strip()
+        evidence = state.get("evidence", [])
+        if not draft:
+            validation = {
+                "supported": False,
+                "issues": ["No answer was produced."],
+                "follow_up_queries": [],
+            }
+            return {
+                "validation": validation,
+                "trace": self.record(state, self.role, validation=validation),
+            }
+        if not evidence:
+            validation = {
+                "supported": False,
+                "issues": ["There is no evidence to support the answer."],
+                "follow_up_queries": [],
+            }
+            return {
+                "validation": validation,
+                "trace": self.record(state, self.role, validation=validation),
+            }
+
         prompt = (
-            "Role: strict factual validator. Compare the proposed answer with the "
-            "provided passages only. Approve only if every factual part is directly "
-            "entailed by at least one passage. Reject unsupported, contradicted, or "
-            "speculative claims. An empty answer is acceptable when evidence is "
-            "insufficient. Return exactly one valid JSON object, with no markdown, "
-            "reasoning, or text before/after it, using this schema: "
-            '{"supported":true,"issues":[],"follow_up_queries":[]} '
-            "The supported value must be a JSON boolean. Keep arrays short."
+            "You are the Validator agent. Verify the proposed answer against "
+            "the passages. Approve only when every factual claim directly "
+            "follows from at least one supplied passage and refers to the same "
+            "entity and attribute asked about. Topic similarity is not support. "
+            "Reject unsupported, contradicted, ambiguous, or overgeneralized "
+            "claims. If rejected, provide up to two precise follow-up retrieval "
+            "queries that could resolve the issue. Return exactly JSON with "
+            "supported (boolean), issues (array of strings), "
+            "follow_up_queries (array of strings)."
         )
         payload = json.dumps({
-            "draft_answer": state.get("draft_answer", ""),
-            "evidence": state.get("evidence", []),
+            "draft_answer": draft,
+            "evidence": evidence,
         }, ensure_ascii=False)
         raw = self.ask(prompt, state["question"], payload)
         validation = _json_object(raw)
         if validation.get("supported") not in (True, False):
-            repair_prompt = (
-                "Convert the validation decision into exactly one valid JSON object "
-                'with keys "supported" (boolean), "issues" (array of strings), and '
-                '"follow_up_queries" (array of strings). Do not add any prose. '
-                "If the supplied text clearly concludes the answer is supported, "
-                "set supported=true; otherwise false."
-            )
-            repaired = self.ask(
-                repair_prompt,
-                state["question"],
-                json.dumps({"validator_output": raw, "draft_answer":
-                    state.get("draft_answer", "")}, ensure_ascii=False),
-            )
-            validation = _json_object(repaired)
-        if validation.get("supported") not in (True, False):
             validation = {
                 "supported": False,
-                "issues": ["Validator output was not valid JSON after repair."],
+                "issues": ["Validator returned an invalid decision."],
                 "follow_up_queries": [],
-                "raw": raw,
             }
         validation.setdefault("issues", [])
         validation.setdefault("follow_up_queries", [])
@@ -298,11 +362,13 @@ class ValidatorAgent(Agent):
             validation["issues"] = [str(validation["issues"])]
         if not isinstance(validation["follow_up_queries"], list):
             validation["follow_up_queries"] = []
+        validation["follow_up_queries"] = [
+            query.strip() for query in validation["follow_up_queries"]
+            if isinstance(query, str) and query.strip()
+        ][:2]
         return {
             "validation": validation,
-            "trace": self.record(
-                state, self.role, validation=validation
-            ),
+            "trace": self.record(state, self.role, validation=validation),
         }
 
 
@@ -319,9 +385,7 @@ class MultiAgentPipeline:
     ) -> None:
         self.planner = PlannerAgent(llm)
         self.step_definer = StepDefinerAgent(llm, max_steps=max_steps)
-        self.extractor = ExtractorAgent(
-            llm, retriever, max_queries=max_extractor_queries
-        )
+        self.extractor = ExtractorAgent(llm, retriever, max_queries=max_extractor_queries)
         self.synthesizer = SynthesizerAgent(llm)
         self.validator = ValidatorAgent(llm)
         self.max_validation_retries = max_validation_retries
@@ -358,12 +422,15 @@ class MultiAgentPipeline:
         return "finish"
 
     def _prepare_retry(self, state: QAState) -> dict[str, Any]:
-        # Kept explicit in the graph state; retry queries are consumed by the
-        # extractor through appended subtasks on the next pass.
         queries = state.get("validation", {}).get("follow_up_queries", [])
-        queries = [q.strip() for q in queries if isinstance(q, str) and q.strip()]
+        queries = [
+            query.strip() for query in queries
+            if isinstance(query, str) and query.strip()
+        ]
         return {
             "subtasks": queries or [state["question"]],
+            "draft_answer": "",
+            "validation": {},
             "retry_count": state.get("retry_count", 0) + 1,
         }
 

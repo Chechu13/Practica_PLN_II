@@ -38,7 +38,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--test-size", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-length", type=int, default=2048)
-    parser.add_argument("--max-new-tokens", type=int, default=160)
+    parser.add_argument("--max-new-tokens", type=int, default=320)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--max-steps", type=int, default=3)
     parser.add_argument("--max-extractor-queries", type=int, default=2)

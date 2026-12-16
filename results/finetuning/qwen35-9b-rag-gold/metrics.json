@@ -1,0 +1,31 @@
+{
+  "overall": {
+    "exact_match": 80.0,
+    "f1_score": 81.61,
+    "bleu_score": 81.38,
+    "rouge_score": 81.79,
+    "total_evaluated": 70
+  },
+  "answerable": {
+    "exact_match": 74.07,
+    "f1_score": 76.16,
+    "bleu_score": 75.86,
+    "rouge_score": 76.39,
+    "total_evaluated": 54
+  },
+  "unanswerable": {
+    "exact_match": 100.0,
+    "f1_score": 100.0,
+    "bleu_score": 100.0,
+    "rouge_score": 100.0,
+    "total_evaluated": 16
+  },
+  "diagnostics": {
+    "abstention_rate_pct": 37.14,
+    "correct_abstentions": 16,
+    "unanswerable_count": 16,
+    "unanswerable_abstention_rate_pct": 100.0,
+    "mean_generation_seconds": 2.4743,
+    "mean_generated_tokens": 4.01
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "overall": {
+    "exact_match": 40.0,
+    "f1_score": 47.53,
+    "bleu_score": 45.15,
+    "rouge_score": 51.53,
+    "total_evaluated": 70
+  },
+  "answerable": {
+    "exact_match": 50.0,
+    "f1_score": 59.77,
+    "bleu_score": 56.67,
+    "rouge_score": 64.94,
+    "total_evaluated": 54
+  },
+  "unanswerable": {
+    "exact_match": 6.25,
+    "f1_score": 6.25,
+    "bleu_score": 6.25,
+    "rouge_score": 6.25,
+    "total_evaluated": 16
+  }
+}

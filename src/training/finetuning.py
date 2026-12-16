@@ -1,8 +1,7 @@
-"""Ajuste fino supervisado configurable (LoRA/QLoRA) y evaluación automática.
+"""Configurable supervised fine-tuning (LoRA/QLoRA) and automatic evaluation.
 
-El entrenamiento y la inferencia comparten el formateo de las instrucciones y la
-política de truncamiento del contexto, para no truncar silenciosamente las
-instrucciones del sistema ni la pregunta.
+Training and inference share the same prompt renderer and context truncation
+policy so the system message and question are never silently truncated.
 """
 from __future__ import annotations
 
@@ -67,7 +66,7 @@ def save_json(path: Path, payload: Any) -> None:
 
 
 def metric_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Calcula EM/F1/BLEU/ROUGE y diagnósticos de abstención y latencia del proyecto."""
+    """Compute project EM/F1/BLEU/ROUGE plus abstention and latency diagnostics."""
     from src.evaluate import evaluate_predictions
 
     answerable = [row for row in rows if row["has_answer"]]
@@ -126,7 +125,7 @@ def encode_prompt(
     context: str,
     max_input_tokens: int,
 ) -> tuple[list[int], str, bool]:
-    """Trunca solo el contexto y conserva las instrucciones y la pregunta completas."""
+    """Truncate only context; preserve system instructions and the full question."""
     empty_rendered = render_messages(tokenizer, system_prompt, question, "")
     empty_ids = tokenizer(
         empty_rendered, add_special_tokens=False
@@ -160,8 +159,8 @@ def encode_prompt(
         rendered, add_special_tokens=False
     )["input_ids"]
 
-    # La tokenización en el límite de la plantilla de chat puede alargar la
-    # secuencia combinada unos tokens respecto a la estimación por separado.
+    # Chat-template boundary tokenization can make the combined sequence a
+    # few tokens longer than the separately tokenized estimate.
     while len(input_ids) > max_input_tokens and context_ids:
         overflow = len(input_ids) - max_input_tokens
         context_ids = context_ids[: max(0, len(context_ids) - max(overflow, 1))]
@@ -339,6 +338,30 @@ def create_retriever(kind: str, index_path: Path, device: torch.device) -> Any:
     if kind == "local":
         from src.retrieval.context_retriever import ContextRetriever
         return ContextRetriever(str(index_path), device=device)
+    if kind == "local_v2":
+        from src.retrieval.v2.context_retriever import ContextRetriever
+        return ContextRetriever(str(index_path), device=device, use_cross_encoder=True)
+    if kind in {
+        "bm25", "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
+        "iterative", "parent_child", "context_compression", "agentic",
+    }:
+        from src.retrieval.advanced_retrievers import (
+            AgenticRetriever, BM25Retriever, ContextualCompressionRetriever,
+            HybridReranker, HybridRRF, HyDERetriever, IterativeRetriever,
+            MultiQueryRetriever, ParentChildRetriever,
+        )
+        retrievers = {
+            "bm25": BM25Retriever,
+            "hybrid_rrf": HybridRRF,
+            "hybrid_rerank": HybridReranker,
+            "multi_query": MultiQueryRetriever,
+            "hyde": HyDERetriever,
+            "iterative": IterativeRetriever,
+            "parent_child": ParentChildRetriever,
+            "context_compression": ContextualCompressionRetriever,
+            "agentic": AgenticRetriever,
+        }
+        return retrievers[kind](str(index_path), device=device)
     if kind == "fallback":
         from src.retrieval.v2.fallback_retriever import FallbackRetriever
         return FallbackRetriever(
@@ -380,7 +403,7 @@ def apply_context_source(
                 item["context_id"] = result.get("context_id")
                 item["retrieval_score"] = result.get("score")
                 item["context_source"] = result.get("source", context_source)
-            except Exception as exc:  # Cualquier proveedor de red puede fallar.
+            except Exception as exc:  # network providers can fail independently
                 item["context"] = ""
                 item["context_id"] = None
                 item["retrieval_score"] = None
@@ -396,7 +419,7 @@ def apply_context_source(
 def filter_training_samples(
     samples: list[dict[str, Any]], context_source: str
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Evita entrenar respuestas sin evidencia en ejecuciones basadas en contexto."""
+    """Avoid supervising an answer when a context-based run has no evidence."""
     if context_source == "none":
         return samples, []
     kept = []
@@ -632,7 +655,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--method", choices=("lora", "qlora"), default=None)
     parser.add_argument("--prompt-strategy", choices=("zero", "one", "few"), default="zero")
     parser.add_argument("--prompt-family", choices=("controlled", "reasoning"), default="controlled")
-    parser.add_argument("--context-source", choices=("gold", "local", "fallback", "fallback_v3", "none"), default="gold")
+    parser.add_argument("--context-source", choices=(
+            "gold", "local", "local_v2", "fallback", "fallback_v3", "none",
+            "bm25", "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
+            "iterative", "parent_child", "context_compression", "agentic",
+        ), default="gold")
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS)
     parser.add_argument("--contexts", type=Path, default=DEFAULT_CONTEXTS)
     parser.add_argument("--context-index", type=Path, default=DEFAULT_INDEX)
@@ -717,8 +744,16 @@ def main() -> None:
     train_data, test_data = train_test_split(
         dataset, test_size=args.test_size, random_state=args.seed
     )
-    retriever = create_retriever(args.context_source if args.context_source in ("local", "fallback", "fallback_v3") else "none",
-                                 args.context_index, device)
+    retrieval_sources = {
+        "local", "local_v2", "fallback", "fallback_v3", "bm25",
+        "hybrid_rrf", "hybrid_rerank", "multi_query", "hyde",
+        "iterative", "parent_child", "context_compression", "agentic",
+    }
+    retriever = create_retriever(
+        args.context_source if args.context_source in retrieval_sources else "none",
+        args.context_index,
+        device,
+    )
     train_samples = apply_context_source(
         train_data, args.context_source, retriever
     )

@@ -1,0 +1,7 @@
+[
+  {
+    "question": "What text-to-image model was released by Stability AI in 2022?",
+    "answer": "Stable Diffusion",
+    "reason": "answerable_without_context"
+  }
+]

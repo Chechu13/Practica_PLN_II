@@ -1,0 +1,192 @@
+[
+  {
+    "question": "What game won Game of the Year at The Game Awards 2023?",
+    "answer": "Baldur's Gate 3",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What text-to-image model was released by Stability AI in 2022?",
+    "answer": "Stable Diffusion",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which country overtook China as the world's most populous in 2023?",
+    "answer": "India",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which mission returned samples from the far side of the Moon in 2024?",
+    "answer": "Chang'e 6",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What electric pickup truck did Tesla begin delivering in 2023?",
+    "answer": "Cybertruck",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which studio developed Baldur's Gate 3?",
+    "answer": "Larian Studios",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which country hosted the 2023 BRICS summit?",
+    "answer": "South Africa",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which film won the Palme d'Or at the 2024 Cannes Film Festival?",
+    "answer": "Anora",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What was the name of the first aircraft to make a powered flight on another planet?",
+    "answer": "Ingenuity",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What is Anthropic's AI assistant called?",
+    "answer": "Claude",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who won Mexico's 2024 presidential election?",
+    "answer": "Claudia Sheinbaum",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which bank acquired Credit Suisse in 2023?",
+    "answer": "UBS",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which city became Indonesia's planned new capital?",
+    "answer": "Nusantara",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who played Joel in HBO's The Last of Us?",
+    "answer": "Pedro Pascal",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What was the first malaria vaccine recommended by the WHO?",
+    "answer": "RTS,S",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What fund for vulnerable countries was operationalized at COP28?",
+    "answer": "Loss and Damage Fund",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who acquired Twitter in October 2022?",
+    "answer": "Elon Musk",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which asteroid moon did NASA's DART spacecraft strike in 2022?",
+    "answer": "Dimorphos",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which country voted in 2023 to halt oil drilling in Yasuní National Park?",
+    "answer": "Ecuador",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which Dutch museum held a major Vermeer exhibition in 2023?",
+    "answer": "Rijksmuseum",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which organization became a permanent member of the G20 in 2023?",
+    "answer": "African Union",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which country approved same-sex marriage in a 2021 referendum?",
+    "answer": "Switzerland",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which railway opened beneath central London in May 2022?",
+    "answer": "Elizabeth line",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which company released ChatGPT in November 2022?",
+    "answer": "OpenAI",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What international ocean agreement was adopted by the United Nations in 2023?",
+    "answer": "High Seas Treaty",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who became prime minister after the 2024 United Kingdom general election?",
+    "answer": "Keir Starmer",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which artist recorded the 2024 hit Espresso?",
+    "answer": "Sabrina Carpenter",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who won the men's singles title at the 2024 Wimbledon Championships?",
+    "answer": "Carlos Alcaraz",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What AI tutor did Khan Academy introduce in 2023?",
+    "answer": "Khanmigo",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who won the 2024 Nobel Prize in Literature?",
+    "answer": "Han Kang",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which country won the 2023 Cricket World Cup?",
+    "answer": "Australia",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What AI video-generation model did OpenAI announce in 2024?",
+    "answer": "Sora",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which gymnast won the women's all-around title at the 2024 Summer Olympics?",
+    "answer": "Simone Biles",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "How many teams competed in the 2026 FIFA World Cup?",
+    "answer": "48",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which country became NATO's 31st member in 2023?",
+    "answer": "Finland",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which city hosted the Eurovision Song Contest 2026?",
+    "answer": "Vienna",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who won the 2023 Nobel Prize in Economic Sciences?",
+    "answer": "Claudia Goldin",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which two countries were struck by the major earthquakes of 6 February 2023?",
+    "answer": "Turkey and Syria",
+    "reason": "answerable_without_context"
+  }
+]

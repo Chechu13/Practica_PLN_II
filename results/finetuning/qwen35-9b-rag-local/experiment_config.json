@@ -1,0 +1,36 @@
+{
+  "run_name": "qwen35-9b-rag-local",
+  "model_key": "qwen35-9b",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "method": "qlora",
+  "prompt_family": "controlled",
+  "prompt_strategy": "zero",
+  "context_source": "local",
+  "seed": 42,
+  "test_size": 0.2,
+  "max_seq_length": 512,
+  "max_target_tokens": 96,
+  "max_new_tokens": 96,
+  "epochs": 1,
+  "learning_rate": 0.0002,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "in_proj_qkv",
+      "in_proj_z",
+      "out_proj"
+    ]
+  },
+  "device": "cuda",
+  "adapter_dir": "C:\\Users\\chech\\Practica_PLN_II\\models\\finetuning\\qwen35-9b-rag-local",
+  "quantization": "4-bit NF4",
+  "compute_dtype": "bfloat16"
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What text-to-image model was released by Stability AI in 2022?",
+    "answer": "Stable Diffusion",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which mission returned samples from the far side of the Moon in 2024?",
+    "answer": "Chang'e 6",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Over how many categories of federal crime does the FBI exercise jurisdiction?",
+    "answer": "200",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which country hosted the 2023 BRICS summit?",
+    "answer": "South Africa",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which film won the Palme d'Or at the 2024 Cannes Film Festival?",
+    "answer": "Anora",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What is Montana's overall area?",
+    "answer": "147,040 square miles",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What is the height of the JP Morgan Chase Tower?",
+    "answer": "1,002-foot",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "In which direction from Saint-Barthélemy is Puerto Rico located?",
+    "answer": "west",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "How much prairie land does the \"Buffalo Commons\" proposal seek to restore?",
+    "answer": "139,000 square miles",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What share of the total population did the szlachta constitute in 1791?",
+    "answer": "8%",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which city became Indonesia's planned new capital?",
+    "answer": "Nusantara",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which single brought dub and reggae into the house sound?",
+    "answer": "\"Release the Pressure\"",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "On what date did the Grand Canyon mid-air collision occur?",
+    "answer": "1956",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What was the first malaria vaccine recommended by the WHO?",
+    "answer": "RTS,S",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which Frenchman exerted a major influence on Presbyterianism?",
+    "answer": "John Calvin",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "When did Lord Kinnard pass away?",
+    "answer": "Lord Kinnaird. Kinnaird died in 1923,",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What is the meaning of Hayastantsis?",
+    "answer": "those that are from Armenia",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which kind of relationship is harmful to both organisms involved?",
+    "answer": "Synnecrosis",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What new name did SBVT adopt?",
+    "answer": "Swift Vets and POWs for Truth",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What represented 1.1% of browser usage in April 2011?",
+    "answer": "Opera-mini version",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who arranged a treaty with the Makoko people?",
+    "answer": "Pierre de Brazza",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What was the Polish revolutionary movement that the Warsaw Pact did not manage to suppress called?",
+    "answer": "Solidarity",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "On what does Ctenophora depend for both digestion and respiration?",
+    "answer": "water flow through the body cavity",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "In Gramme's demonstrations, what distance separated the motors?",
+    "answer": "2 km",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "When did New Jersey voters approve casino gambling in Atlantic City through a referendum?",
+    "answer": "1976",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "At what location was a hoard dating from Visigothic Spain discovered?",
+    "answer": "Guarrazar",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "In what year was Gelug granted the right to conduct the New Year's prayer?",
+    "answer": "1518",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Based on 2010 data, what was BYU's ranking among universities producing the most startups through campus research?",
+    "answer": "No. 3",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Who won the 2024 Nobel Prize in Literature?",
+    "answer": "Han Kang",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What word describes the sense of energy or enervation produced by an emotional experience?",
+    "answer": "arousal",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which work by von Neumann came out in 1944?",
+    "answer": "Theory of Games and Economic Behavior",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "What AI video-generation model did OpenAI announce in 2024?",
+    "answer": "Sora",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which was the first compact Mac to include both a 20 MB internal hard drive and an expansion slot?",
+    "answer": "The Macintosh SE",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which city hosted the Eurovision Song Contest 2026?",
+    "answer": "Vienna",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which two countries were struck by the major earthquakes of 6 February 2023?",
+    "answer": "Turkey and Syria",
+    "reason": "answerable_without_context"
+  },
+  {
+    "question": "Which former managing director of Goldman Sachs's international division serves as president of the European Central Bank?",
+    "answer": "Mario Draghi",
+    "reason": "answerable_without_context"
+  }
+]

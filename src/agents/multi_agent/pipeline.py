@@ -16,14 +16,18 @@ from src.agents.single_agent import normalize_answer
 
 
 def _json_object(raw: str) -> dict[str, Any]:
-    match = re.search(r"\{.*\}", raw, flags=re.DOTALL)
-    if not match:
-        return {}
-    try:
-        value = json.loads(match.group(0))
-    except json.JSONDecodeError:
-        return {}
-    return value if isinstance(value, dict) else {}
+    """Extract the first complete JSON object, tolerating surrounding prose."""
+    decoder = json.JSONDecoder()
+    for index, character in enumerate(raw):
+        if character != "{":
+            continue
+        try:
+            value, _ = decoder.raw_decode(raw[index:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict):
+            return value
+    return {}
 
 
 class QAState(TypedDict, total=False):
@@ -164,11 +168,14 @@ class ExtractorAgent(Agent):
                     for item in evidence
                 ]
                 decision_prompt = (
-                    "You are the Extractor agent. Your job is to gather evidence, "
-                    "not answer. Assess whether the evidence covers the requested "
-                    "information need. If not, formulate one better, specific "
-                    "search query. Return JSON: {coverage: 'sufficient'|'insufficient', "
-                    "next_query: string, reason: string}. Never invent evidence."
+                    "Role: evidence-retrieval agent. Decide only whether the supplied "
+                    "passages explicitly contain the fact needed for the current subtask. "
+                    "Related names or topic overlap are not enough. If the answer is "
+                    "present, use coverage=sufficient. Otherwise use insufficient and "
+                    "give one different, focused search query. Return exactly one JSON "
+                    "object and no prose: "
+                    '{"coverage":"sufficient|insufficient","next_query":"...","reason":"..."} '
+                    "Use an empty next_query when sufficient. Never answer the question."
                 )
                 raw = self.ask(
                     decision_prompt,
@@ -210,14 +217,30 @@ class SynthesizerAgent(Agent):
     role = "synthesizer"
 
     def run(self, state: QAState) -> dict[str, Any]:
-        prompt = (
-            "You are the QA Synthesizer agent. Answer the user's question using "
-            "ONLY the evidence provided. Do not use prior knowledge. If evidence "
-            "does not support an answer, return an empty answer. Include evidence "
-            "IDs in square brackets after supported claims, e.g. [E1]. Be concise."
+        extraction_trace = next(
+            (item for item in reversed(state.get("trace", []))
+             if item.get("agent") == "extractor"),
+            {},
         )
-        evidence = json.dumps(state.get("evidence", []), ensure_ascii=False)
+        query_decisions = extraction_trace.get("queries", [])
+        coverage = [
+            decision.get("decision", {}).get("coverage", "unknown")
+            for decision in query_decisions
+        ]
+        prompt = (
+            "Role: evidence-grounded answer synthesizer. Answer briefly using only "
+            "the supplied evidence. Do not use parametric knowledge. If no passage "
+            "directly supports the requested fact, return exactly <ABSTAIN>. "
+            "Do not infer a fact from a related topic. Output only the answer, "
+            "without reasoning, preamble, or evidence citations."
+        )
+        evidence = json.dumps({
+            "extractor_coverage": coverage,
+            "evidence": state.get("evidence", []),
+        }, ensure_ascii=False)
         answer = normalize_answer(self.ask(prompt, state["question"], evidence))
+        if not state.get("evidence"):
+            answer = ""
         return {
             "draft_answer": answer,
             "trace": self.record(
@@ -233,29 +256,49 @@ class ValidatorAgent(Agent):
 
     def run(self, state: QAState) -> dict[str, Any]:
         prompt = (
-            "You are the Validator agent. Verify every factual claim in the draft "
-            "against the supplied evidence. Check that cited evidence IDs exist "
-            "and entail the claims. Do not use outside knowledge. Return ONLY JSON: "
-            '{"supported": true|false, "issues": ["..."], '
-            '"follow_up_queries": ["..."]}. Empty draft is supported only when '
-            "the evidence is genuinely insufficient."
+            "Role: strict factual validator. Compare the proposed answer with the "
+            "provided passages only. Approve only if every factual part is directly "
+            "entailed by at least one passage. Reject unsupported, contradicted, or "
+            "speculative claims. An empty answer is acceptable when evidence is "
+            "insufficient. Return exactly one valid JSON object, with no markdown, "
+            "reasoning, or text before/after it, using this schema: "
+            '{"supported":true,"issues":[],"follow_up_queries":[]} '
+            "The supported value must be a JSON boolean. Keep arrays short."
         )
-        raw = self.ask(
-            prompt,
-            state["question"],
-            json.dumps({
-                "draft_answer": state.get("draft_answer", ""),
-                "evidence": state.get("evidence", []),
-            }, ensure_ascii=False),
-        )
+        payload = json.dumps({
+            "draft_answer": state.get("draft_answer", ""),
+            "evidence": state.get("evidence", []),
+        }, ensure_ascii=False)
+        raw = self.ask(prompt, state["question"], payload)
         validation = _json_object(raw)
+        if validation.get("supported") not in (True, False):
+            repair_prompt = (
+                "Convert the validation decision into exactly one valid JSON object "
+                'with keys "supported" (boolean), "issues" (array of strings), and '
+                '"follow_up_queries" (array of strings). Do not add any prose. '
+                "If the supplied text clearly concludes the answer is supported, "
+                "set supported=true; otherwise false."
+            )
+            repaired = self.ask(
+                repair_prompt,
+                state["question"],
+                json.dumps({"validator_output": raw, "draft_answer":
+                    state.get("draft_answer", "")}, ensure_ascii=False),
+            )
+            validation = _json_object(repaired)
         if validation.get("supported") not in (True, False):
             validation = {
                 "supported": False,
-                "issues": ["Validator returned an invalid decision."],
+                "issues": ["Validator output was not valid JSON after repair."],
                 "follow_up_queries": [],
                 "raw": raw,
             }
+        validation.setdefault("issues", [])
+        validation.setdefault("follow_up_queries", [])
+        if not isinstance(validation["issues"], list):
+            validation["issues"] = [str(validation["issues"])]
+        if not isinstance(validation["follow_up_queries"], list):
+            validation["follow_up_queries"] = []
         return {
             "validation": validation,
             "trace": self.record(

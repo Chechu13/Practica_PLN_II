@@ -238,9 +238,10 @@ class ExtractorAgent(Agent):
                         "score": result.get("score"),
                         "metadata": result.get("metadata", {}),
                     })
-                # Previously accepted evidence is not silently reused for a
-                # different subtask; it is assessed explicitly for this task.
-                task_candidates = candidates
+                # Reassess accepted passages against every current subtask.
+                # This allows one passage to support multiple facts, but never
+                # assumes relevance merely because it was accepted earlier.
+                task_candidates = [*evidence, *candidates]
                 decision = self._assess_evidence(
                     question, plan, task, task_candidates, attempt + 1
                 )

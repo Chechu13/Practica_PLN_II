@@ -1,76 +1,79 @@
-# Experimento multiagente
+# Arquitectura multiagente autónoma
 
-El runner `scripts/agents/run_multi_agent_ablation.py` compara cinco configuraciones sobre el mismo split de test, modelo, adaptador, prompt y retriever.
+La implementación principal está en `src/agents/multi_agent/pipeline.py` y se ejecuta mediante `scripts/agents/run_multi_agent.py`. La orquestación usa LangGraph; cada responsabilidad es una clase de agente independiente, con instrucciones, decisiones y límites propios.
 
-## Roles
+## Los cinco agentes
 
-1. **Planner**: interpreta la pregunta y produce un objetivo y una estrategia en JSON. No responde.
-2. **Step Definer**: transforma el objetivo en hasta `--max-steps` consultas de recuperación. Si se desactiva, se recupera directamente con la pregunta original.
-3. **Extractor**: ejecuta el retriever configurado para cada consulta, elimina contextos duplicados y reúne las evidencias con sus metadatos.
-4. **QA / Synthesizer**: responde únicamente a partir de las evidencias reunidas. Si no hay evidencia, se abstiene.
-5. **Validator**: comprueba si la respuesta está respaldada por la evidencia. Si no la aprueba, puede solicitar una recuperación adicional y una nueva síntesis. Si no obtiene aprobación explícita, el sistema se abstiene.
+1. **Planner** (`PlannerAgent`): interpreta la pregunta, identifica el objetivo, las necesidades de información y la estrategia. Devuelve un plan estructurado.
+2. **Step Definer** (`StepDefinerAgent`): convierte el plan en subtareas consultables, elimina duplicados y limita el número de pasos.
+3. **Extractor** (`ExtractorAgent`): es un agente activo, no un simple wrapper del retriever. Decide qué consulta ejecutar, invoca `fallback_v3`, inspecciona la evidencia recuperada, evalúa si cubre la necesidad y puede reformular la consulta. Conserva IDs, fuente, puntuación y metadatos de cada evidencia.
+4. **QA / Synthesizer** (`SynthesizerAgent`): integra las evidencias y redacta una respuesta concisa. Debe citar los IDs de evidencia y abstenerse si no hay soporte.
+5. **Validator** (`ValidatorAgent`): comprueba las afirmaciones de la respuesta contra las evidencias y sus IDs. Puede aprobar, rechazar o solicitar consultas de seguimiento.
 
-El script usa un único modelo compartido; cada rol es una llamada con instrucciones especializadas, no un modelo distinto. El orquestador es código Python convencional.
+Los cinco agentes pueden compartir el mismo backend LLM y sus pesos; no se cargan cinco modelos en GPU. La separación está en sus roles, prompts, entradas/salidas y políticas de decisión. El orquestador mantiene el estado y controla las transiciones.
 
-## Las cinco variantes
+## Flujo LangGraph
 
-| Variante | Planner | Step Definer | Extractor | Synthesizer | Validator |
-|---|---|---|---|---|---|
-| `rag_baseline` | — | — | Una consulta | Sí | — |
-| `multi_no_validator` | Sí | Sí | Varias consultas | Sí | — |
-| `multi_full` | Sí | Sí | Varias consultas + posible reintento | Sí | Sí |
-| `multi_no_planner` | Desactivado | Sí, con objetivo fijo | Varias consultas | Sí | Sí |
-| `multi_no_step_definer` | Sí | Desactivado | Pregunta original | Sí | Sí |
+```mermaid
+flowchart TD
+    A([Pregunta]) --> B[Planner]
+    B --> C[Step Definer]
+    C --> D[Extractor]
+    D --> E[QA / Synthesizer]
+    E --> F[Validator]
+    F -->|Aprobada| G([Respuesta final])
+    F -->|Falta evidencia y quedan reintentos| H[Preparar consultas de seguimiento]
+    H --> D
+    F -->|Rechazada o límite alcanzado| I([Abstención])
+```
 
-La comparación es una ablación: permite estimar qué cambia al retirar un componente. No demuestra por sí sola causalidad perfecta, porque la salida generativa puede variar entre llamadas; conviene repetir con varias semillas y reportar media/desviación.
+El extractor limita las consultas por subtarea y el validador tiene un máximo configurable de reintentos. Si el validador no aprueba explícitamente la respuesta, el sistema se abstiene. El estado guarda plan, subtareas, evidencias, borrador, validación, contador de reintentos y traza.
 
-## Ejecución
+## Instalación y ejecución
 
-Primero debe existir el índice de embeddings:
+LangGraph está declarado en el extra opcional `agentic`:
 
 ```powershell
-uv run python scripts/agents/run_multi_agent_ablation.py `
+uv sync --extra agentic
+```
+
+Ejemplo con Qwen 2.5 1.5B y fallback v3:
+
+```powershell
+uv run python scripts/agents/run_multi_agent.py `
   --model Qwen/Qwen2.5-1.5B-Instruct `
   --retriever fallback_v3 `
-  --prompt-mode zero-shot `
-  --seed 42 `
   --device cuda `
-  --output-dir results/agents/multi_agent_ablation/qwen25-1p5b
+  --max-steps 3 `
+  --max-extractor-queries 2 `
+  --max-validation-retries 1 `
+  --output-dir results/agents/multi_agent/qwen25-1p5b
 ```
 
 Con adaptador:
 
 ```powershell
-uv run python scripts/agents/run_multi_agent_ablation.py `
+uv run python scripts/agents/run_multi_agent.py `
   --model Qwen/Qwen3.5-9B `
-  --adapter models/finetuning/qwen35-9b-rag-fallback_v3 `
+  --adapter models/finetuning/RUTA_DEL_ADAPTADOR `
   --retriever fallback_v3 `
-  --prompt-mode zero-shot `
-  --seed 42 `
   --device cuda `
-  --output-dir results/agents/multi_agent_ablation/qwen35-9b-fallbackv3
+  --output-dir results/agents/multi_agent/qwen35-9b
 ```
 
-Para ejecutar solo algunas variantes:
+El índice local debe existir previamente en `models/context_embeddings.pt`, o se debe indicar otro con `--context-index`.
 
-```powershell
-uv run python scripts/agents/run_multi_agent_ablation.py --variants rag_baseline multi_full
-```
+## Salidas
 
-## Resultados
+- `predictions.json`: pregunta, referencia, respuesta, evidencias, validación, latencia y traza de cada agente.
+- `metrics.json`: métricas calculadas por `evaluate_by_answer_status`.
+- `experiment_config.json`: configuración y tamaño de los splits.
 
-Se crea una carpeta por variante con:
+## Consideraciones experimentales
 
-- `predictions.json`: referencia, predicción, latencia y traza de agentes por pregunta.
-- `metrics.json`: EM/F1/BLEU/ROUGE globales, para preguntas respondibles y no respondibles.
-- En la raíz, `summary.json` y `experiment_config.json`.
-
-`--max-steps` limita el número de consultas propuestas por el Step Definer. `--max-retries` limita las recuperaciones adicionales del Validator. Para controlar coste y latencia, se recomienda empezar con 2 o 3 pasos y un único reintento.
-
-## Limitaciones de la primera versión
-
-- Planner, Step Definer, Synthesizer y Validator son llamadas al mismo LLM, con prompts distintos.
-- El Extractor es una herramienta de recuperación, no un LLM independiente.
-- El Validator también es un LLM: su aprobación no equivale a una verificación externa formal. Hay que analizar errores y trazas, no solo su booleano.
-- Las consultas múltiples y la validación aumentan el número de llamadas y el coste.
-- El baseline se incluye como referencia, pero no es multiagente.
+- El mismo LLM se comparte para controlar memoria y hacer viable el experimento en una GPU de consumo. Cada agente sigue siendo una unidad lógica autónoma, aunque no un modelo independiente.
+- Las puntuaciones de fallback v3 no son probabilidades calibradas. El Validator no debe tratar el score como una garantía de veracidad.
+- El Validator también es un LLM: la aprobación no es una prueba formal. Las trazas y los errores deben revisarse.
+- Los bucles están acotados para evitar ciclos y costes sin límite.
+- La primera versión está orientada a validar la arquitectura. Antes de reportar resultados, ejecutar tests y comparar con el baseline single-agent usando el mismo split, modelo, adaptador y parámetros de generación.
+- `run_multi_agent_ablation.py` es el prototipo anterior de llamadas por rol y no representa la arquitectura autónoma actual. Para evaluar el pipeline de cinco agentes, usar `run_multi_agent.py`.

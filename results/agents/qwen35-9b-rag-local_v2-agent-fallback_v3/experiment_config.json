@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "adapter": "models/finetuning/qwen35-9b-rag-local_v2",
+  "questions": "C:\\Users\\chech\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts": "C:\\Users\\chech\\Practica_PLN_II\\data\\contexts.json",
+  "context_mode": "retrieved",
+  "retriever": "fallback_v3",
+  "context_index": "C:\\Users\\chech\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "prompt_mode": "few-shot",
+  "prompt": null,
+  "few_shot_examples": 4,
+  "test_size": 0.2,
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 96,
+  "device": "cuda",
+  "output_dir": "results\\agents\\qwen35-9b-rag-local_v2-agent-fallback_v3",
+  "test_examples": 70,
+  "train_examples": 280,
+  "resolved_prompt": "C:\\Users\\chech\\Practica_PLN_II\\prompts\\few_shot.md",
+  "few_shot_examples_used": 4
+}

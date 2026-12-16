@@ -1,0 +1,36 @@
+{
+  "evaluated_examples": 70,
+  "input_truncations": 1,
+  "retrieval_errors": 0,
+  "metrics": {
+    "overall": {
+      "exact_match": 81.43,
+      "f1_score": 84.26,
+      "bleu_score": 83.08,
+      "rouge_score": 83.65,
+      "total_evaluated": 70
+    },
+    "answerable": {
+      "exact_match": 75.93,
+      "f1_score": 79.59,
+      "bleu_score": 78.06,
+      "rouge_score": 78.8,
+      "total_evaluated": 54
+    },
+    "unanswerable": {
+      "exact_match": 100.0,
+      "f1_score": 100.0,
+      "bleu_score": 100.0,
+      "rouge_score": 100.0,
+      "total_evaluated": 16
+    },
+    "diagnostics": {
+      "abstention_rate_pct": 22.86,
+      "correct_abstentions": 16,
+      "unanswerable_count": 16,
+      "unanswerable_abstention_rate_pct": 100.0,
+      "mean_generation_seconds": 0.7977,
+      "mean_generated_tokens": 4.3
+    }
+  }
+}

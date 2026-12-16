@@ -8,8 +8,8 @@ from src.retrieval.v2.embedder import Embedder
 
 class WebRetriever:
     """
-    Recupera información desde Internet y realiza un segundo
-    ranking de los snippets utilizando similitud semántica.
+    Recupera información desde Internet y vuelve a ordenar los
+    fragmentos utilizando similitud semántica.
 
     La búsqueda web NO se considera automáticamente fiable.
     """
@@ -21,7 +21,7 @@ class WebRetriever:
     SEARCH_RESULTS = 5
 
     def __init__(self, embedder=None, device=None):
-        # Se recomienda pasar el mismo Embedder que usa el retriever local.
+        # Se recomienda pasar el mismo Embedder que usa el recuperador local.
         self.embedder = embedder or Embedder(device=device)
 
     @staticmethod
@@ -34,7 +34,7 @@ class WebRetriever:
     @staticmethod
     def _has_useful_content(text):
         """
-        Evita snippets demasiado cortos o prácticamente vacíos.
+        Evita fragmentos demasiado cortos o prácticamente vacíos.
         """
 
         if not text:
@@ -123,7 +123,7 @@ class WebRetriever:
 
             selected = ranked[:2]
 
-            # Mismo formato de chunk que el retriever local.
+            # El mismo formato de segmento que usa el recuperador local.
             chunks = [
                 {
                     "context_id": item["href"],

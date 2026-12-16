@@ -1,7 +1,7 @@
-"""QLoRA training for Qwen3.5-9B with the controlled prompt experiment.
+"""Entrenamiento QLoRA de Qwen3.5-9B con instrucciones controladas.
 
-This is intentionally independent from the existing LoRA experiments. It
-requires CUDA and bitsandbytes; it never falls back to unquantized LoRA.
+Este experimento es independiente de los experimentos LoRA existentes.
+Requiere CUDA y bitsandbytes; no utiliza LoRA sin cuantización como alternativa.
 """
 
 from __future__ import annotations
@@ -66,9 +66,9 @@ ADAPTER_NAMES = {
     "few": "qwen35_9b_lora_controlled_few",
 }
 
-# These are the token-mixer projections present in the Qwen3.5 text model.
-# The two gate projections are deliberately excluded: they control decay and
-# mixing rather than projecting the token representation itself.
+# Estas son las proyecciones token-mixer del modelo de texto Qwen3.5.
+# Se excluyen las dos proyecciones gate porque controlan la atenuación y la
+# mezcla, no proyectan la representación del token.
 LORA_MODULE_SUFFIXES = (
     "q_proj",
     "k_proj",
@@ -153,7 +153,7 @@ def retrieve_samples(
 
 
 def select_examples(train_samples: list[dict]) -> list[dict]:
-    """Select up to four demonstrations from retrieved train samples only."""
+    """Selecciona hasta cuatro ejemplos de las muestras de entrenamiento recuperadas."""
     answerable = [
         sample
         for sample in train_samples

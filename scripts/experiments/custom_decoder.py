@@ -12,7 +12,7 @@ sys.path.append(project_root)
 
 from src.preprocess.preprocess import prepare_dataset, CustomTokenizer
 from src.evaluate import evaluate_predictions
-from src.modelos.simple_decoder import SimpleDecoder
+from src.models.simple_decoder import SimpleDecoder
 
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -21,7 +21,7 @@ def main():
     print("Cargando y preprocesando datos...")
     dataset = prepare_dataset('data/questions_train.json', 'data/contexts.json')
     
-    # Dividir en Train (80%) y Test (20%) de verdad
+    # Dividir de forma efectiva en entrenamiento (80 %) y prueba (20 %).
     train_data, test_data = train_test_split(dataset, test_size=0.2, random_state=42)
     print(f"Datos de entrenamiento: {len(train_data)} | Datos de test: {len(test_data)}")
 

@@ -3,7 +3,10 @@ import torch.nn as nn
 
 
 class EncoderDecoderTransformer(nn.Module):
-    """Transformer encoder-decoder para generar respuestas a partir de contexto y pregunta."""
+    """Modelo Transformer codificador-decodificador para generar respuestas.
+
+    Usa el contexto y la pregunta como entrada.
+    """
 
     def __init__(
         self,

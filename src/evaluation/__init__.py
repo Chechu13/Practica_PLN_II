@@ -1,1 +1,1 @@
-"""Evaluation utilities for retrieval and generation."""
+"""Utilidades para evaluar la recuperación y la generación."""

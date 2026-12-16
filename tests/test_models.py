@@ -1,8 +1,8 @@
 import pytest
 import torch
 
-from src.modelos.encoder_decoder import EncoderDecoderTransformer
-from src.modelos.simple_decoder import SimpleDecoder
+from src.models.encoder_decoder import EncoderDecoderTransformer
+from src.models.simple_decoder import SimpleDecoder
 
 @pytest.mark.parametrize("kwargs", [
     {}, {"d_model": 32, "nhead": 4, "num_layers": 1},

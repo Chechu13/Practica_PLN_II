@@ -1,4 +1,7 @@
-"""Unit tests for the reasoning-prompt experiment (no model/GPU required)."""
+"""Pruebas unitarias del experimento de instrucciones de razonamiento.
+
+No requieren modelo ni GPU.
+"""
 from __future__ import annotations
 
 import importlib.util

@@ -1,8 +1,8 @@
-"""Controlled generation audit using frozen retrieval rankings.
+"""Auditoría controlada de generación con ordenaciones de recuperación fijas.
 
-This script never changes production retrieval code, model adapters, or prior
-results. It consumes rankings produced by audit_retrieval.py and writes to a
-new experiment directory.
+El script no modifica el código de recuperación de producción, los
+adaptadores ni los resultados anteriores. Usa las ordenaciones generadas por
+audit_retrieval.py y guarda los resultados en un directorio de experimento nuevo.
 """
 
 from __future__ import annotations

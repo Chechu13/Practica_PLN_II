@@ -23,7 +23,7 @@ def exact_match_score(prediction, reference):
 
 
 def f1_score(prediction, reference):
-    """Calcula el F1-score token a token (muy útil para respuestas cortas)."""
+    """Calcula la puntuación F1 token a token, útil para respuestas cortas."""
     pred_tokens = normalize_answer(prediction).split()
     ref_tokens = normalize_answer(reference).split()
 

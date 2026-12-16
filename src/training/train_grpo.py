@@ -1,7 +1,7 @@
 """Script de entrenamiento con GRPO (Group Relative Policy Optimization).
 
-Sigue el enfoque reproducible del proyecto, cargando el modelo base,
-el adaptador o configuración de prompts, y optimizando mediante recompensas.
+Sigue el enfoque reproducible del proyecto: carga el modelo base, el adaptador
+o la configuración de instrucciones y optimiza mediante recompensas.
 """
 
 from __future__ import annotations
@@ -37,9 +37,9 @@ def set_seed(seed=SEED):
         torch.cuda.manual_seed_all(seed)
 
 # ============================================================
-# FUNCIONES DE RECOMPENSA (Reward Functions)
+# FUNCIONES DE RECOMPENSA
 # ============================================================
-# GRPO evalúa múltiples generaciones (completions) por prompt.
+# GRPO evalúa varias respuestas generadas para cada instrucción.
 # Aquí defines qué hace que una respuesta sea mejor que otra.
 
 
@@ -79,7 +79,7 @@ def main():
 
     # Convertir a formato compatible para GRPO (requiere 'prompt' y 'reference')
     formatted_data = []
-    for item in dataset_raw:  # Subconjunto de prueba para el script
+    for item in dataset_raw:  # Recorre el conjunto de datos preparado.
         context = item.get("context") or "No context is available."
         prompt = f"Context:\n{context}\n\nQuestion: {item['question']}\nAnswer:"
         formatted_data.append({
@@ -106,7 +106,8 @@ def main():
         learning_rate=1e-5,
         per_device_train_batch_size=1,
         gradient_accumulation_steps=4,
-        num_generations=4,          # Número de respuestas generadas por prompt para calcular ventaja
+        # Número de respuestas generadas por instrucción para calcular la ventaja.
+        num_generations=4,
         max_completion_length=MAX_COMPLETION_LENGTH,
         logging_steps=1,
         save_steps=10,

@@ -8,8 +8,8 @@ from transformers import AutoModel, AutoTokenizer
 
 class WebRetriever:
     """
-    Recupera información desde Internet y realiza un segundo
-    ranking de los snippets utilizando similitud semántica.
+    Recupera información desde Internet y vuelve a ordenar los
+    fragmentos utilizando similitud semántica.
 
     La búsqueda web NO se considera automáticamente fiable.
     """
@@ -106,7 +106,7 @@ class WebRetriever:
     @staticmethod
     def _has_useful_content(text):
         """
-        Evita snippets demasiado cortos o prácticamente vacíos.
+        Evita fragmentos demasiado cortos o prácticamente vacíos.
         """
 
         if not text:

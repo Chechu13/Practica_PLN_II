@@ -1,4 +1,6 @@
-"""Run inference for a Hugging Face text-generation model on the test split."""
+"""Ejecuta y evalúa un modelo de generación de texto de Hugging Face
+en la partición de prueba.
+"""
 
 from __future__ import annotations
 

@@ -1,1 +1,1 @@
-"""Experimental RAG v2 implementation, isolated from the legacy retrievers."""
+"""Implementación experimental RAG v2, aislada de los recuperadores anteriores."""

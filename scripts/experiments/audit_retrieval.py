@@ -1,7 +1,8 @@
-"""Reproducible, retrieval-only audit for the local RAG corpus.
+"""Auditoría reproducible de recuperación para el corpus RAG local.
 
-The script does not modify the production retriever, models, adapters, or
-previous results. It writes all artifacts below a dedicated output directory.
+El script no modifica el recuperador de producción, los modelos, los
+adaptadores ni los resultados anteriores. Guarda todos los artefactos en un
+directorio de salida específico.
 """
 
 from __future__ import annotations

@@ -1,1 +1,1 @@
-"""Project source package."""
+"""Paquete de recuperación de información del proyecto."""

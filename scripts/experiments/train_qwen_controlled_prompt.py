@@ -16,7 +16,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 # ============================================================
-# PATHS AND CONFIGURATION
+# RUTAS Y CONFIGURACIÓN
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -65,7 +65,7 @@ ADAPTER_NAMES = {
 
 
 # ============================================================
-# REPRODUCIBILITY
+# REPRODUCIBILIDAD
 # ============================================================
 
 def set_seed(seed=SEED):
@@ -78,7 +78,7 @@ def set_seed(seed=SEED):
 
 
 # ============================================================
-# PROMPTS
+# INSTRUCCIONES
 # ============================================================
 
 def load_prompt(prompt_name):
@@ -94,7 +94,7 @@ def load_prompt(prompt_name):
 
 def build_system_prompt(prompt_name, examples):
     """
-    Construye el prompt de sistema para cada condición.
+    Construye las instrucciones del sistema para cada condición.
 
     Las instrucciones comunes deben ser idénticas en las
     tres plantillas. Solo debe variar el número de ejemplos.
@@ -145,13 +145,13 @@ def build_system_prompt(prompt_name, examples):
 
 
 # ============================================================
-# LOCAL CONTEXT RETRIEVAL
+# RECUPERACIÓN DE CONTEXTO LOCAL
 # ============================================================
 
 def retrieve_samples(samples, retriever):
     """
     Recupera el contexto usando exclusivamente el índice local.
-    No utiliza búsqueda web ni fallback externo.
+    No utiliza búsqueda web ni recuperación externa de respaldo.
     """
 
     retrieved_samples = []
@@ -176,12 +176,12 @@ def retrieve_samples(samples, retriever):
 
 
 # ============================================================
-# DEMONSTRATION SELECTION
+# SELECCIÓN DE EJEMPLOS
 # ============================================================
 
 def select_examples(train_samples):
     """
-    Selecciona hasta cuatro ejemplos exclusivamente de train.
+    Selecciona hasta cuatro ejemplos exclusivamente del conjunto de entrenamiento.
 
     Intenta incluir respuestas de diferente longitud y un ejemplo
     no respondible si existe. La selección se mantiene fija entre
@@ -254,7 +254,7 @@ def select_examples(train_samples):
 
 
 # ============================================================
-# TRAINING DATASET
+# CONJUNTO DE DATOS DE ENTRENAMIENTO
 # ============================================================
 
 class QuestionAnsweringDataset(Dataset):
@@ -313,7 +313,7 @@ class QuestionAnsweringDataset(Dataset):
 
         input_ids = prompt_ids + answer_ids + [eos_id]
 
-        # Compute loss only on the answer and EOS, not on the prompt.
+        # Calcula la pérdida solo sobre la respuesta y EOS, no sobre las instrucciones.
         labels = (
             [-100] * len(prompt_ids)
             + answer_ids
@@ -360,7 +360,7 @@ def collate_batch(batch, pad_token_id):
 
 
 # ============================================================
-# TOKENIZER AND MODEL
+# TOKENIZADOR Y MODELO
 # ============================================================
 
 def load_tokenizer():
@@ -416,7 +416,7 @@ def load_finetunable_model():
 
 
 # ============================================================
-# TRAINING LOOP
+# BUCLE DE ENTRENAMIENTO
 # ============================================================
 
 def train_model(model, samples, tokenizer, system_prompt):
@@ -505,7 +505,7 @@ def train_model(model, samples, tokenizer, system_prompt):
 
 
 # ============================================================
-# SAVE EXPERIMENT ARTIFACTS
+# GUARDAR ARTEFACTOS DEL EXPERIMENTO
 # ============================================================
 
 def save_json(path, data):
@@ -518,7 +518,7 @@ def save_json(path, data):
 
 
 # ============================================================
-# MAIN
+# EJECUCIÓN PRINCIPAL
 # ============================================================
 
 def main():
@@ -546,7 +546,7 @@ def main():
     print(f"Modelo base: {MODEL_ID}")
 
     # --------------------------------------------------------
-    # DATA SPLIT
+    # PARTICIÓN DE DATOS
     # --------------------------------------------------------
 
     dataset = prepare_dataset(
@@ -566,7 +566,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # LOCAL RETRIEVAL
+    # RECUPERACIÓN LOCAL
     # --------------------------------------------------------
 
     retriever = ContextRetriever(
@@ -582,7 +582,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # SELECT DEMONSTRATIONS
+    # SELECCIONAR EJEMPLOS
     # --------------------------------------------------------
 
     if prompt_name == "zero":
@@ -599,7 +599,7 @@ def main():
             print(f"Respuesta: {example['answer']}")
 
     # --------------------------------------------------------
-    # BUILD PROMPT
+    # CONSTRUIR INSTRUCCIONES
     # --------------------------------------------------------
 
     system_prompt = build_system_prompt(
@@ -632,7 +632,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # TRAIN
+    # ENTRENAR
     # --------------------------------------------------------
 
     tokenizer = load_tokenizer()
@@ -651,7 +651,7 @@ def main():
         )
 
         # ----------------------------------------------------
-        # SAVE ADAPTER
+        # GUARDAR ADAPTADOR
         # ----------------------------------------------------
 
         adapter_name = ADAPTER_NAMES[prompt_name]

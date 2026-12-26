@@ -284,26 +284,32 @@ class ExtractorAgent(Agent):
         }
 
 
+SYNTHESIZER_PROMPT = (
+    "You are the QA/Synthesizer agent. Answer the exact question briefly "
+    "using only the supplied passages. Every factual detail must be "
+    "supported by those passages. Focus on the requested entity and "
+    "attribute; do not substitute a related person, company, place, or "
+    "concept. Do not add general background or guesses. If the evidence "
+    "does not directly contain the answer, output exactly <ABSTAIN>. "
+    "Output only the answer."
+)
+
+
 class SynthesizerAgent(Agent):
     """Produces a concise answer using only accepted evidence."""
 
     role = "synthesizer"
 
+    def __init__(self, llm: Any, prompt: str = SYNTHESIZER_PROMPT) -> None:
+        super().__init__(llm)
+        self.prompt = prompt
+
     def run(self, state: QAState) -> dict[str, Any]:
         evidence_items = state.get("evidence", [])
-        prompt = (
-            "You are the QA/Synthesizer agent. Answer the exact question briefly "
-            "using only the supplied passages. Every factual detail must be "
-            "supported by those passages. Focus on the requested entity and "
-            "attribute; do not substitute a related person, company, place, or "
-            "concept. Do not add general background or guesses. If the evidence "
-            "does not directly contain the answer, output exactly <ABSTAIN>. "
-            "Output only the answer."
-        )
         answer = ""
         if evidence_items:
             answer = normalize_answer(self.ask(
-                prompt,
+                self.prompt,
                 state["question"],
                 json.dumps({"evidence": evidence_items}, ensure_ascii=False),
             ))
@@ -394,11 +400,12 @@ class MultiAgentPipeline:
         max_steps: int = 3,
         max_extractor_queries: int = 2,
         max_validation_retries: int = 1,
+        synthesizer_prompt: str = SYNTHESIZER_PROMPT,
     ) -> None:
         self.planner = PlannerAgent(llm)
         self.step_definer = StepDefinerAgent(llm, max_steps=max_steps)
         self.extractor = ExtractorAgent(llm, retriever, max_queries=max_extractor_queries)
-        self.synthesizer = SynthesizerAgent(llm)
+        self.synthesizer = SynthesizerAgent(llm, synthesizer_prompt)
         self.validator = ValidatorAgent(llm)
         self.agents = (
             self.planner, self.step_definer, self.extractor,

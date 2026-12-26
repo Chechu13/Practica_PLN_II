@@ -105,6 +105,50 @@ def test_failed_or_empty_searches_are_not_cached(tmp_path, search):
     assert not any(event["from_cache"] for event in recorder.events)
 
 
+@pytest.mark.parametrize(("first", "error"), [
+    (FakeSearch(results=[]), None),
+    (FakeSearch(error=RuntimeError("offline")), "RuntimeError('offline')"),
+])
+def test_failures_are_replayed_when_requested(tmp_path, first, error):
+    path = tmp_path / "web_cache.json"
+    second = FakeSearch()
+    recorder = WebSearchRecorder(first, path, cache_failures=True)
+
+    def run(search):
+        """Devuelve los resultados, o None si la búsqueda lanza un error."""
+        try:
+            return search(QUERY)
+        except RuntimeError:
+            return None
+
+    original = run(recorder)
+    replayer = WebSearchRecorder(second, path, cache_failures=True)
+    replayed = run(replayer)
+
+    assert original == replayed == (None if error else [])
+    assert second.queries == []
+    # Un fallo reproducido no cuenta para anular la pasada.
+    assert (recorder.consecutive_failures, replayer.consecutive_failures) == (1, 0)
+    live_event, cached_event = recorder.events[0], replayer.events[0]
+    assert cached_event == {**live_event, "from_cache": True}
+    assert cached_event["error"] == error
+
+
+def test_retriever_gets_the_same_empty_result_from_a_replayed_error(
+    fallback_v3, tmp_path
+):
+    path = tmp_path / "web_cache.json"
+    fallback_v3.error = RuntimeError("offline")
+    live = build_retriever("fallback_v3", None, None, path, True).retrieve(QUERY)
+    fallback_v3.error = None
+    retriever = build_retriever("fallback_v3", None, None, path, True)
+
+    assert retriever.retrieve(QUERY) == live
+    assert fallback_v3.queries == [QUERY]
+    usage = retriever.usage()
+    assert (usage["web_cache_hits"], usage["web_failed_searches"]) == (1, 0)
+
+
 def test_retriever_reads_cache_only_when_requested(fallback_v3, cache_path):
     result = build_retriever("fallback_v3", None, None, cache_path).retrieve(QUERY)
 

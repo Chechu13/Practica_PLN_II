@@ -15,6 +15,10 @@ class WebSearchOutage(RuntimeError):
     """El buscador ha dejado de funcionar y la ejecución no es válida."""
 
 
+class CachedSearchError(RuntimeError):
+    """Reproduce una búsqueda que terminó en error cuando se hizo en vivo."""
+
+
 class WebSearchRecorder:
     """Envuelve la función de búsqueda y anota cada consulta.
 
@@ -23,15 +27,22 @@ class WebSearchRecorder:
     se reutilizan los resultados ya obtenidos para la misma consulta. Se guardan
     los resultados en bruto, así que la puntuación y los umbrales del retriever
     se aplican igual en los dos casos.
+
+    Con ``cache_failures`` también se guardan las búsquedas vacías o con error,
+    para que dos ejecuciones reciban lo mismo ante la misma consulta. Si una
+    pasada se anula por fallo del buscador, hay que empezar con otra caché: los
+    fallos de la avería quedan guardados y se reproducirían.
     """
 
     def __init__(
         self,
         search: Callable[[str], list[dict[str, Any]]],
         cache_path: Path | None = None,
+        cache_failures: bool = False,
     ) -> None:
         self.search = search
         self.cache_path = cache_path
+        self.cache_failures = cache_failures
         self.cache: dict[str, dict[str, Any]] = {}
         self.events: list[dict[str, Any]] = []
         self.consecutive_failures = 0
@@ -43,7 +54,12 @@ class WebSearchRecorder:
             entry = self.cache[query]
             # network_seconds es lo que tardó en su día, para poder estimar
             # la latencia sin caché; en esta ejecución no se ha esperado.
-            self._record(query, True, entry["network_seconds"], entry["results"])
+            error = entry.get("error")
+            self._record(
+                query, True, entry["network_seconds"], entry["results"], error=error
+            )
+            if error:
+                raise CachedSearchError(error)
             return entry["results"]
 
         started = time.perf_counter()
@@ -53,18 +69,37 @@ class WebSearchRecorder:
             seconds = round(time.perf_counter() - started, 4)
             self._record(query, False, seconds, [], error=repr(error))
             self.consecutive_failures += 1
+            if self.cache_failures:
+                self._save(query, seconds, [], error=repr(error))
             raise
         seconds = round(time.perf_counter() - started, 4)
         self._record(query, False, seconds, results)
         self.consecutive_failures = 0 if results else self.consecutive_failures + 1
-        if self.cache_path is not None and results:
-            self.cache[query] = {"network_seconds": seconds, "results": results}
-            self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-            self.cache_path.write_text(
-                json.dumps(self.cache, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
+        if results or self.cache_failures:
+            self._save(query, seconds, results)
         return results
+
+    def _save(
+        self,
+        query: str,
+        network_seconds: float,
+        results: list[dict[str, Any]],
+        error: str | None = None,
+    ) -> None:
+        """Guarda la búsqueda en la caché, si hay."""
+        if self.cache_path is None:
+            return
+        entry: dict[str, Any] = {
+            "network_seconds": network_seconds, "results": results
+        }
+        if error:
+            entry["error"] = error
+        self.cache[query] = entry
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        self.cache_path.write_text(
+            json.dumps(self.cache, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
 
     def _record(
         self,

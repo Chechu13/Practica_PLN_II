@@ -8,6 +8,7 @@ from scripts.agents.run_outputs import summarize_cost
 from scripts.agents.run_single_agent import (
     HuggingFaceGenerator,
     check_no_prompt_overlap,
+    sample_few_shot_examples,
     select_evaluation_data,
     select_pilot_examples,
 )
@@ -184,9 +185,59 @@ def test_evaluation_data_is_test_split_by_default():
     assert test[0] not in selected
 
 
+def test_pilot_excludes_few_shot_examples():
+    train = [
+        {**item, "has_context": True, "context": "text", "answer": "answer"}
+        for item in make_train_data()
+    ]
+    solved = sample_few_shot_examples(train, 4, seed=42)
+
+    _, selected = select_evaluation_data(train, [], 14, seed=42)
+
+    # 16 respondibles menos los 4 ejemplos: caben justo las 12 que se piden.
+    assert len(solved) == 4
+    assert sum(item["has_answer"] for item in selected) == 12
+    assert not any(item in selected for item in solved)
+
+
 def test_question_already_solved_in_prompt_is_rejected():
     data = [{"question": "Who wrote Hamlet?", "has_answer": True}]
 
     check_no_prompt_overlap(data, "Another prompt")
     with pytest.raises(ValueError, match="Who wrote Hamlet"):
         check_no_prompt_overlap(data, "Question:\nWho wrote Hamlet?\nAnswer: ...")
+
+
+def make_sampling_data():
+    """40 preguntas de train: 32 respondibles y 8 no respondibles."""
+    return [
+        {
+            "question_id": f"q{i:03d}", "question": f"question {i}?",
+            "answer": "answer", "context": "text",
+            "has_answer": i % 5 != 0, "has_context": True,
+        }
+        for i in range(40)
+    ]
+
+
+def test_skipped_sample_does_not_overlap_and_keeps_the_proportion():
+    train = make_sampling_data()
+    solved = sample_few_shot_examples(train, 4, seed=42)
+
+    _, first = select_evaluation_data(train, [], 15)
+    _, second = select_evaluation_data(train, [], 15, skip_examples=15)
+
+    assert [item["has_answer"] for item in second] == [True] * 12 + [False] * 3
+    assert not any(item in first or item in solved for item in second)
+    assert select_evaluation_data(train, [], 15, skip_examples=0) == ("train", first)
+
+
+def test_new_sample_fails_when_there_are_not_enough_questions():
+    # Quedan 5 no respondibles tras saltar 3, y una muestra de 30 pide 6.
+    with pytest.raises(ValueError, match="6 no respondibles, y quedan 16 y 5"):
+        select_evaluation_data(make_sampling_data(), [], 30, skip_examples=15)
+
+
+def test_skipping_without_pilot_does_not_run_the_test_split():
+    with pytest.raises(ValueError, match="--pilot-train-examples"):
+        select_evaluation_data(make_sampling_data(), [], 0, skip_examples=15)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -17,10 +18,13 @@ from scripts.agents.run_outputs import (  # noqa: E402
     run_evaluation,
 )
 from scripts.agents.run_single_agent import (  # noqa: E402
+    DEFAULT_FEW_SHOT_EXAMPLES,
     HuggingFaceGenerator,
     add_comparison_arguments,
     add_pilot_argument,
     build_retriever,
+    build_system_prompt,
+    check_no_prompt_overlap,
     check_web_cache,
     describe_code_version,
     describe_model,
@@ -29,6 +33,9 @@ from scripts.agents.run_single_agent import (  # noqa: E402
 )
 from scripts.experiments.infer_and_evaluate import load_model  # noqa: E402
 from src.agents.multi_agent import MultiAgentPipeline  # noqa: E402
+from src.agents.multi_agent.pipeline import SYNTHESIZER_PROMPT  # noqa: E402
+
+SHORT_SYNTHESIZER_PROMPT = ROOT / "prompts" / "synthesizer_short_few_shot.md"
 
 
 def parse_args() -> argparse.Namespace:
@@ -48,11 +55,50 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", default="auto")
     add_pilot_argument(parser)
     add_comparison_arguments(parser)
+    parser.add_argument(
+        "--skip-train-examples",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Salta las preguntas que elegiría --pilot-train-examples N.",
+    )
+    parser.add_argument(
+        "--cache-web-failures",
+        action="store_true",
+        help="Guarda y reproduce también las búsquedas vacías o con error "
+        "(requiere --web-cache).",
+    )
+    parser.add_argument(
+        "--short-synthesizer",
+        action="store_true",
+        help="El Synthesizer pide la respuesta más corta y lleva los ejemplos "
+        "few-shot del agente único.",
+    )
     parser.add_argument("--max-steps", type=int, default=3)
     parser.add_argument("--max-extractor-queries", type=int, default=2)
     parser.add_argument("--max-validation-retries", type=int, default=1)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "results" / "agents" / "multi_agent")
     return parser.parse_args()
+
+
+def build_short_synthesizer_prompt(train_data: list[dict[str, Any]], seed: int) -> str:
+    """Rellena el prompt corto con los mismos ejemplos que el agente único.
+
+    El Synthesizer recibe la evidencia como JSON, así que el contexto de cada
+    ejemplo también es JSON, pero solo con ``id`` y ``context``: la evidencia
+    real lleva más campos. La elección de ejemplos no depende de su formato.
+    """
+    formatted = [
+        {**item, "context": json.dumps(
+            {"evidence": [{"id": "C1", "context": item["context"]}]},
+            ensure_ascii=False,
+        )} if item.get("context") else item
+        for item in train_data
+    ]
+    return build_system_prompt(
+        SHORT_SYNTHESIZER_PROMPT, "few-shot", formatted,
+        DEFAULT_FEW_SHOT_EXAMPLES, seed,
+    )
 
 
 def main() -> None:
@@ -80,13 +126,22 @@ def main() -> None:
         args.questions, args.contexts, args.test_size, args.seed
     )
     evaluated_split, evaluation_data = select_evaluation_data(
-        train_data, test_data, args.pilot_train_examples
+        train_data, test_data, args.pilot_train_examples, args.seed,
+        args.skip_train_examples,
     )
+    synthesizer_prompt = (
+        build_short_synthesizer_prompt(train_data, args.seed)
+        if args.short_synthesizer else SYNTHESIZER_PROMPT
+    )
+    check_no_prompt_overlap(evaluation_data, synthesizer_prompt)
     check_web_cache(evaluated_split, args.web_cache)
+    if args.cache_web_failures and args.web_cache is None:
+        raise ValueError("--cache-web-failures necesita --web-cache.")
     check_output_dir(args.output_dir)
     code_version = describe_code_version()
     retriever = build_retriever(
-        args.retriever, args.context_index, device, args.web_cache
+        args.retriever, args.context_index, device, args.web_cache,
+        args.cache_web_failures,
     )
     model, tokenizer = load_model(
         args.model, args.adapter, device, args.load_in_4bit
@@ -100,6 +155,7 @@ def main() -> None:
         max_steps=args.max_steps,
         max_extractor_queries=args.max_extractor_queries,
         max_validation_retries=args.max_validation_retries,
+        synthesizer_prompt=synthesizer_prompt,
     )
 
     config = vars(args).copy()
@@ -114,8 +170,9 @@ def main() -> None:
         **code_version,
         "package_versions": describe_packages(),
         "architecture": "five_autonomous_agents_langgraph",
-        # Cada agente lleva su prompt en el código, no en prompts/.
+        # Cada agente lleva su prompt en el código, salvo el Synthesizer corto.
         "resolved_prompt": "src/agents/multi_agent/pipeline.py",
+        "synthesizer_prompt": synthesizer_prompt,
         "roles": ["planner", "step_definer", "extractor", "synthesizer", "validator"],
     })
 

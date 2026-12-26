@@ -121,7 +121,7 @@ def main() -> None:
         args.few_shot_examples, args.seed,
     )
     evaluated_split, evaluation_data = select_evaluation_data(
-        train_data, test_data, args.pilot_train_examples
+        train_data, test_data, args.pilot_train_examples, args.seed
     )
     check_no_prompt_overlap(evaluation_data, system_prompt)
     check_web_cache(evaluated_split, args.web_cache)

@@ -29,6 +29,10 @@ from src.preprocess.preprocess import prepare_dataset  # noqa: E402
 from src.retrieval.web_search_recorder import WebSearchRecorder  # noqa: E402
 
 
+# Ejemplos resueltos que lleva por defecto el prompt few-shot.
+DEFAULT_FEW_SHOT_EXAMPLES = 4
+
+
 class HuggingFaceGenerator:
     """Adapt the project's existing Transformers inference to AnswerGenerator.
 
@@ -216,7 +220,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--few-shot-examples",
         type=int,
-        default=4,
+        default=DEFAULT_FEW_SHOT_EXAMPLES,
         help="Número de ejemplos few-shot tomados exclusivamente del train split.",
     )
     parser.add_argument("--test-size", type=float, default=0.2)
@@ -226,6 +230,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", default="auto")
     add_pilot_argument(parser)
     add_comparison_arguments(parser)
+    parser.add_argument(
+        "--skip-train-examples",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Salta las preguntas que elegiría --pilot-train-examples N.",
+    )
+    parser.add_argument(
+        "--cache-web-failures",
+        action="store_true",
+        help="Guarda y reproduce también las búsquedas vacías o con error "
+        "(requiere --web-cache).",
+    )
     parser.add_argument(
         "--output-dir",
         type=Path,
@@ -253,6 +270,22 @@ def load_splits(
     return list(train_data), list(test_data)
 
 
+def sample_few_shot_examples(
+    train_data: list[dict[str, Any]], n_examples: int, seed: int
+) -> list[dict[str, Any]]:
+    """Elige los ejemplos del prompt entre las preguntas respondibles de train."""
+    eligible = [
+        item for item in train_data
+        if item.get("has_answer")
+        and item.get("has_context")
+        and item.get("question")
+        and item.get("answer")
+        and item.get("context")
+    ]
+    # Deterministic sampling, isolated from the test split to prevent leakage.
+    return random.Random(seed).sample(eligible, min(n_examples, len(eligible)))
+
+
 def select_pilot_examples(
     train_data: list[dict[str, Any]], n_examples: int
 ) -> list[dict[str, Any]]:
@@ -269,7 +302,11 @@ def select_pilot_examples(
     if n_answerable < 1:
         raise ValueError("--pilot-train-examples debe ser al menos 2.")
     if len(answerable) < n_answerable or len(unanswerable) < n_unanswerable:
-        raise ValueError("No hay suficientes preguntas de train para la prueba.")
+        raise ValueError(
+            "No hay suficientes preguntas de train para la prueba: se piden "
+            f"{n_answerable} respondibles y {n_unanswerable} no respondibles, y "
+            f"quedan {len(answerable)} y {len(unanswerable)}."
+        )
     return answerable[:n_answerable] + unanswerable[:n_unanswerable]
 
 
@@ -277,10 +314,33 @@ def select_evaluation_data(
     train_data: list[dict[str, Any]],
     test_data: list[dict[str, Any]],
     pilot_examples: int,
+    seed: int = 42,
+    skip_examples: int = 0,
 ) -> tuple[str, list[dict[str, Any]]]:
-    """Devuelve el nombre de la partición que se ejecuta y sus preguntas."""
+    """Devuelve el nombre de la partición que se ejecuta y sus preguntas.
+
+    En train quita los ejemplos del prompt few-shot en todos los sistemas,
+    también en los que no los usan, para que reciban las mismas preguntas.
+    ``skip_examples`` quita además las que elegiría una prueba de ese tamaño,
+    para obtener una muestra nueva.
+    """
+    if skip_examples and not pilot_examples:
+        raise ValueError("--skip-train-examples necesita --pilot-train-examples.")
     if pilot_examples:
-        return "train", select_pilot_examples(train_data, pilot_examples)
+        examples = sample_few_shot_examples(
+            train_data, DEFAULT_FEW_SHOT_EXAMPLES, seed
+        )
+        solved = {item["question"] for item in examples}
+        candidates = [item for item in train_data if item["question"] not in solved]
+        if skip_examples:
+            used = {
+                item["question_id"]
+                for item in select_pilot_examples(candidates, skip_examples)
+            }
+            candidates = [
+                item for item in candidates if item["question_id"] not in used
+            ]
+        return "train", select_pilot_examples(candidates, pilot_examples)
     return "test", test_data
 
 
@@ -364,24 +424,15 @@ def build_system_prompt(
     if prompt_mode == "zero-shot":
         return template
 
-    eligible = [
-        item for item in train_data
-        if item.get("has_answer")
-        and item.get("has_context")
-        and item.get("question")
-        and item.get("answer")
-        and item.get("context")
-    ]
     if n_examples <= 0:
         raise ValueError("--few-shot-examples debe ser mayor que cero.")
-    if len(eligible) < n_examples:
+    examples = sample_few_shot_examples(train_data, n_examples, seed)
+    if len(examples) < n_examples:
         raise ValueError(
             f"Se solicitaron {n_examples} ejemplos few-shot, pero solo hay "
-            f"{len(eligible)} ejemplos respondibles con contexto en train."
+            f"{len(examples)} ejemplos respondibles con contexto en train."
         )
 
-    # Deterministic sampling, isolated from the test split to prevent leakage.
-    examples = random.Random(seed).sample(eligible, n_examples)
     replacements: dict[str, str] = {}
     for index, example in enumerate(examples, start=1):
         replacements[f"example_{index}_context"] = example["context"]
@@ -418,6 +469,7 @@ def build_retriever(
     index_path: Path,
     device: torch.device,
     web_cache: Path | None = None,
+    cache_failures: bool = False,
 ) -> SingleContextRetriever:
     from src.training.finetuning import create_retriever
 
@@ -430,7 +482,7 @@ def build_retriever(
         if web_cache is not None:
             raise ValueError(f"{retriever_name} no busca en la web: sobra --web-cache.")
         return SingleContextRetriever(retriever)
-    web_search = WebSearchRecorder(web_retriever.search, web_cache)
+    web_search = WebSearchRecorder(web_retriever.search, web_cache, cache_failures)
     web_retriever.search = web_search
     return SingleContextRetriever(retriever, web_search)
 
@@ -494,17 +546,21 @@ def main() -> None:
         args.seed,
     )
     evaluated_split, evaluation_data = select_evaluation_data(
-        train_data, test_data, args.pilot_train_examples
+        train_data, test_data, args.pilot_train_examples, args.seed,
+        args.skip_train_examples,
     )
     check_no_prompt_overlap(evaluation_data, system_prompt)
     check_web_cache(evaluated_split, args.web_cache)
+    if args.cache_web_failures and args.web_cache is None:
+        raise ValueError("--cache-web-failures necesita --web-cache.")
     check_output_dir(args.output_dir)
     code_version = describe_code_version()
 
     retriever = None
     if args.context_mode == "retrieved":
         retriever = build_retriever(
-            args.retriever, args.context_index, device, args.web_cache
+            args.retriever, args.context_index, device, args.web_cache,
+            args.cache_web_failures,
         )
     elif args.context_mode == "original":
         retriever = SingleContextRetriever(

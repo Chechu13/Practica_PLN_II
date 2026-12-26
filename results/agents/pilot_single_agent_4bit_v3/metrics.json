@@ -1,0 +1,86 @@
+{
+  "overall": {
+    "exact_match": 60.0,
+    "f1_score": 60.0,
+    "bleu_score": 60.0,
+    "rouge_score": 60.0,
+    "total_evaluated": 5
+  },
+  "answerable": {
+    "exact_match": 75.0,
+    "f1_score": 75.0,
+    "bleu_score": 75.0,
+    "rouge_score": 75.0,
+    "total_evaluated": 4
+  },
+  "unanswerable": {
+    "exact_match": 0.0,
+    "f1_score": 0.0,
+    "bleu_score": 0.0,
+    "rouge_score": 0.0,
+    "total_evaluated": 1
+  },
+  "abstention": {
+    "coverage": {
+      "count": 5,
+      "total": 5,
+      "percent": 100.0
+    },
+    "correct_abstentions": {
+      "count": 0,
+      "total": 1,
+      "percent": 0.0
+    },
+    "undue_abstentions": {
+      "count": 0,
+      "total": 4,
+      "percent": 0.0
+    },
+    "false_accepts": {
+      "count": 1,
+      "total": 1,
+      "percent": 100.0
+    }
+  },
+  "cost": {
+    "total_llm_calls": 5,
+    "mean_llm_calls": 1.0,
+    "total_input_tokens": 6055,
+    "mean_input_tokens": 1211.0,
+    "total_output_tokens": 32,
+    "mean_output_tokens": 6.4,
+    "total_truncated_calls": 0,
+    "total_token_limit_calls": 0,
+    "total_invalid_json_calls": 0,
+    "total_web_searches": 3,
+    "total_web_cache_hits": 3,
+    "total_web_failed_searches": 0,
+    "total_network_seconds": 0,
+    "total_cache_saved_seconds": 5.1639,
+    "mean_latency_seconds": 1.2724,
+    "p95_latency_seconds": 1.7352,
+    "gpu_peak_allocated_gib": 5.95,
+    "gpu_peak_reserved_gib": 6.01
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 0,
+      "total": 0,
+      "percent": null
+    },
+    "affected_question_ids": []
+  },
+  "errors": {
+    "count": 0,
+    "total": 5,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 5,
+    "processed_questions": 5
+  }
+}

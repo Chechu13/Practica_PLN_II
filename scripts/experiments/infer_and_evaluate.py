@@ -44,10 +44,27 @@ def load_test_data(
     return test_data
 
 
+def build_4bit_config(device: torch.device) -> Any:
+    """Misma cuantización NF4 que usan los scripts de QLoRA del proyecto."""
+    from transformers import BitsAndBytesConfig
+
+    if device.type != "cuda":
+        raise ValueError("La carga en 4 bits requiere CUDA.")
+    return BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_quant_type="nf4",
+        bnb_4bit_use_double_quant=True,
+        bnb_4bit_compute_dtype=(
+            torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        ),
+    )
+
+
 def load_model(
     model_name: str,
     adapter_path: str | None,
     device: torch.device,
+    load_in_4bit: bool = False,
 ) -> tuple[Any, Any]:
     from transformers import (
         AutoConfig,
@@ -70,15 +87,26 @@ def load_model(
         if config.is_encoder_decoder
         else AutoModelForCausalLM
     )
-    dtype = torch.float16 if device.type == "cuda" else torch.float32
-    model = model_class.from_pretrained(model_name, torch_dtype=dtype)
+    if load_in_4bit:
+        quantization = build_4bit_config(device)
+        model = model_class.from_pretrained(
+            model_name,
+            quantization_config=quantization,
+            torch_dtype=quantization.bnb_4bit_compute_dtype,
+            device_map={"": device.index or 0},
+        )
+    else:
+        dtype = torch.float16 if device.type == "cuda" else torch.float32
+        model = model_class.from_pretrained(model_name, torch_dtype=dtype)
 
     if adapter_path:
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, adapter_path)
 
-    model.to(device)
+    # En 4 bits, device_map ya ha colocado el modelo en la GPU.
+    if not load_in_4bit:
+        model.to(device)
     model.eval()
     return model, tokenizer
 
@@ -119,7 +147,14 @@ def generate_prediction(
     device: torch.device,
     max_length: int,
     max_new_tokens: int,
+    token_usage: dict[str, Any] | None = None,
 ) -> tuple[str, float, int]:
+    """Genera una respuesta y devuelve texto, segundos y tokens generados.
+
+    Si se pasa ``token_usage``, se rellena con los tokens de entrada (los que
+    recibe el modelo, después de truncar) y los de salida, y se indica si el
+    prompt no cabía y si la respuesta se cortó por ``max_new_tokens``.
+    """
     is_encoder_decoder = bool(model.config.is_encoder_decoder)
     prompt = build_input_text(
         question, context, system_prompt, tokenizer, is_encoder_decoder
@@ -145,6 +180,17 @@ def generate_prediction(
     elapsed = time.perf_counter() - started
 
     generated_ids = outputs if is_encoder_decoder else outputs[:, input_tokens:]
+    if token_usage is not None:
+        token_usage["input_tokens"] = input_tokens
+        token_usage["output_tokens"] = int(generated_ids.shape[1])
+        # Se tokeniza sin límite para saber si de verdad se perdió texto.
+        prompt_tokens = len(tokenizer(prompt)["input_ids"])
+        token_usage["prompt_tokens"] = prompt_tokens
+        token_usage["truncated"] = prompt_tokens > input_tokens
+        token_usage["hit_token_limit"] = (
+            generated_ids.shape[1] >= max_new_tokens
+            and int(generated_ids[0, -1]) != tokenizer.eos_token_id
+        )
     prediction = tokenizer.batch_decode(
         generated_ids, skip_special_tokens=True
     )[0].strip()

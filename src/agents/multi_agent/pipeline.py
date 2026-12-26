@@ -49,6 +49,7 @@ class Agent:
     def __init__(self, llm: Any, max_new_tokens: int = 256) -> None:
         self.llm = llm
         self.max_new_tokens = max_new_tokens
+        self.invalid_json_calls = 0
 
     def ask(self, instruction: str, question: str, context: str = "") -> str:
         return self.llm.generate(
@@ -56,6 +57,18 @@ class Agent:
             context=context,
             system_prompt=instruction,
         ).strip()
+
+    def ask_json(
+        self, required_key: str, instruction: str, question: str, context: str = ""
+    ) -> dict[str, Any]:
+        """Pide un JSON y cuenta las respuestas que no traen la clave pedida.
+
+        El recuento solo sirve para el análisis: no cambia lo que se devuelve.
+        """
+        parsed = _json_object(self.ask(instruction, question, context))
+        if required_key not in parsed:
+            self.invalid_json_calls += 1
+        return parsed
 
     @staticmethod
     def record(state: QAState, role: str, **payload: Any) -> list[dict[str, Any]]:
@@ -77,8 +90,7 @@ class PlannerAgent(Agent):
             "answer. Return JSON with keys goal, information_needs (array), "
             "strategy, needs_multiple_steps (boolean)."
         )
-        raw = self.ask(prompt, state["question"])
-        plan = _json_object(raw) or {
+        plan = self.ask_json("information_needs", prompt, state["question"]) or {
             "goal": state["question"],
             "information_needs": [state["question"]],
             "strategy": "Retrieve evidence directly relevant to the question.",
@@ -119,12 +131,12 @@ class StepDefinerAgent(Agent):
             "dependency that must be resolved first. Do not turn one question "
             "into paraphrases. Return JSON: {\"steps\":[...]}. Do not answer."
         )
-        raw = self.ask(
+        parsed = self.ask_json(
+            "steps",
             prompt,
             state["question"],
             json.dumps(state.get("plan", {}), ensure_ascii=False),
         )
-        parsed = _json_object(raw)
         steps = parsed.get("steps", [])
         if not isinstance(steps, list):
             steps = []
@@ -178,7 +190,8 @@ class ExtractorAgent(Agent):
             "and propose one focused alternative query. Never answer. "
             "Return one JSON object with coverage, relevant_ids, next_query, reason."
         )
-        raw = self.ask(
+        decision = self.ask_json(
+            "coverage",
             prompt,
             question,
             json.dumps({
@@ -191,7 +204,6 @@ class ExtractorAgent(Agent):
                 "attempt": attempt,
             }, ensure_ascii=False),
         )
-        decision = _json_object(raw)
         valid_ids = {item["id"] for item in candidates}
         relevant_ids = decision.get("relevant_ids", [])
         if not isinstance(relevant_ids, list):
@@ -213,10 +225,9 @@ class ExtractorAgent(Agent):
         plan = state.get("plan", {})
         pending = list(state.get("subtasks", [])) or [question]
         evidence: list[dict[str, Any]] = list(state.get("evidence", []))
-        known = {
-            str(item.get("context_id") or item.get("context"))
-            for item in evidence
-        }
+        # Se comparan los textos: una misma URL puede dar fragmentos distintos y
+        # un mismo texto puede llegar desde varias.
+        known = {item["context"] for item in evidence}
         decisions: list[dict[str, Any]] = []
 
         for task in pending:
@@ -225,10 +236,8 @@ class ExtractorAgent(Agent):
             for attempt in range(self.max_queries):
                 result = self.retriever.retrieve(query) or {}
                 context = str(result.get("context") or "").strip()
-                context_id = str(result.get("context_id") or "")
                 candidates: list[dict[str, Any]] = []
-                key = context_id or context
-                if context and key not in known:
+                if context and context not in known:
                     candidates.append({
                         "id": f"C{len(evidence) + len(candidates) + 1}",
                         "query": query,
@@ -246,9 +255,10 @@ class ExtractorAgent(Agent):
                     question, plan, task, task_candidates, attempt + 1
                 )
                 relevant = set(decision.get("relevant_ids", []))
-                for item in task_candidates:
+                # Los pasajes de evidence ya están guardados: solo se añaden nuevos.
+                for item in candidates:
                     if item["id"] in relevant:
-                        known.add(str(item.get("context_id") or item["context"]))
+                        known.add(item["context"])
                         evidence.append(item)
                 task_covered = decision.get("coverage") == "sufficient"
                 decisions.append({
@@ -349,8 +359,9 @@ class ValidatorAgent(Agent):
             "draft_answer": draft,
             "evidence": evidence,
         }, ensure_ascii=False)
-        raw = self.ask(prompt, state["question"], payload)
-        validation = _json_object(raw)
+        validation = self.ask_json(
+            "supported", prompt, state["question"], payload
+        )
         if validation.get("supported") not in (True, False):
             validation = {
                 "supported": False,
@@ -389,6 +400,10 @@ class MultiAgentPipeline:
         self.extractor = ExtractorAgent(llm, retriever, max_queries=max_extractor_queries)
         self.synthesizer = SynthesizerAgent(llm)
         self.validator = ValidatorAgent(llm)
+        self.agents = (
+            self.planner, self.step_definer, self.extractor,
+            self.synthesizer, self.validator,
+        )
         self.max_validation_retries = max_validation_retries
         self.graph = self._build_graph()
 
@@ -444,6 +459,8 @@ class MultiAgentPipeline:
             "trace": [],
             "evidence": [],
         }
+        for agent in self.agents:
+            agent.invalid_json_calls = 0
         state = self.graph.invoke(initial)
         validation = state.get("validation", {})
         answer = state.get("draft_answer", "") if validation.get("supported") else ""
@@ -453,4 +470,7 @@ class MultiAgentPipeline:
             "evidence": state.get("evidence", []),
             "validation": validation,
             "trace": state.get("trace", []),
+            "invalid_json_calls": sum(
+                agent.invalid_json_calls for agent in self.agents
+            ),
         }

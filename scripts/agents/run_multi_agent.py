@@ -2,9 +2,7 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
-import time
 from pathlib import Path
 from typing import Any
 
@@ -13,15 +11,23 @@ import torch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from scripts.agents.run_outputs import (  # noqa: E402
+    check_output_dir,
+    describe_packages,
+    run_evaluation,
+)
 from scripts.agents.run_single_agent import (  # noqa: E402
     HuggingFaceGenerator,
+    add_comparison_arguments,
+    add_pilot_argument,
     build_retriever,
+    check_web_cache,
+    describe_code_version,
+    describe_model,
     load_splits,
+    select_evaluation_data,
 )
-from scripts.experiments.infer_and_evaluate import (  # noqa: E402
-    evaluate_by_answer_status,
-    load_model,
-)
+from scripts.experiments.infer_and_evaluate import load_model  # noqa: E402
 from src.agents.multi_agent import MultiAgentPipeline  # noqa: E402
 
 
@@ -40,6 +46,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-length", type=int, default=2048)
     parser.add_argument("--max-new-tokens", type=int, default=320)
     parser.add_argument("--device", default="auto")
+    add_pilot_argument(parser)
+    add_comparison_arguments(parser)
     parser.add_argument("--max-steps", type=int, default=3)
     parser.add_argument("--max-extractor-queries", type=int, default=2)
     parser.add_argument("--max-validation-retries", type=int, default=1)
@@ -71,8 +79,18 @@ def main() -> None:
     train_data, test_data = load_splits(
         args.questions, args.contexts, args.test_size, args.seed
     )
-    retriever = build_retriever(args.retriever, args.context_index, device)
-    model, tokenizer = load_model(args.model, args.adapter, device)
+    evaluated_split, evaluation_data = select_evaluation_data(
+        train_data, test_data, args.pilot_train_examples
+    )
+    check_web_cache(evaluated_split, args.web_cache)
+    check_output_dir(args.output_dir)
+    code_version = describe_code_version()
+    retriever = build_retriever(
+        args.retriever, args.context_index, device, args.web_cache
+    )
+    model, tokenizer = load_model(
+        args.model, args.adapter, device, args.load_in_4bit
+    )
     llm = HuggingFaceGenerator(
         model, tokenizer, device, args.max_length, args.max_new_tokens
     )
@@ -84,45 +102,37 @@ def main() -> None:
         max_validation_retries=args.max_validation_retries,
     )
 
-    rows: list[dict[str, Any]] = []
-    for index, sample in enumerate(test_data, start=1):
-        started = time.perf_counter()
-        result = pipeline.run(sample["question"])
-        rows.append({
-            "question": sample["question"],
-            "reference": sample["answer"],
-            "prediction": result["answer"],
-            "has_answer": sample["has_answer"],
-            "retriever": args.retriever,
-            "latency_seconds": round(time.perf_counter() - started, 4),
-            "evidence": result["evidence"],
-            "validation": result["validation"],
-            "trace": result["trace"],
-        })
-        print(f"[{index}/{len(test_data)}] {result['answer'][:100]}")
-
-    metrics = evaluate_by_answer_status(rows)
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / "predictions.json").write_text(
-        json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    (args.output_dir / "metrics.json").write_text(
-        json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
     config = vars(args).copy()
     config.update({
         "device_resolved": str(device),
         "train_examples": len(train_data),
         "test_examples": len(test_data),
+        "evaluated_split": evaluated_split,
+        "evaluated_examples": len(evaluation_data),
+        "web_cache_used": args.web_cache is not None,
+        **describe_model(model, args.model, args.load_in_4bit),
+        **code_version,
+        "package_versions": describe_packages(),
         "architecture": "five_autonomous_agents_langgraph",
+        # Cada agente lleva su prompt en el código, no en prompts/.
+        "resolved_prompt": "src/agents/multi_agent/pipeline.py",
         "roles": ["planner", "step_definer", "extractor", "synthesizer", "validator"],
     })
-    (args.output_dir / "experiment_config.json").write_text(
-        json.dumps(config, ensure_ascii=False, indent=2, default=str),
-        encoding="utf-8",
+
+    def answer_question(question: str) -> dict[str, Any]:
+        result = pipeline.run(question)
+        return {
+            "prediction": result["answer"],
+            "retriever": args.retriever,
+            "evidence": result["evidence"],
+            "validation": result["validation"],
+            "trace": result["trace"],
+            "invalid_json_calls": result["invalid_json_calls"],
+        }
+
+    run_evaluation(
+        evaluation_data, answer_question, llm, retriever, args.output_dir, config
     )
-    print(json.dumps(metrics, ensure_ascii=False, indent=2))
-    print(f"Resultados guardados en: {args.output_dir}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,44 @@
+question_id,causa,agente,acierta_agente_unico,dudoso,nota
+q228,validator_rechaza_borrador_correcto,validator,si,si,"Borrador igual a la referencia. La pregunta contradice el pasaje: el experto rechaza la teoria, no la propone"
+q078,sin_evidencia_limite_retriever,retriever,no,si,La web habla de otras tipografias; la referencia solo encaja con su contexto original
+q066,sin_evidencia_limite_retriever,retriever,no,no,La web da otros años; el Validator aprueba un borrador incorrecto
+q287,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Falta el tratamiento King
+q202,sin_evidencia_fallo_web,web,no,si,Las tres primeras busquedas vacias; ademas el Planner divide la pregunta. Al agente unico tambien le fallo la web
+q312,validator_rechaza_borrador_correcto,validator,si,si,Borrador con el dato correcto pero en frase larga: sin el rechazo tampoco habria EM
+q153,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Frase completa en lugar del fragmento
+q262,synthesizer_correcto_otra_redaccion,synthesizer,si,no,Frase completa en lugar del fragmento
+q222,validator_rechaza_borrador_correcto,validator,si,no,"Borrador igual a la referencia, rechazado dos veces aunque el pasaje da esa calle como ubicacion actual"
+q345,sin_evidencia_limite_retriever,retriever,no,no,Pasaje local irrelevante aceptado por puntuacion: no se busca en la web
+q197,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Añade la unidad de porcentaje
+q132,synthesizer_correcto_otra_redaccion,synthesizer,si,no,Añade la conversion a km2
+q328,sin_evidencia_limite_retriever,retriever,no,no,La web devuelve resultados sin la respuesta
+q019,synthesizer_incorrecto_con_evidencia,synthesizer,no,no,Elige a otra persona de la misma lista; el pasaje identifica al fundador
+q139,validator_rechaza_borrador_correcto,validator,si,no,"Borrador igual a la referencia, rechazado dos veces por exigir una precision que la pregunta no necesita"
+q079,sin_evidencia_limite_retriever,retriever,no,no,Pasaje local irrelevante aceptado por puntuacion: no se busca en la web
+q018,synthesizer_incorrecto_con_evidencia,synthesizer,no,si,La respuesta estaba en el primer pasaje; la segunda consulta del Extractor añade otro que desvia
+q104,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Lista con coma en lugar de and
+q148,synthesizer_correcto_otra_redaccion,synthesizer,si,no,Añade la palabra period
+q265,sin_evidencia_limite_retriever,retriever,no,no,La web describe un caso parecido de otra empresa
+q059,synthesizer_incorrecto_con_evidencia,synthesizer,si,no,Invierte la direccion geografica que da el pasaje
+q147,sin_evidencia_limite_retriever,retriever,no,no,Se acepta un pasaje local sobre otro autor
+q292,sin_evidencia_limite_retriever,retriever,no,no,La web devuelve resultados sin la respuesta
+q015,synthesizer_incorrecto_con_evidencia,synthesizer,no,no,Incluye la especie que la palabra additional excluye; el Validator lo rechaza bien
+q220,synthesizer_abstencion_con_evidencia,synthesizer,si,si,"El pasaje contiene la respuesta, pero no dice de forma explicita que el nombre venga de ahi"
+q006,sin_evidencia_limite_retriever,retriever,no,si,"La web enumera otros objetos: respuesta apoyada, pero distinta de la referencia"
+q253,synthesizer_correcto_otra_redaccion,synthesizer,no,no,"Mismas palabras en otro orden: F1 1,00 y EM 0"
+q158,sin_evidencia_limite_retriever,retriever,si,no,Misma consulta que el agente unico: a este le fallo la web y uso el pasaje local bueno; aqui la web lo desplaza
+q196,sin_evidencia_limite_retriever,retriever,no,no,La web devuelve resultados sin la respuesta
+q232,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Frase completa en lugar del fragmento
+q092,sin_evidencia_fallo_web,web,no,no,Las dos busquedas vacias y pasaje local irrelevante; igual en el agente unico
+q069,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Fecha completa; la referencia solo tiene el año
+q301,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Frase completa en lugar del fragmento
+q143,sin_evidencia_limite_retriever,retriever,no,si,La web contradice la referencia
+q344,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Parrafo largo que contiene la referencia
+q037,synthesizer_correcto_otra_redaccion,synthesizer,si,no,Frase completa en lugar del fragmento
+q067,validator_rechaza_borrador_correcto,validator,no,no,"Borrador igual a la referencia, rechazado por el articulo inicial; en el reintento el Synthesizer se abstiene"
+q086,synthesizer_correcto_otra_redaccion,synthesizer,no,no,Singular con antenna; la referencia es el plural sin esa palabra
+q295,synthesizer_correcto_otra_redaccion,synthesizer,si,no,Lista con coma en lugar de and the
+q296,synthesizer_correcto_otra_redaccion,synthesizer,si,no,Frase completa en lugar del fragmento
+q266,synthesizer_incorrecto_con_evidencia,synthesizer,no,si,"Respuesta incompleta, falta el material; el Validator la rechaza con un motivo erroneo"
+q167,validator_rechaza_borrador_correcto,validator,no,si,Borrador correcto con la edad en cifras y no en letra: sin el rechazo tampoco habria EM
+q095,entrada_sin_sentido_aceptada,retriever,no,no,Supera el filtro de preguntas del retriever y ningun agente posterior la detiene

@@ -1,0 +1,96 @@
+{
+  "overall": {
+    "exact_match": 62.0,
+    "f1_score": 70.38,
+    "bleu_score": 67.67,
+    "rouge_score": 71.02,
+    "total_evaluated": 100
+  },
+  "answerable": {
+    "exact_match": 56.25,
+    "f1_score": 66.73,
+    "bleu_score": 63.34,
+    "rouge_score": 67.53,
+    "total_evaluated": 80
+  },
+  "unanswerable": {
+    "exact_match": 85.0,
+    "f1_score": 85.0,
+    "bleu_score": 85.0,
+    "rouge_score": 85.0,
+    "total_evaluated": 20
+  },
+  "abstention": {
+    "coverage": {
+      "count": 75,
+      "total": 100,
+      "percent": 75.0
+    },
+    "correct_abstentions": {
+      "count": 17,
+      "total": 20,
+      "percent": 85.0
+    },
+    "undue_abstentions": {
+      "count": 8,
+      "total": 80,
+      "percent": 10.0
+    },
+    "false_accepts": {
+      "count": 3,
+      "total": 20,
+      "percent": 15.0
+    }
+  },
+  "cost": {
+    "total_llm_calls": 85,
+    "mean_llm_calls": 0.85,
+    "total_input_tokens": 107395,
+    "mean_input_tokens": 1073.95,
+    "total_output_tokens": 587,
+    "mean_output_tokens": 5.87,
+    "total_truncated_calls": 0,
+    "total_token_limit_calls": 0,
+    "total_invalid_json_calls": 0,
+    "total_web_searches": 37,
+    "total_web_cache_hits": 3,
+    "total_web_failed_searches": 9,
+    "total_network_seconds": 61.709,
+    "total_cache_saved_seconds": 5.1639,
+    "mean_latency_seconds": 1.6405,
+    "p95_latency_seconds": 3.5873,
+    "gpu_peak_allocated_gib": 6.23,
+    "gpu_peak_reserved_gib": 8.42
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 9,
+      "total": 34,
+      "percent": 26.47
+    },
+    "affected_question_ids": [
+      "q007",
+      "q202",
+      "q060",
+      "q116",
+      "q158",
+      "q092",
+      "q289",
+      "q125",
+      "q279"
+    ]
+  },
+  "errors": {
+    "count": 0,
+    "total": 100,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 100,
+    "processed_questions": 100
+  }
+}

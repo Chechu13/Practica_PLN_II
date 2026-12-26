@@ -1,0 +1,95 @@
+{
+  "overall": {
+    "exact_match": 80.0,
+    "f1_score": 84.57,
+    "bleu_score": 83.41,
+    "rouge_score": 84.21,
+    "total_evaluated": 70
+  },
+  "answerable": {
+    "exact_match": 74.07,
+    "f1_score": 80.0,
+    "bleu_score": 78.5,
+    "rouge_score": 79.53,
+    "total_evaluated": 54
+  },
+  "unanswerable": {
+    "exact_match": 100.0,
+    "f1_score": 100.0,
+    "bleu_score": 100.0,
+    "rouge_score": 100.0,
+    "total_evaluated": 16
+  },
+  "abstention": {
+    "coverage": {
+      "count": 49,
+      "total": 70,
+      "percent": 70.0
+    },
+    "correct_abstentions": {
+      "count": 16,
+      "total": 16,
+      "percent": 100.0
+    },
+    "undue_abstentions": {
+      "count": 5,
+      "total": 54,
+      "percent": 9.26
+    },
+    "false_accepts": {
+      "count": 0,
+      "total": 16,
+      "percent": 0.0
+    }
+  },
+  "cost": {
+    "total_llm_calls": 59,
+    "mean_llm_calls": 0.84,
+    "total_input_tokens": 75207,
+    "mean_input_tokens": 1074.39,
+    "total_output_tokens": 696,
+    "mean_output_tokens": 9.94,
+    "total_truncated_calls": 1,
+    "total_token_limit_calls": 1,
+    "total_invalid_json_calls": 0,
+    "total_web_searches": 26,
+    "total_web_cache_hits": 0,
+    "total_web_failed_searches": 8,
+    "total_network_seconds": 96.7643,
+    "total_cache_saved_seconds": 0,
+    "mean_latency_seconds": 2.5638,
+    "p95_latency_seconds": 7.9994,
+    "gpu_peak_allocated_gib": 6.65,
+    "gpu_peak_reserved_gib": 7.72
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 8,
+      "total": 26,
+      "percent": 30.77
+    },
+    "affected_question_ids": [
+      "q077",
+      "q045",
+      "q195",
+      "q119",
+      "q113",
+      "q249",
+      "q076",
+      "q179"
+    ]
+  },
+  "errors": {
+    "count": 0,
+    "total": 70,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 70,
+    "processed_questions": 70
+  }
+}

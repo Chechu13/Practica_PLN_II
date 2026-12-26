@@ -1,0 +1,86 @@
+{
+  "overall": {
+    "exact_match": 64.29,
+    "f1_score": 72.34,
+    "bleu_score": 70.6,
+    "rouge_score": 74.17,
+    "total_evaluated": 70
+  },
+  "answerable": {
+    "exact_match": 60.71,
+    "f1_score": 70.79,
+    "bleu_score": 68.6,
+    "rouge_score": 73.07,
+    "total_evaluated": 56
+  },
+  "unanswerable": {
+    "exact_match": 78.57,
+    "f1_score": 78.57,
+    "bleu_score": 78.57,
+    "rouge_score": 78.57,
+    "total_evaluated": 14
+  },
+  "abstention": {
+    "coverage": {
+      "count": 51,
+      "total": 70,
+      "percent": 72.86
+    },
+    "correct_abstentions": {
+      "count": 11,
+      "total": 14,
+      "percent": 78.57
+    },
+    "undue_abstentions": {
+      "count": 8,
+      "total": 56,
+      "percent": 14.29
+    },
+    "false_accepts": {
+      "count": 3,
+      "total": 14,
+      "percent": 21.43
+    }
+  },
+  "cost": {
+    "total_llm_calls": 63,
+    "mean_llm_calls": 0.9,
+    "total_input_tokens": 80126,
+    "mean_input_tokens": 1144.66,
+    "total_output_tokens": 367,
+    "mean_output_tokens": 5.24,
+    "total_truncated_calls": 0,
+    "total_token_limit_calls": 0,
+    "total_invalid_json_calls": 0,
+    "total_web_searches": 31,
+    "total_web_cache_hits": 31,
+    "total_web_failed_searches": 0,
+    "total_network_seconds": 0,
+    "total_cache_saved_seconds": 91.845,
+    "mean_latency_seconds": 1.0537,
+    "p95_latency_seconds": 1.522,
+    "gpu_peak_allocated_gib": 6.4,
+    "gpu_peak_reserved_gib": 8.81
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 0,
+      "total": 0,
+      "percent": null
+    },
+    "affected_question_ids": []
+  },
+  "errors": {
+    "count": 0,
+    "total": 70,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 70,
+    "processed_questions": 70
+  }
+}

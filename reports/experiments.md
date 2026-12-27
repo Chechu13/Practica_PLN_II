@@ -2,7 +2,7 @@
 
 Cada fila es una ejecución. Los resultados anteriores al 2026-12-26 están en `results/` y resumidos en el `README.md`; todavía no se han pasado a este registro.
 
-Las predicciones y las cachés web de E-001 a E-007 solo están en local, porque contienen fragmentos de páginas web de terceros.
+Las predicciones y las cachés web de E-001 a E-011 solo están en local, porque contienen fragmentos de páginas web de terceros.
 
 ## Resumen
 
@@ -15,6 +15,10 @@ Las predicciones y las cachés web de E-001 a E-007 solo están en local, porque
 | E-005 | 2026-12-26 | Cinco agentes, Synthesizer actual | train (otras 70) | 54,29 | 64,74 | 5,84 | 14,80 s* | `results/agents/train70b_multi_agent_4bit/` |
 | E-006 | 2026-12-26 | Cinco agentes, Synthesizer con respuestas cortas | train (otras 70) | 62,86 | 70,11 | 5,76 | 12,70 s* | `results/agents/train70b_multi_agent_4bit_short/` |
 | E-007 | 2026-12-26 | Agente único | train (las mismas 70 que E-005) | 64,29 | 72,34 | 0,90 | 1,05 s* | `results/agents/train70b_single_agent_4bit/` |
+| E-008 | 2026-12-27 | Cinco agentes, Synthesizer con respuestas cortas | test (70) | 64,29 | 68,05 | 5,34 | 13,91 s | `results/agents/test_multi_agent_4bit_short/` |
+| E-009 | 2026-12-27 | Agente único, 3.072 tokens de entrada | test (70) | 74,29 | 79,76 | 0,84 | 1,63 s | `results/agents/test_single_agent_4bit_3072/` |
+| E-010 | 2026-12-27 | Cinco agentes, base de T-004 | train (140) | 60,71 | 64,64 | 5,52 | 17,19 s* | `results/agents/train140_multi_agent_4bit_base/` |
+| E-011 | 2026-12-27 | Cinco agentes, 3 pasajes para el Extractor (A) | train (las mismas 140 que E-010) | 67,86 | 71,06 | 5,82 | 15,16 s* | `results/agents/train140_multi_agent_4bit_a/` |
 
 \* Con caché web: no se puede comparar con la latencia de test.
 
@@ -245,3 +249,160 @@ Los dos 40, solo E-007 5, solo E-006 4 y ninguno 21. El detalle está en `compar
 
 ### Conclusión
 Con los mismos ejemplos no se observa una diferencia clara de EM entre los dos sistemas. El agente único acierta más preguntas respondibles y los cinco agentes se abstienen mejor, pero ninguna de las dos diferencias es clara por separado. Los cinco agentes hacen 6,4 veces más llamadas y usan 2,8 veces más tokens de entrada sin mejorar el resultado total.
+
+## E-008 y E-009: los dos sistemas en test con los mismos ejemplos
+
+**Pregunta:** ¿hay diferencia en test entre los cinco agentes con respuestas cortas y el agente único cuando los dos llevan los mismos 4 ejemplos?
+
+### Configuración
+Igual que E-001 y E-002, salvo:
+- **Prompt de los cinco agentes:** Synthesizer con respuestas cortas (`--short-synthesizer`), la versión elegida en train con E-005 y E-006.
+- **Entrada:** 3.072 tokens como máximo en los dos.
+- **Código:** commit `364c6eb`, sin cambios pendientes.
+- **Orden:** primero E-008 y después E-009, con búsqueda web en vivo, sin caché ni reintentos.
+
+**Lectura:** la misma que en E-007, hay diferencia clara solo si el IC 95 % de la diferencia de EM no contiene el 0. No consta un criterio anotado para estas dos ejecuciones antes de lanzarlas.
+
+**Validez:** las 70 preguntas completas en las dos, sin errores ni entradas cortadas. Como máximo hubo 5 búsquedas en vivo fallidas seguidas en E-008 y 4 en E-009; el límite de anulación es 10.
+
+**Pasada no usada:** `results/agents/test_multi_agent_4bit_v2/` quedó interrumpida en 29 de 70 preguntas y se lanzó sin `--short-synthesizer`, con 2.048 tokens. No tiene métricas y no se usa en ningún resultado.
+
+### Resultados
+
+| Medida | E-008, cinco agentes | E-009, agente único |
+|---|---|---|
+| EM / F1, total | 64,29 / 68,05 | 74,29 / 79,76 |
+| EM / F1, respondibles | 57,41 / 62,29 | 68,52 / 75,62 |
+| EM / F1, no respondibles | 87,50 / 87,50 | 93,75 / 93,75 |
+| Cobertura | 42 de 70 | 47 de 70 |
+| Abstenciones indebidas | 14 de 54 | 8 de 54 |
+| Falsos aceptados | 2 de 16 | 1 de 16 |
+| Llamadas al modelo, total | 374 | 59 |
+| Tokens de entrada / salida, total | 181.648 / 17.176 | 76.719 / 395 |
+| Latencia media / p95 | 13,91 s / 38,65 s | 1,63 s / 3,24 s |
+| Latencia media sin tiempo de red | 10,15 s | 0,98 s |
+| Búsquedas web sin resultado o con error | 23 de 53 | 10 de 26 |
+| Memoria máxima de GPU asignada | 6,42 GiB | 6,95 GiB |
+
+**Diferencia E-008 menos E-009** (mismo bootstrap que en E-001 y E-002):
+- EM: -10,00 puntos, IC 95 % de -22,86 a 2,86. No hay diferencia clara.
+- F1: -11,71 puntos, IC 95 % de -24,51 a 1,24.
+
+Aciertan los dos 37 preguntas, solo E-008 8, solo E-009 15 y ninguno 10. La prueba exacta de McNemar, añadida después, da p = 0,21.
+
+No se han analizado los fallos pregunta a pregunta, para no sacar mejoras del test.
+
+### Limitaciones
+- **Test ya usado:** estas 70 preguntas se evaluaron antes en E-001, E-002 y en configuraciones anteriores del agente único. Los fallos de E-001 y E-002 se revisaron a mano, así que ya no es una muestra nueva.
+- **Web en vivo:** cada sistema pudo recibir resultados distintos para la misma pregunta.
+- **Una sola ejecución** por sistema. El agente único pasa de 80,00 de EM en E-001 a 74,29 en E-009, con otro límite de entrada, otro commit y otras búsquedas en vivo. El intervalo no recoge esa variación entre ejecuciones.
+- **No demuestra que sean equivalentes:** con 70 preguntas el intervalo es ancho.
+
+### Conclusión
+La estimación favorece al agente único en EM y F1, pero ninguno de los dos intervalos excluye el 0. Los cinco agentes hacen 6,3 veces más llamadas, usan 2,4 veces más tokens de entrada y tardan 8,5 veces más por pregunta, sin que se observe una mejora.
+
+## E-010 y E-011: más pasajes para el Extractor (A), y opciones B y C
+
+**Pregunta:** ¿mejora el sistema de cinco agentes con alguno de estos tres cambios del flujo?
+- **A** (`--extractor-passages 3`): el Extractor recibe hasta 3 pasajes por consulta en vez de 1.
+- **B** (`--accept-repeated-draft`): se acepta el borrador que el Synthesizer repite después de un rechazo del Validator.
+- **C** (`--skip-step-definer`): no se llama al modelo en el Step Definer si el plan tiene un solo paso.
+
+### Configuración
+Igual que E-006, salvo:
+- **Datos:** 140 preguntas de train (`configs/train_question_ids_t004.txt`): 106 respondibles sin usar y 34 no respondibles reutilizadas de E-003 a E-007. Los dos grupos se informan por separado.
+- **Entrada:** 4.096 tokens como máximo. La entrada más larga tuvo 2.758.
+- **Web:** caché nueva, `results/agents/web_cache/train_t004.json`, que guarda también las búsquedas fallidas. Se ejecutó primero E-010 y después E-011.
+- **Código:** commit `015ad24`, sin cambios pendientes.
+- **Diferencia entre las dos:** E-010 no lleva opciones y E-011 lleva solo A.
+
+**B y C no se han ejecutado con el modelo.** Solo quitan llamadas, así que se calculan pasando por el pipeline las respuestas guardadas de E-010 y E-011. Sin opciones se reproducen exactamente las 140 respuestas y trazas de cada pasada. Para repetirlo hacen falta las predicciones locales:
+
+```
+python scripts/agents/replay_flow_options.py --base results/agents/train140_multi_agent_4bit_base --variant results/agents/train140_multi_agent_4bit_a
+```
+
+**Criterio, fijado antes de ejecutar:**
+- **A, comparación principal:** se queda si el IC 95 % de la mejora de EM en las 106 respondibles queda por encima de 0 y añade como mucho 1 falso aceptado en las 34 no respondibles. Si no es concluyente, no se activa.
+- **B:** se queda si gana aciertos y cumple el mismo límite de falsos aceptados.
+- **C:** se queda.
+- B, C y las combinaciones son secundarias.
+
+**Validez:** mismas 140 preguntas, sin errores ni entradas cortadas.
+
+### Resultados de A
+
+| Medida | E-010, base | E-011, A |
+|---|---|---|
+| EM / F1, 106 respondibles | 50,94 / 56,13 | 59,43 / 63,66 |
+| EM / F1, 34 no respondibles | 91,18 / 91,18 | 94,12 / 94,12 |
+| Cobertura | 72 de 140 | 77 de 140 |
+| Abstenciones indebidas | 37 de 106 | 31 de 106 |
+| Falsos aceptados | 3 de 34 | 2 de 34 |
+| Llamadas al modelo, total | 773 | 815 |
+| Tokens de entrada / salida, total | 383.951 / 37.921 | 516.293 / 40.753 |
+| Búsquedas web: en vivo / de la caché | 120 / 1 | 52 / 77 |
+| Búsquedas en vivo sin resultado o con error | 55 de 120 | 24 de 52 |
+
+**Diferencia E-011 menos E-010 en las 106 respondibles** (mismo bootstrap que en E-001 y E-002):
+- EM: +8,49 puntos (de 54 a 63 aciertos), IC 95 % de 0,00 a 16,98. El límite inferior es exactamente 0, no un redondeo. **No se cumple el criterio.**
+- F1: +7,53 puntos, IC 95 % de -0,49 a 15,65.
+
+Ganan 15 preguntas y pierden 6. La prueba exacta de McNemar, añadida después, da p = 0,078.
+
+### Resultados de B y C
+
+| Configuración | EM / F1, 106 respondibles | EM y F1, 34 no respondibles | Abstenciones indebidas | Falsos aceptados | Llamadas | Tokens de entrada / salida |
+|---|---|---|---|---|---|---|
+| Base (E-010) | 50,94 / 56,13 | 91,18 | 37 | 3 | 773 | 383.951 / 37.921 |
+| Base + B | 58,49 / 65,29 | 85,29 | 24 | 5 | 758 | 375.383 / 36.664 |
+| Base + C | 50,94 / 56,13 | 91,18 | 37 | 3 | 637 | 360.747 / 35.223 |
+| Base + B + C | 58,49 / 65,29 | 85,29 | 24 | 5 | 622 | 352.179 / 33.966 |
+| A (E-011) | 59,43 / 63,66 | 94,12 | 31 | 2 | 815 | 516.293 / 40.753 |
+| A + B | 66,04 / 71,61 | 85,29 | 17 | 5 | 798 | 505.231 / 39.287 |
+| A + C | 59,43 / 63,66 | 94,12 | 31 | 2 | 679 | 493.089 / 38.055 |
+| A + B + C | 66,04 / 71,61 | 85,29 | 17 | 5 | 662 | 482.027 / 36.589 |
+
+Diferencias pareadas. Con C, sola o combinada, son las mismas, porque C no cambia ninguna respuesta:
+
+| Comparación | EM, respondibles (IC 95 %) | F1, respondibles (IC 95 %) | EM, no respondibles (IC 95 %) | Falsos aceptados |
+|---|---|---|---|---|
+| Base + B menos base | +7,55 (2,83 a 13,21) | +9,16 (4,32 a 14,74) | -5,88 (-14,71 a 0,00) | +2 |
+| A + B menos A | +6,60 (1,89 a 11,32) | +7,95 (3,25 a 13,23) | -8,82 (-20,59 a 0,00) | +3 |
+| A + B menos base | +15,09 (6,60 a 24,53) | +15,48 (6,77 a 24,51) | -5,88 (-14,71 a 0,00) | +2 |
+
+- **B no cumple el criterio.** Gana aciertos, 8 sobre la base y 7 sobre A, pero añade 2 falsos aceptados respecto a la base (q136 y q317), y el límite era 1. En las respondibles no puede perder aciertos, porque solo cambia abstenciones por respuestas: ese intervalo no mide su daño.
+  - Sobre la base acepta 15 borradores: 8 aciertos (q300, q036, q311, q135, q166, q293, q188 y q071), 5 respuestas que el EM cuenta como fallo (q269, q259, q306, q054 y q050) y los 2 falsos aceptados.
+  - Sobre A acepta 17: 7 aciertos (q300, q200, q311, q135, q166, q293 y q188), 7 fallos (q061, q269, q190, q259, q105, q054 y q050) y 3 falsos aceptados (q136, q317 y q218).
+- **C se queda, según el criterio.** Da las mismas 140 respuestas con 136 llamadas menos en cada pasada: un 18 % menos sobre la base y un 17 % sobre A. Los tokens de entrada bajan un 6 % y un 4 %.
+
+### De dónde sale el cambio de A
+Clasificación de las 21 respondibles que cambian de EM, según las trazas y lo que apoya la respuesta. La hizo una sola persona o agente, después de ver los resultados.
+
+| Origen | Ganan | Pierden |
+|---|---|---|
+| Un pasaje alternativo con la respuesta | 8 | 0 |
+| Una búsqueda web distinta | 4 | 4 |
+| Otra cosa: con el mismo pasaje, un agente decide distinto | 3 | 2 |
+| **Total** | **15** | **6** |
+
+- **Pasaje alternativo:** en q213, q156, q264, q214 y q121, la base nunca recuperó la respuesta. En q201, q318 y q320 ya la tenía, y el alternativo la refuerza; en q201 solo cambia la redacción («Wilhelm Röntgen»).
+- **Búsqueda web distinta:** ganan q004, q260, q189 y q276, y pierden q342, q171, q040 y q021. En q021 cambia «four» por «4», que es correcto pero falla en EM.
+- **Otra cosa:**
+  - Ganan q138, q036 y q071. En q036 el pasaje llega como alternativo, pero la base también lo tenía y el Validator lo rechazó.
+  - Pierden q200, por rechazo del Validator, y q062, porque el Extractor descarta entre 3 pasajes el que antes aceptaba.
+
+**Cuánto puede deberse a la web:**
+- **Las consultas repetidas no influyen.** Las 73 consultas web comunes a las dos pasadas salieron de la caché en E-011, también las fallidas, y dieron lo mismo. Cada una de las 172 consultas distintas se buscó en vivo una sola vez.
+- **Las consultas nuevas sí pueden influir.** Con más pasajes, el Extractor propone otras consultas, y las 52 búsquedas en vivo de E-011 son de este tipo. Su resultado depende también de si el buscador respondía en ese momento: falló el 46 % en las dos pasadas.
+- **En total, 8 de los 21 cambios** se apoyan en una búsqueda distinta: 4 a favor y 4 en contra. El saldo es 0, así que no se ve que la web explique la mejora neta de 9 aciertos. No se puede saber qué habría pasado con otras respuestas del buscador.
+
+### Limitaciones
+- **No respondibles reutilizadas:** las 34 ya se usaron en el diagnóstico que dio lugar a estos cambios. Con 34, uno o dos falsos aceptados deciden el veredicto de B.
+- **Una sola ejecución** por pasada, en train. El intervalo recoge la variación entre preguntas, no entre ejecuciones ni del buscador.
+- **Varias comparaciones:** las de B, C y las combinaciones son secundarias y no se corrigen por su número.
+- **Caché compartida:** la segunda pasada reutiliza búsquedas de la primera, así que las latencias no se pueden comparar.
+- **Averías guardadas en la caché:** las 79 búsquedas fallidas de `train_t004.json`, de 172, son errores técnicos: 76 `TimeoutException` y 3 errores de conexión. Ninguna es una búsqueda que respondiera sin resultados. En esas consultas el sistema se quedó sin evidencia web por un fallo del buscador, y E-011 reprodujo 35 de esos fallos desde la caché.
+
+### Conclusión
+A no cumple el criterio: la estimación es positiva y añade aciertos sin aumentar los falsos aceptados, pero el intervalo de EM incluye el 0. El resultado no es concluyente, que no es lo mismo que demostrar que A no sirve. Además gasta un 34 % más de tokens de entrada. B recupera aciertos a cambio de más falsos aceptados de los permitidos, y tampoco cumple. C sí se queda: ahorra llamadas sin cambiar ninguna respuesta. Con el criterio fijado, el único cambio que se activa es C.

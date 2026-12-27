@@ -1,0 +1,101 @@
+{
+  "overall": {
+    "exact_match": 64.29,
+    "f1_score": 68.05,
+    "bleu_score": 66.97,
+    "rouge_score": 67.62,
+    "total_evaluated": 70
+  },
+  "answerable": {
+    "exact_match": 57.41,
+    "f1_score": 62.29,
+    "bleu_score": 60.89,
+    "rouge_score": 61.73,
+    "total_evaluated": 54
+  },
+  "unanswerable": {
+    "exact_match": 87.5,
+    "f1_score": 87.5,
+    "bleu_score": 87.5,
+    "rouge_score": 87.5,
+    "total_evaluated": 16
+  },
+  "abstention": {
+    "coverage": {
+      "count": 42,
+      "total": 70,
+      "percent": 60.0
+    },
+    "correct_abstentions": {
+      "count": 14,
+      "total": 16,
+      "percent": 87.5
+    },
+    "undue_abstentions": {
+      "count": 14,
+      "total": 54,
+      "percent": 25.93
+    },
+    "false_accepts": {
+      "count": 2,
+      "total": 16,
+      "percent": 12.5
+    }
+  },
+  "cost": {
+    "total_llm_calls": 374,
+    "mean_llm_calls": 5.34,
+    "total_input_tokens": 181648,
+    "mean_input_tokens": 2594.97,
+    "total_output_tokens": 17176,
+    "mean_output_tokens": 245.37,
+    "total_truncated_calls": 0,
+    "total_token_limit_calls": 0,
+    "total_invalid_json_calls": 5,
+    "total_web_searches": 53,
+    "total_web_cache_hits": 0,
+    "total_web_failed_searches": 23,
+    "total_network_seconds": 263.7872,
+    "total_cache_saved_seconds": 0,
+    "mean_latency_seconds": 13.9146,
+    "p95_latency_seconds": 38.6463,
+    "gpu_peak_allocated_gib": 6.42,
+    "gpu_peak_reserved_gib": 6.6
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 23,
+      "total": 53,
+      "percent": 43.4
+    },
+    "affected_question_ids": [
+      "q304",
+      "q227",
+      "q124",
+      "q045",
+      "q195",
+      "q294",
+      "q119",
+      "q042",
+      "q208",
+      "q337",
+      "q108",
+      "q046",
+      "q181",
+      "q179"
+    ]
+  },
+  "errors": {
+    "count": 0,
+    "total": 70,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 70,
+    "processed_questions": 70
+  }
+}

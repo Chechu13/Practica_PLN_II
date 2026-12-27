@@ -22,6 +22,7 @@ from scripts.agents.run_outputs import (  # noqa: E402
 )
 from scripts.experiments.infer_and_evaluate import (  # noqa: E402
     generate_prediction,
+    get_stop_token_ids,
     load_model,
 )
 from src.agents.single_agent import SingleAgent  # noqa: E402
@@ -47,12 +48,14 @@ class HuggingFaceGenerator:
         device: torch.device,
         max_length: int,
         max_new_tokens: int,
+        enable_thinking: bool | None = None,
     ) -> None:
         self.model = model
         self.tokenizer = tokenizer
         self.device = device
         self.max_length = max_length
         self.max_new_tokens = max_new_tokens
+        self.enable_thinking = enable_thinking
         self.calls: list[dict[str, Any]] = []
 
     def reset_usage(self) -> None:
@@ -82,6 +85,7 @@ class HuggingFaceGenerator:
             self.max_length,
             self.max_new_tokens,
             token_usage,
+            self.enable_thinking,
         )
         self.calls.append({**token_usage, "raw_output": answer})
         return answer
@@ -479,6 +483,31 @@ def describe_model(
     }
 
 
+def choose_thinking_mode(adapter: str | None) -> bool | None:
+    """Desactiva el razonamiento, salvo que se use un adaptador.
+
+    Los adaptadores del proyecto se entrenaron con la plantilla por defecto, y
+    cambiarla les daría una entrada distinta de la de su entrenamiento.
+    """
+    return None if adapter else False
+
+
+def describe_generation(llm: HuggingFaceGenerator) -> dict[str, Any]:
+    """Devuelve los ajustes de generación que dependen del modelo.
+
+    ``repetition_penalty`` y ``suppress_tokens`` vienen del ``generation_config``
+    del modelo y se aplican aunque no haya muestreo; ``None`` si no los define.
+    """
+    generation_config = getattr(llm.model, "generation_config", None)
+    return {
+        # None: el que traiga por defecto la plantilla de chat.
+        "enable_thinking": llm.enable_thinking,
+        "stop_token_ids": get_stop_token_ids(llm.tokenizer),
+        "repetition_penalty": getattr(generation_config, "repetition_penalty", None),
+        "suppress_tokens": getattr(generation_config, "suppress_tokens", None),
+    }
+
+
 def build_system_prompt(
     prompt_path: Path,
     prompt_mode: str,
@@ -638,7 +667,8 @@ def main() -> None:
         args.model, args.adapter, device, args.load_in_4bit
     )
     llm = HuggingFaceGenerator(
-        model, tokenizer, device, args.max_length, args.max_new_tokens
+        model, tokenizer, device, args.max_length, args.max_new_tokens,
+        choose_thinking_mode(args.adapter),
     )
     agent = SingleAgent(llm, retriever, system_prompt)
 
@@ -652,6 +682,7 @@ def main() -> None:
         "question_ids": question_ids,
         "web_cache_used": args.web_cache is not None,
         **describe_model(model, args.model, args.load_in_4bit),
+        **describe_generation(llm),
         **code_version,
         "package_versions": describe_packages(),
         "resolved_prompt": str(prompt_path),

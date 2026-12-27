@@ -26,7 +26,9 @@ from scripts.agents.run_single_agent import (  # noqa: E402
     build_system_prompt,
     check_no_prompt_overlap,
     check_web_cache,
+    choose_thinking_mode,
     describe_code_version,
+    describe_generation,
     describe_model,
     load_splits,
     read_question_ids,
@@ -170,7 +172,8 @@ def main() -> None:
         args.model, args.adapter, device, args.load_in_4bit
     )
     llm = HuggingFaceGenerator(
-        model, tokenizer, device, args.max_length, args.max_new_tokens
+        model, tokenizer, device, args.max_length, args.max_new_tokens,
+        choose_thinking_mode(args.adapter),
     )
     pipeline = MultiAgentPipeline(
         llm,
@@ -194,6 +197,7 @@ def main() -> None:
         "question_ids": question_ids,
         "web_cache_used": args.web_cache is not None,
         **describe_model(model, args.model, args.load_in_4bit),
+        **describe_generation(llm),
         **code_version,
         "package_versions": describe_packages(),
         "architecture": "five_autonomous_agents_langgraph",

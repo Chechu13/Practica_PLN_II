@@ -117,7 +117,14 @@ def build_input_text(
     system_prompt: str,
     tokenizer: Any,
     is_encoder_decoder: bool,
+    enable_thinking: bool | None = None,
 ) -> str:
+    """Escribe la entrada con la plantilla de chat del modelo, si tiene.
+
+    Con ``enable_thinking=False`` se pide a la plantilla que no abra el modo de
+    razonamiento; las que no lo tienen, como la de Qwen2.5, ignoran la opción.
+    Con ``None`` se deja el comportamiento por defecto de la plantilla.
+    """
     user_content = (
         f"Context:\n{context or 'No context is available.'}\n\n"
         f"Question: {question}"
@@ -127,6 +134,9 @@ def build_input_text(
         and getattr(tokenizer, "chat_template", None)
         and hasattr(tokenizer, "apply_chat_template")
     ):
+        options = (
+            {} if enable_thinking is None else {"enable_thinking": enable_thinking}
+        )
         return tokenizer.apply_chat_template(
             [
                 {"role": "system", "content": system_prompt},
@@ -134,8 +144,46 @@ def build_input_text(
             ],
             tokenize=False,
             add_generation_prompt=True,
+            **options,
         )
     return f"{system_prompt}\n\n{user_content}\n\nAnswer:"
+
+
+def get_stop_token_ids(tokenizer: Any) -> list[int]:
+    """Devuelve los tokens que terminan la respuesta, según el tokenizador.
+
+    En Qwen, ``eos_token`` ya es la marca que cierra el turno. Gemma 4 cierra el
+    turno con otra, que declara aparte como ``eot_token``.
+    """
+    candidates = [
+        getattr(tokenizer, name, None) for name in ("eos_token_id", "eot_token_id")
+    ]
+    return [token_id for token_id in candidates if token_id is not None]
+
+
+def remove_reasoning(token_ids: list[int], tokenizer: Any) -> list[int]:
+    """Quita los bloques de razonamiento cerrados y conserva el resto.
+
+    Solo actúa si el tokenizador declara ``eoc_token``, la marca que cierra el
+    razonamiento: es el caso de Gemma 4, no el de Qwen. Un bloque empieza en su
+    marca de apertura. También cuenta si la salida empieza por ``thought``,
+    porque Gemma a veces repite solo el final del bloque que ya le abrió la
+    plantilla. Con un cierre suelto se quita solo la marca, para no perder una
+    respuesta escrita antes. Un bloque sin cerrar se deja, para que se vea.
+    """
+    start = getattr(tokenizer, "soc_token_id", None)
+    end = getattr(tokenizer, "eoc_token_id", None)
+    while end is not None and end in token_ids:
+        close = token_ids.index(end)
+        before = token_ids[:close]
+        if tokenizer.decode(before).startswith("thought\n"):
+            first = 0
+        elif start in before:
+            first = before.index(start)
+        else:
+            first = close
+        token_ids = token_ids[:first] + token_ids[close + 1:]
+    return token_ids
 
 
 def generate_prediction(
@@ -148,17 +196,22 @@ def generate_prediction(
     max_length: int,
     max_new_tokens: int,
     token_usage: dict[str, Any] | None = None,
+    enable_thinking: bool | None = None,
 ) -> tuple[str, float, int]:
     """Genera una respuesta y devuelve texto, segundos y tokens generados.
 
     Si se pasa ``token_usage``, se rellena con los tokens de entrada (los que
     recibe el modelo, después de truncar) y los de salida, y se indica si el
-    prompt no cabía y si la respuesta se cortó por ``max_new_tokens``.
+    prompt no cabía, si la respuesta se cortó por ``max_new_tokens`` y cuántos
+    de los tokens de salida eran de razonamiento y se han quitado del texto. Si
+    se ha quitado alguno, se guarda también el texto sin recortar.
     """
     is_encoder_decoder = bool(model.config.is_encoder_decoder)
     prompt = build_input_text(
-        question, context, system_prompt, tokenizer, is_encoder_decoder
+        question, context, system_prompt, tokenizer, is_encoder_decoder,
+        enable_thinking,
     )
+    stop_token_ids = get_stop_token_ids(tokenizer)
     inputs = tokenizer(
         prompt,
         return_tensors="pt",
@@ -175,11 +228,12 @@ def generate_prediction(
             max_new_tokens=max_new_tokens,
             do_sample=False,
             pad_token_id=tokenizer.pad_token_id,
-            eos_token_id=tokenizer.eos_token_id,
+            eos_token_id=stop_token_ids or None,
         )
     elapsed = time.perf_counter() - started
 
     generated_ids = outputs if is_encoder_decoder else outputs[:, input_tokens:]
+    answer_ids = remove_reasoning(generated_ids[0].tolist(), tokenizer)
     if token_usage is not None:
         token_usage["input_tokens"] = input_tokens
         token_usage["output_tokens"] = int(generated_ids.shape[1])
@@ -189,10 +243,18 @@ def generate_prediction(
         token_usage["truncated"] = prompt_tokens > input_tokens
         token_usage["hit_token_limit"] = (
             generated_ids.shape[1] >= max_new_tokens
-            and int(generated_ids[0, -1]) != tokenizer.eos_token_id
+            and int(generated_ids[0, -1]) not in stop_token_ids
         )
+        token_usage["reasoning_tokens"] = (
+            int(generated_ids.shape[1]) - len(answer_ids)
+        )
+        if token_usage["reasoning_tokens"]:
+            # Con las marcas, para poder comprobar qué se ha quitado.
+            token_usage["untrimmed_output"] = tokenizer.decode(
+                generated_ids[0].tolist()
+            )
     prediction = tokenizer.batch_decode(
-        generated_ids, skip_special_tokens=True
+        [answer_ids], skip_special_tokens=True
     )[0].strip()
     return prediction, elapsed, int(generated_ids.shape[1])
 

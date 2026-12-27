@@ -29,6 +29,7 @@ from scripts.agents.run_single_agent import (  # noqa: E402
     describe_code_version,
     describe_model,
     load_splits,
+    read_question_ids,
     select_evaluation_data,
 )
 from scripts.experiments.infer_and_evaluate import load_model  # noqa: E402
@@ -74,6 +75,25 @@ def parse_args() -> argparse.Namespace:
         help="El Synthesizer pide la respuesta más corta y lleva los ejemplos "
         "few-shot del agente único.",
     )
+    parser.add_argument(
+        "--extractor-passages",
+        type=int,
+        choices=(1, 2, 3),
+        default=1,
+        help="Pasajes por consulta que recibe el Extractor (más de 1 requiere "
+        "fallback_v3).",
+    )
+    parser.add_argument(
+        "--accept-repeated-draft",
+        action="store_true",
+        help="Acepta el borrador si el Synthesizer lo repite después de que el "
+        "Validator lo rechace.",
+    )
+    parser.add_argument(
+        "--skip-step-definer",
+        action="store_true",
+        help="No llama al modelo en el Step Definer si el plan tiene un solo paso.",
+    )
     parser.add_argument("--max-steps", type=int, default=3)
     parser.add_argument("--max-extractor-queries", type=int, default=2)
     parser.add_argument("--max-validation-retries", type=int, default=1)
@@ -109,6 +129,8 @@ def main() -> None:
         raise ValueError("Los límites de pasos y consultas deben ser positivos.")
     if args.max_validation_retries < 0:
         raise ValueError("--max-validation-retries no puede ser negativo.")
+    if args.extractor_passages > 1 and args.retriever != "fallback_v3":
+        raise ValueError("--extractor-passages mayor que 1 necesita fallback_v3.")
     if args.max_length <= 0 or args.max_new_tokens <= 0:
         raise ValueError("Los límites de tokens deben ser positivos.")
     if not args.context_index.is_file():
@@ -125,9 +147,10 @@ def main() -> None:
     train_data, test_data = load_splits(
         args.questions, args.contexts, args.test_size, args.seed
     )
+    question_ids = read_question_ids(args.train_question_ids)
     evaluated_split, evaluation_data = select_evaluation_data(
         train_data, test_data, args.pilot_train_examples, args.seed,
-        args.skip_train_examples,
+        args.skip_train_examples, question_ids,
     )
     synthesizer_prompt = (
         build_short_synthesizer_prompt(train_data, args.seed)
@@ -156,6 +179,9 @@ def main() -> None:
         max_extractor_queries=args.max_extractor_queries,
         max_validation_retries=args.max_validation_retries,
         synthesizer_prompt=synthesizer_prompt,
+        extractor_passages=args.extractor_passages,
+        accept_repeated_draft=args.accept_repeated_draft,
+        skip_step_definer=args.skip_step_definer,
     )
 
     config = vars(args).copy()
@@ -165,6 +191,7 @@ def main() -> None:
         "test_examples": len(test_data),
         "evaluated_split": evaluated_split,
         "evaluated_examples": len(evaluation_data),
+        "question_ids": question_ids,
         "web_cache_used": args.web_cache is not None,
         **describe_model(model, args.model, args.load_in_4bit),
         **code_version,
@@ -178,6 +205,12 @@ def main() -> None:
 
     def answer_question(question: str) -> dict[str, Any]:
         result = pipeline.run(question)
+        repeated = (
+            {"accepted_repeated_draft": bool(
+                result["validation"].get("accepted_by_repetition")
+            )}
+            if args.accept_repeated_draft else {}
+        )
         return {
             "prediction": result["answer"],
             "retriever": args.retriever,
@@ -185,6 +218,7 @@ def main() -> None:
             "validation": result["validation"],
             "trace": result["trace"],
             "invalid_json_calls": result["invalid_json_calls"],
+            **repeated,
         }
 
     run_evaluation(

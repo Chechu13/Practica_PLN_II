@@ -35,6 +35,7 @@ class QAState(TypedDict, total=False):
     subtasks: list[str]
     evidence: list[dict[str, Any]]
     draft_answer: str
+    rejected_draft: str
     validation: dict[str, Any]
     final_answer: str
     retry_count: int
@@ -118,11 +119,22 @@ class StepDefinerAgent(Agent):
 
     role = "step_definer"
 
-    def __init__(self, llm: Any, max_steps: int = 3) -> None:
+    def __init__(
+        self, llm: Any, max_steps: int = 3, skip_single_step: bool = False
+    ) -> None:
         super().__init__(llm)
         self.max_steps = max_steps
+        self.skip_single_step = skip_single_step
 
     def run(self, state: QAState) -> dict[str, Any]:
+        single_step = state.get("plan", {}).get("needs_multiple_steps") is not True
+        if self.skip_single_step and single_step:
+            # Con un solo paso, la respuesta del modelo se descartaría más abajo.
+            steps = [state["question"]]
+            return {
+                "subtasks": steps,
+                "trace": self.record(state, self.role, subtasks=steps, skipped=True),
+            }
         prompt = (
             "You are the Step Definer agent. Create the smallest useful set of "
             "non-overlapping retrieval questions. For a simple question, return "
@@ -148,7 +160,7 @@ class StepDefinerAgent(Agent):
         if not steps:
             steps = [state["question"]]
         # A simple plan must not be expanded into model-invented subtasks.
-        if state.get("plan", {}).get("needs_multiple_steps") is not True:
+        if single_step:
             steps = [state["question"]]
         return {
             "subtasks": steps,
@@ -161,10 +173,37 @@ class ExtractorAgent(Agent):
 
     role = "extractor"
 
-    def __init__(self, llm: Any, retriever: Any, max_queries: int = 2) -> None:
+    def __init__(
+        self, llm: Any, retriever: Any, max_queries: int = 2, n_passages: int = 1
+    ) -> None:
         super().__init__(llm)
         self.retriever = retriever
         self.max_queries = max_queries
+        self.n_passages = n_passages
+
+    def _find_candidates(
+        self, query: str, evidence: list[dict[str, Any]], known: set[str]
+    ) -> list[dict[str, Any]]:
+        """Busca y devuelve los pasajes que aún no están en la evidencia."""
+        options = {"n_passages": self.n_passages} if self.n_passages > 1 else {}
+        result = self.retriever.retrieve(query, **options) or {}
+        # Se sigue desde el id más alto y no desde len(evidence): si de tres
+        # candidatos solo se aceptó C3, contar evidencias volvería a dar C3.
+        last_id = max((int(item["id"][1:]) for item in evidence), default=0)
+        candidates: list[dict[str, Any]] = []
+        for passage in [result, *result.get("alternatives", [])]:
+            context = str(passage.get("context") or "").strip()
+            if context and context not in known:
+                candidates.append({
+                    "id": f"C{last_id + len(candidates) + 1}",
+                    "query": query,
+                    "context": context,
+                    "context_id": passage.get("context_id"),
+                    "source": passage.get("source"),
+                    "score": passage.get("score"),
+                    "metadata": passage.get("metadata", {}),
+                })
+        return candidates
 
     def _assess_evidence(
         self, question: str, plan: dict[str, Any], task: str,
@@ -234,19 +273,7 @@ class ExtractorAgent(Agent):
             query = task
             task_covered = False
             for attempt in range(self.max_queries):
-                result = self.retriever.retrieve(query) or {}
-                context = str(result.get("context") or "").strip()
-                candidates: list[dict[str, Any]] = []
-                if context and context not in known:
-                    candidates.append({
-                        "id": f"C{len(evidence) + len(candidates) + 1}",
-                        "query": query,
-                        "context": context,
-                        "context_id": result.get("context_id"),
-                        "source": result.get("source"),
-                        "score": result.get("score"),
-                        "metadata": result.get("metadata", {}),
-                    })
+                candidates = self._find_candidates(query, evidence, known)
                 # Reassess accepted passages against every current subtask.
                 # This allows one passage to support multiple facts, but never
                 # assumes relevance merely because it was accepted earlier.
@@ -261,12 +288,20 @@ class ExtractorAgent(Agent):
                         known.add(item["context"])
                         evidence.append(item)
                 task_covered = decision.get("coverage") == "sufficient"
-                decisions.append({
+                entry = {
                     "task": task,
                     "query": query,
                     "attempt": attempt + 1,
                     "decision": decision,
-                })
+                }
+                if self.n_passages > 1:
+                    # Relaciona los ids de relevant_ids con los pasajes vistos;
+                    # sus textos están en retrievals.
+                    entry["candidates"] = [
+                        {"id": item["id"], "context_id": item["context_id"]}
+                        for item in task_candidates
+                    ]
+                decisions.append(entry)
                 if task_covered:
                     break
                 next_query = decision.get("next_query")
@@ -321,10 +356,29 @@ class SynthesizerAgent(Agent):
         }
 
 
+def _normalize_draft(draft: str) -> str:
+    """Iguala mayúsculas y espacios, y quita como mucho un punto final.
+
+    Conserva los demás símbolos: ``C++`` y ``C#`` son respuestas distintas.
+    """
+    return " ".join(draft.casefold().split()).removesuffix(".")
+
+
 class ValidatorAgent(Agent):
     """Checks the answer against concrete evidence and decides next action."""
 
     role = "validator"
+
+    def __init__(self, llm: Any, accept_repeated_draft: bool = False) -> None:
+        super().__init__(llm)
+        self.accept_repeated_draft = accept_repeated_draft
+
+    def _is_repeated(self, draft: str, state: QAState) -> bool:
+        """Indica si el borrador es el mismo que se rechazó antes del reintento."""
+        normalized = _normalize_draft(draft)
+        return bool(normalized) and normalized == _normalize_draft(
+            state.get("rejected_draft", "")
+        )
 
     def run(self, state: QAState) -> dict[str, Any]:
         draft = state.get("draft_answer", "").strip()
@@ -344,6 +398,17 @@ class ValidatorAgent(Agent):
                 "supported": False,
                 "issues": ["There is no evidence to support the answer."],
                 "follow_up_queries": [],
+            }
+            return {
+                "validation": validation,
+                "trace": self.record(state, self.role, validation=validation),
+            }
+        if self.accept_repeated_draft and self._is_repeated(draft, state):
+            validation = {
+                "supported": True,
+                "issues": [],
+                "follow_up_queries": [],
+                "accepted_by_repetition": True,
             }
             return {
                 "validation": validation,
@@ -401,12 +466,20 @@ class MultiAgentPipeline:
         max_extractor_queries: int = 2,
         max_validation_retries: int = 1,
         synthesizer_prompt: str = SYNTHESIZER_PROMPT,
+        extractor_passages: int = 1,
+        accept_repeated_draft: bool = False,
+        skip_step_definer: bool = False,
     ) -> None:
         self.planner = PlannerAgent(llm)
-        self.step_definer = StepDefinerAgent(llm, max_steps=max_steps)
-        self.extractor = ExtractorAgent(llm, retriever, max_queries=max_extractor_queries)
+        self.step_definer = StepDefinerAgent(
+            llm, max_steps=max_steps, skip_single_step=skip_step_definer
+        )
+        self.extractor = ExtractorAgent(
+            llm, retriever, max_queries=max_extractor_queries,
+            n_passages=extractor_passages,
+        )
         self.synthesizer = SynthesizerAgent(llm, synthesizer_prompt)
-        self.validator = ValidatorAgent(llm)
+        self.validator = ValidatorAgent(llm, accept_repeated_draft)
         self.agents = (
             self.planner, self.step_definer, self.extractor,
             self.synthesizer, self.validator,
@@ -453,6 +526,7 @@ class MultiAgentPipeline:
         return {
             "subtasks": queries or [state["question"]],
             "draft_answer": "",
+            "rejected_draft": state.get("draft_answer", ""),
             "validation": {},
             "retry_count": state.get("retry_count", 0) + 1,
         }

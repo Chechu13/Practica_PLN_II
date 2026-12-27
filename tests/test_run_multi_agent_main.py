@@ -17,6 +17,9 @@ TRAIN = [
     }
     for i in range(40)
 ]
+FLOW_DEFAULTS = {
+    "extractor_passages": 1, "accept_repeated_draft": False, "skip_step_definer": False,
+}
 TEST = [{**TRAIN[1], "question_id": "q900", "question": "test question?"}]
 
 
@@ -30,6 +33,7 @@ def run_main(monkeypatch, tmp_path):
 
     def build_pipeline(llm, retriever, **options):
         received["prompt"] = options["synthesizer_prompt"]
+        received["options"] = options
 
     def run_evaluation(samples, answer, llm, retriever, output_dir, config):
         received.update(samples=samples, config=config)
@@ -65,6 +69,8 @@ def test_new_options_are_off_by_default(run_main):
     assert received["samples"] == TEST
     assert received["prompt"] == SYNTHESIZER_PROMPT
     assert (received["web_cache"], received["cache_failures"]) == (None, False)
+    for name, value in FLOW_DEFAULTS.items():
+        assert received["options"][name] == received["config"][name] == value
 
 
 def test_new_options_reach_their_destination(run_main, tmp_path):
@@ -83,10 +89,23 @@ def test_new_options_reach_their_destination(run_main, tmp_path):
     assert (received["web_cache"], received["cache_failures"]) == (cache, True)
 
 
+@pytest.mark.parametrize(("options", "changed"), [
+    (["--extractor-passages", "3"], {"extractor_passages": 3}),
+    (["--accept-repeated-draft"], {"accept_repeated_draft": True}),
+    (["--skip-step-definer"], {"skip_step_definer": True}),
+])
+def test_flow_options_are_independent_and_saved(run_main, options, changed):
+    received = run_main(*options)
+
+    for name, value in {**FLOW_DEFAULTS, **changed}.items():
+        assert received["options"][name] == received["config"][name] == value
+
+
 @pytest.mark.parametrize(("options", "message"), [
+    (["--extractor-passages", "3", "--retriever", "bm25"], "necesita fallback_v3"),
     (["--web-cache", "cache.json"], "solo se puede usar con preguntas de train"),
     (["--pilot-train-examples", "15", "--cache-web-failures"], "necesita --web-cache"),
 ])
-def test_wrong_cache_options_are_rejected(run_main, options, message):
+def test_wrong_options_are_rejected(run_main, options, message):
     with pytest.raises(ValueError, match=message):
         run_main(*options)

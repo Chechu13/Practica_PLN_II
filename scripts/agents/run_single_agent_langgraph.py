@@ -26,6 +26,7 @@ from scripts.agents.run_single_agent import (
     describe_model,
     load_splits,
     parse_args,
+    read_question_ids,
     ROOT,
     select_evaluation_data,
 )
@@ -120,8 +121,10 @@ def main() -> None:
         prompt_path, args.prompt_mode, train_data,
         args.few_shot_examples, args.seed,
     )
+    question_ids = read_question_ids(args.train_question_ids)
     evaluated_split, evaluation_data = select_evaluation_data(
-        train_data, test_data, args.pilot_train_examples, args.seed
+        train_data, test_data, args.pilot_train_examples, args.seed,
+        question_ids=question_ids,
     )
     check_no_prompt_overlap(evaluation_data, system_prompt)
     check_web_cache(evaluated_split, args.web_cache)
@@ -150,6 +153,7 @@ def main() -> None:
         "train_examples": len(train_data),
         "evaluated_split": evaluated_split,
         "evaluated_examples": len(evaluation_data),
+        "question_ids": question_ids,
         "web_cache_used": args.web_cache is not None,
         **describe_model(model, args.model, args.load_in_4bit),
         **code_version,

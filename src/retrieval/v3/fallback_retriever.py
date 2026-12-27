@@ -180,7 +180,7 @@ class FallbackRetriever:
         )
 
         if not candidates:
-            return None, False
+            return [], False
 
         best = candidates[0]
 
@@ -204,19 +204,45 @@ class FallbackRetriever:
             f"margin={margin:.3f} | accepted={accepted}"
         )
 
-        return best, accepted
+        return candidates, accepted
 
-    def retrieve(self, question):
+    def _add_alternatives(self, result, local_candidates, n_passages):
+        """
+        Añade en "alternatives" los siguientes candidatos locales, hasta sumar
+        n_passages con el elegido. Reutiliza la búsqueda local ya hecha.
+        """
+        if n_passages <= 1:
+            return result
+
+        seen = {result["context"].strip()}
+        alternatives = []
+
+        for candidate in local_candidates:
+            text = candidate["context"].strip()
+            if (
+                text in seen
+                or self._comparison_score("local", candidate) < self.min_score
+            ):
+                continue
+            seen.add(text)
+            alternatives.append(self._from_local(candidate))
+
+        return {**result, "alternatives": alternatives[: n_passages - 1]}
+
+    def retrieve(self, question, n_passages=1):
         if not self._looks_like_valid_question(question):
             print(f"🚫 Pregunta no apta para retrieval: {question}")
             return self._empty("rejected_question")
 
-        local_result, local_accepted = self._retrieve_local(question)
+        local_candidates, local_accepted = self._retrieve_local(question)
+        local_result = local_candidates[0] if local_candidates else None
 
         # Si el local supera ambos criterios, no se hace búsqueda web.
         if local_accepted:
             print("✅ v3: contexto local aceptado; se omite la búsqueda web.")
-            return self._from_local(local_result)
+            return self._add_alternatives(
+                self._from_local(local_result), local_candidates, n_passages
+            )
 
         # Si el local no es suficientemente fiable, se consulta la web.
         print("🌐 v3: local bajo umbral o margen insuficiente; buscando en web.")
@@ -268,13 +294,15 @@ class FallbackRetriever:
         )
 
         if selected_source == "local":
-            return self._from_local(selected)
+            result = self._from_local(selected)
+        else:
+            result = {
+                **selected,
+                "source": "web",
+                "retrieval": "web",
+            }
 
-        return {
-            **selected,
-            "source": "web",
-            "retrieval": "web",
-        }
+        return self._add_alternatives(result, local_candidates, n_passages)
 
     @property
     def context_ids(self):

@@ -128,11 +128,13 @@ class SingleContextRetriever:
             ),
         }
 
-    def retrieve(self, question: str) -> dict[str, Any]:
-        result = self.retriever.retrieve(question) or {
+    def retrieve(self, question: str, n_passages: int = 1) -> dict[str, Any]:
+        # Solo fallback_v3 admite n_passages: a los demás no se les pasa.
+        options = {"n_passages": n_passages} if n_passages > 1 else {}
+        result = self.retriever.retrieve(question, **options) or {
             "context": "", "context_id": None, "score": 0.0, "source": "none"
         }
-        self.retrievals.append({
+        retrieval = {
             "query": question,
             "context": result.get("context"),
             "context_id": result.get("context_id"),
@@ -141,7 +143,13 @@ class SingleContextRetriever:
             "web_searches": (
                 self.web_search.take_events() if self.web_search else []
             ),
-        })
+        }
+        if "alternatives" in result:
+            retrieval["alternatives"] = [
+                {key: item[key] for key in ("context", "context_id", "source", "score")}
+                for item in result["alternatives"]
+            ]
+        self.retrievals.append(retrieval)
         # Aquí y no en la búsqueda, porque WebRetriever captura sus errores.
         if self.web_search is not None:
             self.web_search.check_outage()
@@ -170,6 +178,13 @@ def add_comparison_arguments(parser: argparse.ArgumentParser) -> None:
         "--web-cache",
         type=Path,
         help="JSON para reutilizar búsquedas web. Solo con preguntas de train.",
+    )
+    parser.add_argument(
+        "--train-question-ids",
+        type=Path,
+        metavar="ARCHIVO",
+        help="Evalúa las preguntas de train de esta lista, en su orden: un "
+        "question_id por línea; # inicia un comentario.",
     )
 
 
@@ -310,20 +325,71 @@ def select_pilot_examples(
     return answerable[:n_answerable] + unanswerable[:n_unanswerable]
 
 
+def read_question_ids(path: Path | None) -> list[str] | None:
+    """Lee un ``question_id`` por línea, sin comentarios. Sin archivo, ``None``."""
+    if path is None:
+        return None
+    lines = path.read_text(encoding="utf-8").splitlines()
+    ids = [line.split("#")[0].strip() for line in lines]
+    return [question_id for question_id in ids if question_id]
+
+
+def select_by_ids(
+    question_ids: list[str],
+    train_data: list[dict[str, Any]],
+    test_data: list[dict[str, Any]],
+    seed: int,
+) -> list[dict[str, Any]]:
+    """Devuelve las preguntas de train de la lista, en el mismo orden.
+
+    Raises:
+        ValueError: Si la lista está vacía o tiene ids repetidos, inexistentes,
+            de test o de los ejemplos del prompt few-shot.
+    """
+    if not question_ids:
+        raise ValueError("La lista de --train-question-ids está vacía.")
+    train = {item["question_id"]: item for item in train_data}
+    test = {item["question_id"] for item in test_data}
+    examples = {
+        item["question_id"] for item in sample_few_shot_examples(
+            train_data, DEFAULT_FEW_SHOT_EXAMPLES, seed
+        )
+    }
+    problems = {
+        "repetidos": {i for i in question_ids if question_ids.count(i) > 1},
+        "de test": test.intersection(question_ids),
+        "de los ejemplos few-shot": examples.intersection(question_ids),
+        "inexistentes": set(question_ids) - set(train) - test,
+    }
+    found = [f"{name}: {sorted(ids)}" for name, ids in problems.items() if ids]
+    if found:
+        raise ValueError(f"--train-question-ids tiene ids {'; '.join(found)}.")
+    return [train[question_id] for question_id in question_ids]
+
+
 def select_evaluation_data(
     train_data: list[dict[str, Any]],
     test_data: list[dict[str, Any]],
     pilot_examples: int,
     seed: int = 42,
     skip_examples: int = 0,
+    question_ids: list[str] | None = None,
 ) -> tuple[str, list[dict[str, Any]]]:
     """Devuelve el nombre de la partición que se ejecuta y sus preguntas.
 
     En train quita los ejemplos del prompt few-shot en todos los sistemas,
     también en los que no los usan, para que reciban las mismas preguntas.
     ``skip_examples`` quita además las que elegiría una prueba de ese tamaño,
-    para obtener una muestra nueva.
+    para obtener una muestra nueva. Con ``question_ids`` se evalúan justo esas
+    preguntas de train.
     """
+    if question_ids is not None:
+        if pilot_examples or skip_examples:
+            raise ValueError(
+                "--train-question-ids no se puede combinar con "
+                "--pilot-train-examples ni con --skip-train-examples."
+            )
+        return "train", select_by_ids(question_ids, train_data, test_data, seed)
     if skip_examples and not pilot_examples:
         raise ValueError("--skip-train-examples necesita --pilot-train-examples.")
     if pilot_examples:
@@ -361,7 +427,7 @@ def check_web_cache(evaluated_split: str, web_cache: Path | None) -> None:
     if web_cache is not None and evaluated_split != "train":
         raise ValueError(
             "--web-cache solo se puede usar con preguntas de train "
-            "(--pilot-train-examples). En test la búsqueda web es siempre en vivo."
+            "(--pilot-train-examples o --train-question-ids). En test la búsqueda web es siempre en vivo."
         )
 
 
@@ -545,9 +611,10 @@ def main() -> None:
         args.few_shot_examples,
         args.seed,
     )
+    question_ids = read_question_ids(args.train_question_ids)
     evaluated_split, evaluation_data = select_evaluation_data(
         train_data, test_data, args.pilot_train_examples, args.seed,
-        args.skip_train_examples,
+        args.skip_train_examples, question_ids,
     )
     check_no_prompt_overlap(evaluation_data, system_prompt)
     check_web_cache(evaluated_split, args.web_cache)
@@ -582,6 +649,7 @@ def main() -> None:
         "train_examples": len(train_data),
         "evaluated_split": evaluated_split,
         "evaluated_examples": len(evaluation_data),
+        "question_ids": question_ids,
         "web_cache_used": args.web_cache is not None,
         **describe_model(model, args.model, args.load_in_4bit),
         **code_version,

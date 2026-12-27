@@ -113,16 +113,28 @@ def summarize_web_failures(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def summarize_repeated_drafts(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Cuenta los borradores aceptados por repetirse tras un rechazo."""
+    accepted = [row["question_id"] for row in rows if row["accepted_repeated_draft"]]
+    return {**_rate(len(accepted), len(rows)), "question_ids": accepted}
+
+
 def build_metrics(
     rows: list[dict[str, Any]], n_expected: int, stop_reason: str | None
 ) -> dict[str, Any]:
     """Reúne las métricas. Las preguntas con error no son abstenciones."""
     completed = [row for row in rows if row["error"] is None]
+    # El campo solo existe si se ejecuta con --accept-repeated-draft.
+    repeated = (
+        {"accepted_repeated_drafts": summarize_repeated_drafts(completed)}
+        if any("accepted_repeated_draft" in row for row in completed) else {}
+    )
     return {
         **evaluate_by_answer_status(completed),
         "abstention": summarize_abstention(completed),
         "cost": summarize_cost(completed),
         "web_failures": summarize_web_failures(rows),
+        **repeated,
         "errors": {
             **_rate(len(rows) - len(completed), len(rows)),
             "question_ids": [

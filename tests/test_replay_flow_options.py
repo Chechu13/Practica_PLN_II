@@ -16,6 +16,7 @@ from scripts.agents.replay_flow_options import (  # noqa: E402
     mcnemar_exact,
     replay_question,
     replay_run,
+    replay_without_validator,
 )
 from src.agents.multi_agent import MultiAgentPipeline  # noqa: E402
 
@@ -100,6 +101,39 @@ def test_reads_a_saved_run(saved_row, tmp_path):
     (tmp_path / "predictions.jsonl").write_text(json.dumps(saved_row) + "\n", encoding="utf-8")
 
     assert [row["prediction"] for row in replay_run(tmp_path)["B"]] == ["Paris"]
+
+
+def test_without_validator_the_first_draft_is_kept(saved_row):
+    [row] = replay_without_validator([saved_row], CONFIG)
+
+    # Planner, Step Definer, Extractor y Synthesizer.
+    assert (row["prediction"], row["llm_calls"], row["input_tokens"]) == ("Paris", 4, 40)
+
+
+def test_replay_keeps_the_options_of_the_saved_run(saved_row):
+    # Pasada de tres agentes: sin las dos primeras llamadas.
+    outputs = saved_row["llm_call_details"][2:]
+    result = MultiAgentPipeline(
+        OrderedLLM([call["raw_output"] for call in outputs]), OnePassage(),
+        synthesizer_prompt="Answer.", skip_planner=True,
+    ).run(QUESTION)
+    row = {**saved_row, "llm_call_details": outputs, "trace": result["trace"]}
+
+    [replayed] = replay_without_validator([row], {**CONFIG, "skip_planner": True})
+
+    assert (replayed["prediction"], replayed["llm_calls"]) == ("Paris", 2)
+    with pytest.raises(ReplayMismatch):
+        replay_without_validator([row], CONFIG)
+
+
+def test_replay_without_validator_leaves_questions_with_error(saved_row):
+    failed = {**saved_row, "error": "RuntimeError()", "prediction": "error"}
+    assert replay_without_validator([failed], CONFIG) == [failed]
+
+
+def test_a_run_without_validator_cannot_be_replayed_without_it(saved_row):
+    with pytest.raises(ValueError, match="sin Validator"):
+        replay_without_validator([saved_row], {**CONFIG, "skip_validator": True})
 
 
 def test_statistics_match_the_values_registered_for_e006():

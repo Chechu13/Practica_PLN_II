@@ -1,4 +1,4 @@
-"""Pruebas de --extractor-passages, --accept-repeated-draft y --skip-step-definer.
+"""Pruebas de las opciones del flujo multiagente.
 
 Modelos y buscadores falsos, sin red ni GPU.
 """
@@ -321,6 +321,52 @@ def test_step_definer_is_used_with_several_steps():
 
     assert (result, llm.calls) == (default, default_llm.calls)
     assert result["trace"][1]["subtasks"] == ["a", "b"]
+
+
+# --- Menos agentes: sin Planner ni Step Definer, y sin Validator -------------
+
+def test_without_planner_the_plan_is_the_one_used_when_its_json_is_invalid():
+    default, default_llm = run_steps("no es JSON")
+    result, llm = run_steps(PLAN, skip_planner=True)
+
+    assert llm.calls == ["extractor", "synthesizer", "validator"]
+    # El Extractor y los demás reciben lo mismo que con el plan por defecto.
+    assert llm.contexts == default_llm.contexts[2:]
+    planner, step_definer = result["trace"][:2]
+    assert planner == {**default["trace"][0], "skipped": True}
+    assert step_definer == {
+        "agent": "step_definer", "subtasks": [QUESTION], "skipped": True,
+    }
+    assert result["answer"] == default["answer"] == "Paris"
+    assert result["invalid_json_calls"] == 0
+
+
+def test_without_planner_the_validator_can_still_ask_for_a_retry():
+    result, calls = run_retry(["Rome", "Paris"], [REJECTED, APPROVED], skip_planner=True)
+
+    assert result["answer"] == "Paris"
+    assert calls == ["extractor", "synthesizer", "validator"] * 2
+
+
+def test_without_validator_the_first_draft_is_the_answer():
+    result, calls = run_retry(["Paris", "Rome"], [REJECTED], skip_validator=True)
+
+    assert result["answer"] == "Paris"
+    assert calls == ["planner", "step_definer", "extractor", "synthesizer"]
+    # Nadie ha comprobado el borrador, así que no consta como validado.
+    assert result["validation"] == {"skipped": True}
+    assert result["trace"][-1] == {"agent": "validator", "validation": {"skipped": True}}
+
+
+def test_without_validator_the_synthesizer_can_still_abstain():
+    result, _ = run_retry(["<ABSTAIN>"], [], skip_validator=True)
+    assert result["answer"] == ""
+
+
+def test_two_agents_only_make_two_calls():
+    result, calls = run_retry(["Paris"], [], skip_planner=True, skip_validator=True)
+
+    assert (result["answer"], calls) == ("Paris", ["extractor", "synthesizer"])
 
 
 # --- Las tres juntas, y ninguna ---------------------------------------------

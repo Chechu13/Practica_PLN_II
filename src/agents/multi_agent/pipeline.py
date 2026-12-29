@@ -1,4 +1,4 @@
-"""Five role-specialized agents coordinated with LangGraph.
+"""Up to five role-specialized agents coordinated with LangGraph.
 
 Each role owns its prompt, decision policy and bounded execution loop. The
 Extractor invokes fallback_v3 but only retains evidence relevant to the
@@ -76,12 +76,32 @@ class Agent:
         return [*state.get("trace", []), {"agent": role, **payload}]
 
 
+def _default_plan(question: str) -> dict[str, Any]:
+    """Plan de un solo paso: buscar directamente la pregunta original."""
+    return {
+        "goal": question,
+        "information_needs": [question],
+        "strategy": "Retrieve evidence directly relevant to the question.",
+        "needs_multiple_steps": False,
+    }
+
+
 class PlannerAgent(Agent):
     """Infers the information need and chooses a retrieval strategy."""
 
     role = "planner"
 
+    def __init__(self, llm: Any, skip: bool = False) -> None:
+        super().__init__(llm)
+        self.skip = skip
+
     def run(self, state: QAState) -> dict[str, Any]:
+        if self.skip:
+            plan = _default_plan(state["question"])
+            return {
+                "plan": plan,
+                "trace": self.record(state, self.role, decision=plan, skipped=True),
+            }
         prompt = (
             "You are the Planner agent. Identify exactly what information is "
             "needed to answer the question. Prefer one direct information need "
@@ -91,12 +111,9 @@ class PlannerAgent(Agent):
             "answer. Return JSON with keys goal, information_needs (array), "
             "strategy, needs_multiple_steps (boolean)."
         )
-        plan = self.ask_json("information_needs", prompt, state["question"]) or {
-            "goal": state["question"],
-            "information_needs": [state["question"]],
-            "strategy": "Retrieve evidence directly relevant to the question.",
-            "needs_multiple_steps": False,
-        }
+        plan = self.ask_json("information_needs", prompt, state["question"]) or (
+            _default_plan(state["question"])
+        )
         needs = plan.get("information_needs")
         if not isinstance(needs, list) or not needs:
             plan["information_needs"] = [state["question"]]
@@ -369,9 +386,12 @@ class ValidatorAgent(Agent):
 
     role = "validator"
 
-    def __init__(self, llm: Any, accept_repeated_draft: bool = False) -> None:
+    def __init__(
+        self, llm: Any, accept_repeated_draft: bool = False, skip: bool = False
+    ) -> None:
         super().__init__(llm)
         self.accept_repeated_draft = accept_repeated_draft
+        self.skip = skip
 
     def _is_repeated(self, draft: str, state: QAState) -> bool:
         """Indica si el borrador es el mismo que se rechazó antes del reintento."""
@@ -381,6 +401,14 @@ class ValidatorAgent(Agent):
         )
 
     def run(self, state: QAState) -> dict[str, Any]:
+        if self.skip:
+            # Sin "supported": nadie ha comprobado el borrador. Al no haber
+            # consultas de seguimiento, tampoco hay reintento.
+            validation = {"skipped": True}
+            return {
+                "validation": validation,
+                "trace": self.record(state, self.role, validation=validation),
+            }
         draft = state.get("draft_answer", "").strip()
         evidence = state.get("evidence", [])
         if not draft:
@@ -456,7 +484,7 @@ class ValidatorAgent(Agent):
 
 
 class MultiAgentPipeline:
-    """LangGraph orchestrator for five autonomous, bounded role agents."""
+    """LangGraph orchestrator for up to five autonomous, bounded role agents."""
 
     def __init__(
         self,
@@ -469,17 +497,21 @@ class MultiAgentPipeline:
         extractor_passages: int = 1,
         accept_repeated_draft: bool = False,
         skip_step_definer: bool = False,
+        skip_planner: bool = False,
+        skip_validator: bool = False,
     ) -> None:
-        self.planner = PlannerAgent(llm)
+        self.planner = PlannerAgent(llm, skip=skip_planner)
+        # El plan por defecto tiene un solo paso: no hay nada que dividir.
         self.step_definer = StepDefinerAgent(
-            llm, max_steps=max_steps, skip_single_step=skip_step_definer
+            llm, max_steps=max_steps,
+            skip_single_step=skip_step_definer or skip_planner,
         )
         self.extractor = ExtractorAgent(
             llm, retriever, max_queries=max_extractor_queries,
             n_passages=extractor_passages,
         )
         self.synthesizer = SynthesizerAgent(llm, synthesizer_prompt)
-        self.validator = ValidatorAgent(llm, accept_repeated_draft)
+        self.validator = ValidatorAgent(llm, accept_repeated_draft, skip=skip_validator)
         self.agents = (
             self.planner, self.step_definer, self.extractor,
             self.synthesizer, self.validator,
@@ -544,7 +576,8 @@ class MultiAgentPipeline:
             agent.invalid_json_calls = 0
         state = self.graph.invoke(initial)
         validation = state.get("validation", {})
-        answer = state.get("draft_answer", "") if validation.get("supported") else ""
+        accepted = self.validator.skip or validation.get("supported")
+        answer = state.get("draft_answer", "") if accepted else ""
         return {
             "question": question.strip(),
             "answer": normalize_answer(answer),

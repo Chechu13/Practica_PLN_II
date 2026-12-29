@@ -1,4 +1,4 @@
-"""Evaluate the autonomous five-agent LangGraph pipeline."""
+"""Evaluate the autonomous LangGraph pipeline, with two to five agents."""
 from __future__ import annotations
 
 import argparse
@@ -38,12 +38,13 @@ from scripts.experiments.infer_and_evaluate import load_model  # noqa: E402
 from src.agents.multi_agent import MultiAgentPipeline  # noqa: E402
 from src.agents.multi_agent.pipeline import SYNTHESIZER_PROMPT  # noqa: E402
 
+NUMBER_NAMES = {2: "two", 3: "three", 4: "four", 5: "five"}
 SHORT_SYNTHESIZER_PROMPT = ROOT / "prompts" / "synthesizer_short_few_shot.md"
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Evalúa la arquitectura autónoma de cinco agentes."
+        description="Evalúa la arquitectura autónoma, de dos a cinco agentes."
     )
     parser.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--adapter", help="Adaptador LoRA/QLoRA opcional.")
@@ -96,6 +97,18 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="No llama al modelo en el Step Definer si el plan tiene un solo paso.",
     )
+    parser.add_argument(
+        "--skip-planner",
+        action="store_true",
+        help="Quita el Planner y también el Step Definer: se busca directamente "
+        "la pregunta original, con el plan por defecto de un solo paso.",
+    )
+    parser.add_argument(
+        "--skip-validator",
+        action="store_true",
+        help="Quita el Validator y su reintento: el primer borrador del "
+        "Synthesizer es la respuesta (incompatible con --accept-repeated-draft).",
+    )
     parser.add_argument("--max-steps", type=int, default=3)
     parser.add_argument("--max-extractor-queries", type=int, default=2)
     parser.add_argument("--max-validation-retries", type=int, default=1)
@@ -123,6 +136,17 @@ def build_short_synthesizer_prompt(train_data: list[dict[str, Any]], seed: int) 
     )
 
 
+def active_roles(args: argparse.Namespace) -> list[str]:
+    """Devuelve los agentes que quedan tras --skip-planner y --skip-validator."""
+    removed = set()
+    if args.skip_planner:
+        removed |= {"planner", "step_definer"}
+    if args.skip_validator:
+        removed.add("validator")
+    roles = ["planner", "step_definer", "extractor", "synthesizer", "validator"]
+    return [role for role in roles if role not in removed]
+
+
 def main() -> None:
     args = parse_args()
     if not 0 < args.test_size < 1:
@@ -133,6 +157,11 @@ def main() -> None:
         raise ValueError("--max-validation-retries no puede ser negativo.")
     if args.extractor_passages > 1 and args.retriever != "fallback_v3":
         raise ValueError("--extractor-passages mayor que 1 necesita fallback_v3.")
+    if args.skip_validator and args.accept_repeated_draft:
+        raise ValueError(
+            "--accept-repeated-draft necesita el Validator: no se puede usar con "
+            "--skip-validator."
+        )
     if args.max_length <= 0 or args.max_new_tokens <= 0:
         raise ValueError("Los límites de tokens deben ser positivos.")
     if not args.context_index.is_file():
@@ -185,7 +214,10 @@ def main() -> None:
         extractor_passages=args.extractor_passages,
         accept_repeated_draft=args.accept_repeated_draft,
         skip_step_definer=args.skip_step_definer,
+        skip_planner=args.skip_planner,
+        skip_validator=args.skip_validator,
     )
+    roles = active_roles(args)
 
     config = vars(args).copy()
     config.update({
@@ -200,11 +232,11 @@ def main() -> None:
         **describe_generation(llm),
         **code_version,
         "package_versions": describe_packages(),
-        "architecture": "five_autonomous_agents_langgraph",
+        "architecture": f"{NUMBER_NAMES[len(roles)]}_autonomous_agents_langgraph",
         # Cada agente lleva su prompt en el código, salvo el Synthesizer corto.
         "resolved_prompt": "src/agents/multi_agent/pipeline.py",
         "synthesizer_prompt": synthesizer_prompt,
-        "roles": ["planner", "step_definer", "extractor", "synthesizer", "validator"],
+        "roles": roles,
     })
 
     def answer_question(question: str) -> dict[str, Any]:

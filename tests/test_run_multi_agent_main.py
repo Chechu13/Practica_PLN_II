@@ -19,6 +19,7 @@ TRAIN = [
 ]
 FLOW_DEFAULTS = {
     "extractor_passages": 1, "accept_repeated_draft": False, "skip_step_definer": False,
+    "skip_planner": False, "skip_validator": False,
 }
 TEST = [{**TRAIN[1], "question_id": "q900", "question": "test question?"}]
 
@@ -93,6 +94,8 @@ def test_new_options_reach_their_destination(run_main, tmp_path):
     (["--extractor-passages", "3"], {"extractor_passages": 3}),
     (["--accept-repeated-draft"], {"accept_repeated_draft": True}),
     (["--skip-step-definer"], {"skip_step_definer": True}),
+    (["--skip-planner"], {"skip_planner": True}),
+    (["--skip-validator"], {"skip_validator": True}),
 ])
 def test_flow_options_are_independent_and_saved(run_main, options, changed):
     received = run_main(*options)
@@ -101,7 +104,22 @@ def test_flow_options_are_independent_and_saved(run_main, options, changed):
         assert received["options"][name] == received["config"][name] == value
 
 
+@pytest.mark.parametrize(("options", "architecture", "roles"), [
+    ([], "five", ["planner", "step_definer", "extractor", "synthesizer", "validator"]),
+    (["--skip-planner"], "three", ["extractor", "synthesizer", "validator"]),
+    (["--skip-validator"], "four",
+     ["planner", "step_definer", "extractor", "synthesizer"]),
+    (["--skip-planner", "--skip-validator"], "two", ["extractor", "synthesizer"]),
+])
+def test_config_describes_the_agents_that_remain(run_main, options, architecture, roles):
+    config = run_main(*options)["config"]
+
+    assert config["architecture"] == f"{architecture}_autonomous_agents_langgraph"
+    assert config["roles"] == roles
+
+
 @pytest.mark.parametrize(("options", "message"), [
+    (["--skip-validator", "--accept-repeated-draft"], "necesita el Validator"),
     (["--extractor-passages", "3", "--retriever", "bm25"], "necesita fallback_v3"),
     (["--web-cache", "cache.json"], "solo se puede usar con preguntas de train"),
     (["--pilot-train-examples", "15", "--cache-web-failures"], "necesita --web-cache"),

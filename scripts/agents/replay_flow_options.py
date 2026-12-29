@@ -35,6 +35,9 @@ OPTIONS = {
     "B+C": {"accept_repeated_draft": True, "skip_step_definer": True},
 }
 
+# Opciones con las que pudo ejecutarse la pasada; las antiguas no las guardan todas.
+SAVED_OPTIONS = ("accept_repeated_draft", "skip_step_definer", "skip_planner")
+
 
 class ReplayMismatch(RuntimeError):
     """El pipeline pide algo que no está guardado o no reproduce la pasada."""
@@ -87,17 +90,22 @@ class SavedRetriever:
 
 
 def replay_question(
-    row: dict[str, Any], config: dict[str, Any]
+    row: dict[str, Any], config: dict[str, Any],
+    combinations: dict[str, dict[str, bool]] = OPTIONS,
 ) -> dict[str, dict[str, Any]]:
     """Responde una pregunta guardada con cada combinación de opciones.
+
+    Las opciones se añaden a las que ya tenía la pasada. La primera combinación
+    debe estar vacía: es la que comprueba que se reproduce lo guardado.
 
     Raises:
         ReplayMismatch: Si sin opciones no sale exactamente lo guardado.
     """
     llm = SavedLLM(row["llm_call_details"])
     retriever = SavedRetriever(row["retrievals"])
+    saved_options = {name: config.get(name, False) for name in SAVED_OPTIONS}
     replayed = {}
-    for name, options in OPTIONS.items():
+    for name, options in combinations.items():
         pipeline = MultiAgentPipeline(
             llm, retriever,
             max_steps=config["max_steps"],
@@ -105,7 +113,7 @@ def replay_question(
             max_validation_retries=config["max_validation_retries"],
             synthesizer_prompt=config["synthesizer_prompt"],
             extractor_passages=config["extractor_passages"],
-            **options,
+            **{**saved_options, **options},
         )
         llm.used = []
         result = pipeline.run(row["question"])
@@ -126,11 +134,31 @@ def replay_question(
     return replayed
 
 
+def replay_without_validator(
+    rows: list[dict[str, Any]], config: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Calcula lo que habría respondido una pasada con Validator si no lo tuviera.
+
+    Quitar el Validator solo quita llamadas: el primer borrador ya está guardado.
+    Una pregunta con error se devuelve igual, con su error: no se sabe qué habría
+    respondido sin Validator, aunque el fallo llegara después del borrador. Quien
+    use el resultado debe tratarla como pendiente de ejecutar, no como un fallo.
+    """
+    if config.get("skip_validator"):
+        raise ValueError("La pasada ya se ejecutó sin Validator.")
+    combinations = {"guardada": {}, "sin Validator": {"skip_validator": True}}
+    return [
+        row if row.get("error")
+        else replay_question(row, config, combinations)["sin Validator"]
+        for row in rows
+    ]
+
+
 def replay_run(run_dir: Path) -> dict[str, list[dict[str, Any]]]:
     """Reproduce una pasada guardada con todas las combinaciones de opciones."""
     config = json.loads((run_dir / "experiment_config.json").read_text(encoding="utf-8"))
-    if config["accept_repeated_draft"] or config["skip_step_definer"]:
-        raise ValueError(f"{run_dir} ya se ejecutó con B o C.")
+    if any(config.get(name) for name in (*SAVED_OPTIONS, "skip_validator")):
+        raise ValueError(f"{run_dir} ya se ejecutó con alguna de las opciones.")
     lines = (run_dir / "predictions.jsonl").read_text(encoding="utf-8").splitlines()
     replayed = [replay_question(json.loads(line), config) for line in lines]
     return {name: [question[name] for question in replayed] for name in OPTIONS}

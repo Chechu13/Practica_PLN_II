@@ -2,7 +2,7 @@
 
 Cada fila es una ejecución. Los resultados anteriores al 2026-12-26 están en `results/` y resumidos en el `README.md`; todavía no se han pasado a este registro.
 
-Las predicciones y las cachés web de E-001 a E-011 solo están en local, porque contienen fragmentos de páginas web de terceros.
+Las predicciones y las cachés web de E-001 a E-017 solo están en local, porque contienen fragmentos de páginas web de terceros.
 
 ## Resumen
 
@@ -19,6 +19,12 @@ Las predicciones y las cachés web de E-001 a E-011 solo están en local, porque
 | E-009 | 2026-12-27 | Agente único, 3.072 tokens de entrada | test (70) | 74,29 | 79,76 | 0,84 | 1,63 s | `results/agents/test_single_agent_4bit_3072/` |
 | E-010 | 2026-12-27 | Cinco agentes, base de T-004 | train (140) | 60,71 | 64,64 | 5,52 | 17,19 s* | `results/agents/train140_multi_agent_4bit_base/` |
 | E-011 | 2026-12-27 | Cinco agentes, 3 pasajes para el Extractor (A) | train (las mismas 140 que E-010) | 67,86 | 71,06 | 5,82 | 15,16 s* | `results/agents/train140_multi_agent_4bit_a/` |
+| E-012 | 2026-12-27 | Multiagente sin Step Definer, Qwen2.5-7B | train (las mismas 140 que E-010) | 65,00 | 69,83 | 4,44 | 11,75 s* | `results/agents/train140_t006_multi_agent_4bit_qwen25_7b/` |
+| E-013 | 2026-12-27 | Agente único, Qwen2.5-7B | train (las mismas 140) | 70,71 | 76,17 | 0,86 | 1,03 s* | `results/agents/train140_t006_single_agent_4bit_qwen25_7b/` |
+| E-014 | 2026-12-27 | Multiagente sin Step Definer, Qwen3.5-9B | train (las mismas 140) | 63,57 | 67,13 | 4,48 | 25,79 s* | `results/agents/train140_t006_multi_agent_4bit_qwen35_9b/` |
+| E-015 | 2026-12-27 | Agente único, Qwen3.5-9B | train (las mismas 140) | 70,71 | 76,95 | 0,86 | 1,06 s* | `results/agents/train140_t006_single_agent_4bit_qwen35_9b/` |
+| E-016 | 2026-12-27 | Multiagente sin Step Definer, Gemma 4 12B | train (las mismas 140) | 63,57 | 74,43 | 3,49 | 22,62 s* | `results/agents/train140_t006_multi_agent_4bit_gemma4_12b/` |
+| E-017 | 2026-12-27 | Agente único, Gemma 4 12B | train (las mismas 140) | 62,86 | 71,07 | 0,86 | 1,35 s* | `results/agents/train140_t006_single_agent_4bit_gemma4_12b/` |
 
 \* Con caché web: no se puede comparar con la latencia de test.
 
@@ -406,3 +412,81 @@ Clasificación de las 21 respondibles que cambian de EM, según las trazas y lo 
 
 ### Conclusión
 A no cumple el criterio: la estimación es positiva y añade aciertos sin aumentar los falsos aceptados, pero el intervalo de EM incluye el 0. El resultado no es concluyente, que no es lo mismo que demostrar que A no sirve. Además gasta un 34 % más de tokens de entrada. B recupera aciertos a cambio de más falsos aceptados de los permitidos, y tampoco cumple. C sí se queda: ahorra llamadas sin cambiar ninguna respuesta. Con el criterio fijado, el único cambio que se activa es C.
+
+## E-012 a E-017: tres modelos base en los dos sistemas
+Pregunta: ¿mejora el multiagente con un modelo base más potente? El criterio se fijó antes de medir: un modelo nuevo se adopta si el intervalo del 97,5 % de la mejora de EM en las 106 respondibles queda por encima de 0 y añade como mucho 1 falso aceptado en las 34 no respondibles.
+
+### Configuración
+- **Modelos:** `Qwen/Qwen2.5-7B-Instruct`, `Qwen/Qwen3.5-9B` y `google/gemma-4-12B-it`, sin adaptador, en 4 bits, sin muestreo y con el modo de razonamiento desactivado.
+- **Commit:** `14c71ec`, sin cambios pendientes, en las seis pasadas. La revisión de cada modelo está en su `experiment_config.json`.
+- **Datos:** las 140 preguntas de train de E-010 (`configs/train_question_ids_t004.txt`): 106 respondibles y 34 no respondibles.
+- **Límites:** 4.096 tokens de entrada y 320 de salida. Retriever `fallback_v3`.
+- **Multiagente:** `--short-synthesizer` y `--skip-step-definer`. **Agente único:** `few-shot` con 4 ejemplos.
+- **Web:** caché común, vacía al empezar (`results/agents/web_cache/train_t006.json`), que guarda también las búsquedas fallidas. Orden: E-012 a E-017.
+- **Diferencia entre modelos:** cada uno usa su configuración de fábrica. Qwen2.5 lleva una penalización por repetición de 1,05 y los otros dos no.
+- **Cálculo:** `scripts/agents/compare_base_models.py`, con bootstrap pareado de 10.000 remuestreos y semilla 42.
+
+### Resultados
+Las seis pasadas son válidas: 140 preguntas, 0 errores y 0 entradas recortadas.
+
+| Pasada | EM / F1, respondibles | Abstenciones indebidas (de 106) | Falsos aceptados (de 34) | Llamadas | Tokens de entrada / salida |
+|---|---|---|---|---|---|
+| E-012, multiagente, Qwen2.5-7B | 55,66 / 62,04 | 30 | 2 | 622 | 359.022 / 33.614 |
+| E-014, multiagente, Qwen3.5-9B | 51,89 / 56,58 | 41 | 0 | 627 | 367.173 / 51.279 |
+| E-016, multiagente, Gemma 4 12B | 51,89 / 66,23 | 25 | 0 | 488 | 248.031 / 34.248 |
+| E-013, agente único, Qwen2.5-7B | 65,09 / 72,30 | 16 | 4 | 120 | 152.945 / 740 |
+| E-015, agente único, Qwen3.5-9B | 63,21 / 71,44 | 16 | 2 | 120 | 158.022 / 587 |
+| E-017, agente único, Gemma 4 12B | 50,94 / 61,79 | 29 | 0 | 120 | 156.042 / 547 |
+
+**Principal: multiagente con cada modelo nuevo menos multiagente con Qwen2.5-7B**
+
+| Modelo | EM, respondibles (IC 97,5 %) | Gana / pierde | Falsos aceptados | Criterio |
+|---|---|---|---|---|
+| Qwen3.5-9B | -3,77 (-16,04 a 7,55) | 14 / 18 | -2 | no cumple |
+| Gemma 4 12B | -3,77 (-15,09 a 7,55) | 13 / 17 | -2 | no cumple |
+
+Sin las preguntas con fallos web, la diferencia es -3,90 (-16,88 a 7,79) con Qwen3.5-9B, en 77 respondibles, y -6,10 (-18,29 a 6,10) con Gemma 4 12B, en 82.
+
+**Secundaria: multiagente menos agente único, con el mismo modelo**
+
+| Modelo | EM, respondibles (IC 95 %) | Gana / pierde | Falsos aceptados |
+|---|---|---|---|
+| Qwen2.5-7B | -9,43 (-17,92 a -0,94) | 7 / 17 | -2 |
+| Qwen3.5-9B | -11,32 (-20,75 a -1,89) | 7 / 19 | -2 |
+| Gemma 4 12B | +0,94 (-5,66 a 8,49) | 8 / 7 | 0 |
+
+Sin las preguntas con fallos web, la de Qwen2.5-7B pasa a -8,33 (-17,86 a 0,00), en 84 respondibles.
+
+### Análisis de errores
+Hecho después de ver los resultados.
+
+| Multiagente | Fallos de EM | Abstención | Respuesta parcial (F1 > 0) | De ellas, contienen la referencia entera | Errónea (F1 = 0) |
+|---|---|---|---|---|---|
+| Qwen2.5-7B | 47 | 30 | 12 | 4 | 5 |
+| Qwen3.5-9B | 51 | 41 | 10 | 6 | 0 |
+| Gemma 4 12B | 51 | 25 | 23 | 18 | 3 |
+
+Agente que provoca la abstención indebida:
+
+| Multiagente | Extractor | Synthesizer | Validator | Borradores correctos que rechaza el Validator |
+|---|---|---|---|---|
+| Qwen2.5-7B | 12 | 4 | 14 | 9 |
+| Qwen3.5-9B | 16 | 0 | 25 | 17 |
+| Gemma 4 12B | 23 | 2 | 0 | 0 |
+
+- **Qwen3.5-9B** pierde sobre todo por su Validator, que rechaza 17 respuestas correctas.
+- **Gemma 4 12B** pierde sobre todo por añadir palabras: «48 teams» por «48» o «Pope Benedict XVI» por «Benedict XVI». Su F1 es 4,19 puntos mayor que el de Qwen2.5-7B, pero el intervalo del 97,5 % va de -5,38 a 13,99 y no es concluyente.
+- **Primer borrador, sin Validator** (cálculo exploratorio con las trazas): acertaría 68, 71 y 55 de 106 y aceptaría 3, 1 y 0 falsas de 34, con Qwen2.5-7B, Qwen3.5-9B y Gemma 4 12B. Es una hipótesis para otra prueba, no un resultado.
+- **Fallos de formato:** en q052, Qwen3.5-9B se abstuvo por un JSON con una coma de más. Aunque contara como acierto, quedaría en 56 de 106 y no cumpliría. Los otros dos JSON inválidos, q334 y q210, son de no respondibles y acaban en abstención correcta.
+
+### Limitaciones
+- **Poca potencia:** con 106 respondibles solo se detectan bien mejoras de unos 13 a 16 puntos.
+- **Preguntas reutilizadas:** las 140 ya se usaron en E-010 y E-011.
+- **Evidencia distinta:** cada modelo redacta sus consultas web. Fallaron búsquedas en 34, 32 y 26 preguntas de E-012, E-014 y E-016. Los tres agentes únicos sí recibieron la misma evidencia.
+- **Prompts:** se escribieron y ajustaron con Qwen2.5-7B, lo que puede perjudicar a los otros dos modelos.
+- **Variación entre ejecuciones:** E-012 da 55,66 de EM en respondibles, y la base de T-004 con C daba 50,94 en las mismas preguntas. La causa probable es la web, porque la caché es distinta; no se ha comprobado pregunta a pregunta.
+- **Latencia:** con caché compartida, no se puede comparar entre pasadas.
+- **Varias comparaciones:** las secundarias no se corrigen por su número.
+
+### Conclusión
+Ningún modelo nuevo cumple el criterio, así que el multiagente sigue con Qwen2.5-7B. No se ha demostrado que los otros dos sean peores: los intervalos incluyen el 0. Con los dos Qwen, el multiagente acierta menos que el agente único; con Gemma 4 12B no hay diferencia clara.

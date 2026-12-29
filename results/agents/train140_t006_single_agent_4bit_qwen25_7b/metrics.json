@@ -1,0 +1,86 @@
+{
+  "overall": {
+    "exact_match": 70.71,
+    "f1_score": 76.17,
+    "bleu_score": 74.46,
+    "rouge_score": 75.89,
+    "total_evaluated": 140
+  },
+  "answerable": {
+    "exact_match": 65.09,
+    "f1_score": 72.3,
+    "bleu_score": 70.05,
+    "rouge_score": 71.93,
+    "total_evaluated": 106
+  },
+  "unanswerable": {
+    "exact_match": 88.24,
+    "f1_score": 88.24,
+    "bleu_score": 88.24,
+    "rouge_score": 88.24,
+    "total_evaluated": 34
+  },
+  "abstention": {
+    "coverage": {
+      "count": 94,
+      "total": 140,
+      "percent": 67.14
+    },
+    "correct_abstentions": {
+      "count": 30,
+      "total": 34,
+      "percent": 88.24
+    },
+    "undue_abstentions": {
+      "count": 16,
+      "total": 106,
+      "percent": 15.09
+    },
+    "false_accepts": {
+      "count": 4,
+      "total": 34,
+      "percent": 11.76
+    }
+  },
+  "cost": {
+    "total_llm_calls": 120,
+    "mean_llm_calls": 0.86,
+    "total_input_tokens": 152945,
+    "mean_input_tokens": 1092.46,
+    "total_output_tokens": 740,
+    "mean_output_tokens": 5.29,
+    "total_truncated_calls": 0,
+    "total_token_limit_calls": 0,
+    "total_invalid_json_calls": 0,
+    "total_web_searches": 54,
+    "total_web_cache_hits": 53,
+    "total_web_failed_searches": 0,
+    "total_network_seconds": 7.1767,
+    "total_cache_saved_seconds": 119.0928,
+    "mean_latency_seconds": 1.0272,
+    "p95_latency_seconds": 1.5505,
+    "gpu_peak_allocated_gib": 6.4,
+    "gpu_peak_reserved_gib": 8.05
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 0,
+      "total": 1,
+      "percent": 0.0
+    },
+    "affected_question_ids": []
+  },
+  "errors": {
+    "count": 0,
+    "total": 140,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 140,
+    "processed_questions": 140
+  }
+}

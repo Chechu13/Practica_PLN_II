@@ -1,0 +1,52 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "adapter": null,
+  "questions": "C:\\Users\\chech\\Documents\\Sistema_multiagente\\proyectos\\Practica_PLN_II\\data\\questions_train.json",
+  "contexts": "C:\\Users\\chech\\Documents\\Sistema_multiagente\\proyectos\\Practica_PLN_II\\data\\contexts.json",
+  "context_index": "C:\\Users\\chech\\Documents\\Sistema_multiagente\\proyectos\\Practica_PLN_II\\models\\context_embeddings.pt",
+  "retriever": "fallback_v3",
+  "test_size": 0.2,
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 320,
+  "device": "auto",
+  "pilot_train_examples": 100,
+  "load_in_4bit": true,
+  "web_cache": "results\\agents\\web_cache\\train.json",
+  "max_steps": 3,
+  "max_extractor_queries": 2,
+  "max_validation_retries": 1,
+  "output_dir": "results\\agents\\train100_multi_agent_4bit",
+  "device_resolved": "cuda",
+  "train_examples": 280,
+  "test_examples": 70,
+  "evaluated_split": "train",
+  "evaluated_examples": 100,
+  "web_cache_used": true,
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "quantization": {
+    "method": "bitsandbytes 4-bit",
+    "quant_type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "torch.bfloat16"
+  },
+  "git_commit": "4fbf9598d0942d727960e8d4fc9b04c5cc9b8d58",
+  "git_uncommitted_changes": true,
+  "package_versions": {
+    "transformers": "5.24.1",
+    "torch": "2.11.0+cu128",
+    "bitsandbytes": "0.50.2",
+    "langgraph": "1.3.3",
+    "ddgs": "9.16.1"
+  },
+  "architecture": "five_autonomous_agents_langgraph",
+  "resolved_prompt": "src/agents/multi_agent/pipeline.py",
+  "roles": [
+    "planner",
+    "step_definer",
+    "extractor",
+    "synthesizer",
+    "validator"
+  ],
+  "run_status": "completed"
+}

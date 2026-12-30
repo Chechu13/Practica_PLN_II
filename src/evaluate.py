@@ -2,16 +2,20 @@ import math
 import re
 from collections import Counter
 
+# Los modelos y las páginas web usan a menudo comillas y apóstrofos tipográficos.
+STRAIGHT_QUOTES = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"'})
+
 
 def normalize_answer(s):
     """
     Normaliza el texto para una comparación justa:
+    - Convierte comillas y apóstrofos tipográficos en rectos
     - Pasa a minúsculas
     - Elimina artículos y puntuación básica
     """
     if not isinstance(s, str):
         return ""
-    s = s.lower()
+    s = s.translate(STRAIGHT_QUOTES).lower()
     s = re.sub(r'\b(a|an|the)\b', ' ', s)
     s = ''.join(ch for ch in s if ch not in set(['.', ',', '!', '?', ':', ';', "'", '"']))
     return ' '.join(s.split())

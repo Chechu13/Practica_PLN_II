@@ -1,0 +1,90 @@
+{
+  "overall": {
+    "exact_match": 62.86,
+    "f1_score": 70.11,
+    "bleu_score": 68.48,
+    "rouge_score": 71.79,
+    "total_evaluated": 70
+  },
+  "answerable": {
+    "exact_match": 53.57,
+    "f1_score": 62.64,
+    "bleu_score": 60.6,
+    "rouge_score": 64.73,
+    "total_evaluated": 56
+  },
+  "unanswerable": {
+    "exact_match": 100.0,
+    "f1_score": 100.0,
+    "bleu_score": 100.0,
+    "rouge_score": 100.0,
+    "total_evaluated": 14
+  },
+  "abstention": {
+    "coverage": {
+      "count": 42,
+      "total": 70,
+      "percent": 60.0
+    },
+    "correct_abstentions": {
+      "count": 14,
+      "total": 14,
+      "percent": 100.0
+    },
+    "undue_abstentions": {
+      "count": 14,
+      "total": 56,
+      "percent": 25.0
+    },
+    "false_accepts": {
+      "count": 0,
+      "total": 14,
+      "percent": 0.0
+    }
+  },
+  "cost": {
+    "total_llm_calls": 403,
+    "mean_llm_calls": 5.76,
+    "total_input_tokens": 221365,
+    "mean_input_tokens": 3162.36,
+    "total_output_tokens": 19429,
+    "mean_output_tokens": 277.56,
+    "total_truncated_calls": 0,
+    "total_token_limit_calls": 0,
+    "total_invalid_json_calls": 3,
+    "total_web_searches": 73,
+    "total_web_cache_hits": 60,
+    "total_web_failed_searches": 3,
+    "total_network_seconds": 88.9677,
+    "total_cache_saved_seconds": 197.3018,
+    "mean_latency_seconds": 12.6988,
+    "p95_latency_seconds": 40.647,
+    "gpu_peak_allocated_gib": 7.52,
+    "gpu_peak_reserved_gib": 10.28
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 3,
+      "total": 13,
+      "percent": 23.08
+    },
+    "affected_question_ids": [
+      "q245",
+      "q029",
+      "q035"
+    ]
+  },
+  "errors": {
+    "count": 0,
+    "total": 70,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 70,
+    "processed_questions": 70
+  }
+}

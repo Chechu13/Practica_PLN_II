@@ -1,0 +1,96 @@
+{
+  "overall": {
+    "exact_match": 72.86,
+    "f1_score": 79.26,
+    "bleu_score": 77.53,
+    "rouge_score": 78.47,
+    "total_evaluated": 70
+  },
+  "answerable": {
+    "exact_match": 68.52,
+    "f1_score": 76.82,
+    "bleu_score": 74.57,
+    "rouge_score": 75.79,
+    "total_evaluated": 54
+  },
+  "unanswerable": {
+    "exact_match": 87.5,
+    "f1_score": 87.5,
+    "bleu_score": 87.5,
+    "rouge_score": 87.5,
+    "total_evaluated": 16
+  },
+  "abstention": {
+    "coverage": {
+      "count": 53,
+      "total": 70,
+      "percent": 75.71
+    },
+    "correct_abstentions": {
+      "count": 14,
+      "total": 16,
+      "percent": 87.5
+    },
+    "undue_abstentions": {
+      "count": 3,
+      "total": 54,
+      "percent": 5.56
+    },
+    "false_accepts": {
+      "count": 2,
+      "total": 16,
+      "percent": 12.5
+    }
+  },
+  "cost": {
+    "total_llm_calls": 140,
+    "mean_llm_calls": 2.0,
+    "total_input_tokens": 121256,
+    "mean_input_tokens": 1732.23,
+    "total_output_tokens": 5964,
+    "mean_output_tokens": 85.2,
+    "total_truncated_calls": 0,
+    "total_token_limit_calls": 0,
+    "total_invalid_json_calls": 0,
+    "total_web_searches": 35,
+    "total_web_cache_hits": 0,
+    "total_web_failed_searches": 10,
+    "total_network_seconds": 61.9915,
+    "total_cache_saved_seconds": 0,
+    "mean_latency_seconds": 4.9784,
+    "p95_latency_seconds": 11.1293,
+    "gpu_peak_allocated_gib": 7.58,
+    "gpu_peak_reserved_gib": 9.46
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 10,
+      "total": 35,
+      "percent": 28.57
+    },
+    "affected_question_ids": [
+      "q278",
+      "q124",
+      "q195",
+      "q113",
+      "q084",
+      "q114",
+      "q339",
+      "q181",
+      "q179"
+    ]
+  },
+  "errors": {
+    "count": 0,
+    "total": 70,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 70,
+    "processed_questions": 70
+  }
+}

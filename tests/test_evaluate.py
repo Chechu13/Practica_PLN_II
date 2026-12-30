@@ -13,6 +13,8 @@ from src.evaluate import normalize_answer, exact_match_score, f1_score, bleu_sco
     ("", ""),
     (None, ""),
     (42, ""),
+    ("Baldur’s Gate", "baldurs gate"),
+    ("‘single’ “double”", "single double"),
 ])
 def test_normalize_answer(value, expected):
     assert normalize_answer(value) == expected
@@ -20,6 +22,7 @@ def test_normalize_answer(value, expected):
 
 @pytest.mark.parametrize(("pred", "ref", "expected"), [
     ("The cat!", "cat", 1), ("cat", "dog", 0), ("", "", 1), ("cat", "", 0), (None, "", 1),
+    ("Baldur’s Gate 3", "Baldur's Gate 3", 1), ("“Yes”", '"Yes"', 1),
 ])
 def test_exact_match(pred, ref, expected):
     assert exact_match_score(pred, ref) == expected

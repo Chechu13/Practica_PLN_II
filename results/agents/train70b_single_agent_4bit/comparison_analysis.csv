@@ -1,0 +1,10 @@
+question_id,respondible,acierta,em_unico,em_multi_corto,f1_unico,f1_multi_corto,motivo,agente,dudoso,nota
+q224,si,solo_multi,0,1,0.0,1.0,recuperacion,extractor,no,"El primer pasaje, comun a los dos, no trae el termino. El Extractor reformula la consulta y lo encuentra en la web"
+q117,si,solo_unico,1,0,1.0,0.0,redaccion,synthesizer,no,El multiagente da la cifra en numeros y la referencia esta en letras. El contenido es el mismo
+q325,si,solo_unico,1,0,1.0,0.67,redaccion,synthesizer,si,"El multiagente omite ""version"". La entidad es la misma"
+q074,si,solo_unico,1,0,1.0,0,validator,validator,no,"Borrador igual a la referencia, rechazado dos veces por la palabra ""split"""
+q029,si,solo_unico,1,0,1.0,0,validator,validator,si,"Borrador correcto pero en polaco, rechazado dos veces. Aceptado tampoco habria coincidido con la referencia"
+q246,si,solo_unico,1,0,1.0,0,validator,validator,si,"Borrador con dia, mes y año, rechazado dos veces por falta de fecha exacta. Aceptado tampoco habria coincidido con la referencia, que es solo el año"
+q317,no,solo_multi,0,1,0,1,validator,validator,no,Pregunta incompleta. El agente unico da un año; el Validator rechaza los dos borradores y queda vacia
+q218,no,solo_multi,0,1,0,1,abstencion,synthesizer,si,"Pregunta sin referente. El agente unico dice que no se especifica, y la metrica lo cuenta como respuesta. En el fondo los dos se abstienen"
+q134,no,solo_multi,0,1,0,1,abstencion,synthesizer,no,Entrada sin sentido. El agente unico repite la pregunta; el Synthesizer se abstiene

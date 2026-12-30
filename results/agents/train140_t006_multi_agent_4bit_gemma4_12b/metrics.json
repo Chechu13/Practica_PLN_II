@@ -1,0 +1,98 @@
+{
+  "overall": {
+    "exact_match": 63.57,
+    "f1_score": 74.43,
+    "bleu_score": 72.04,
+    "rouge_score": 78.27,
+    "total_evaluated": 140
+  },
+  "answerable": {
+    "exact_match": 51.89,
+    "f1_score": 66.23,
+    "bleu_score": 63.07,
+    "rouge_score": 71.3,
+    "total_evaluated": 106
+  },
+  "unanswerable": {
+    "exact_match": 100.0,
+    "f1_score": 100.0,
+    "bleu_score": 100.0,
+    "rouge_score": 100.0,
+    "total_evaluated": 34
+  },
+  "abstention": {
+    "coverage": {
+      "count": 81,
+      "total": 140,
+      "percent": 57.86
+    },
+    "correct_abstentions": {
+      "count": 34,
+      "total": 34,
+      "percent": 100.0
+    },
+    "undue_abstentions": {
+      "count": 25,
+      "total": 106,
+      "percent": 23.58
+    },
+    "false_accepts": {
+      "count": 0,
+      "total": 34,
+      "percent": 0.0
+    }
+  },
+  "cost": {
+    "total_llm_calls": 488,
+    "mean_llm_calls": 3.49,
+    "total_input_tokens": 248031,
+    "mean_input_tokens": 1771.65,
+    "total_output_tokens": 34248,
+    "mean_output_tokens": 244.63,
+    "total_truncated_calls": 0,
+    "total_token_limit_calls": 0,
+    "total_invalid_json_calls": 1,
+    "total_web_searches": 92,
+    "total_web_cache_hits": 54,
+    "total_web_failed_searches": 12,
+    "total_network_seconds": 116.6666,
+    "total_cache_saved_seconds": 132.2448,
+    "mean_latency_seconds": 22.6207,
+    "p95_latency_seconds": 36.9375,
+    "gpu_peak_allocated_gib": 8.19,
+    "gpu_peak_reserved_gib": 8.44
+  },
+  "web_failures": {
+    "live_searches_without_results_or_with_error": {
+      "count": 12,
+      "total": 38,
+      "percent": 31.58
+    },
+    "affected_question_ids": [
+      "q089",
+      "q291",
+      "q298",
+      "q049",
+      "q080",
+      "q264",
+      "q166",
+      "q334",
+      "q103",
+      "q088",
+      "q235"
+    ]
+  },
+  "errors": {
+    "count": 0,
+    "total": 140,
+    "percent": 0.0,
+    "question_ids": [],
+    "treatment": "Excluidas de EM/F1, abstención y coste; no cuentan como abstención. total_evaluated solo incluye las completadas."
+  },
+  "run": {
+    "valid": true,
+    "invalid_reason": null,
+    "expected_questions": 140,
+    "processed_questions": 140
+  }
+}

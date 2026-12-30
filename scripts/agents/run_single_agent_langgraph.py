@@ -6,24 +6,31 @@ la orquestación o al entorno de ejecución, no a otra estrategia de respuesta.
 """
 from __future__ import annotations
 
-import json
 from typing import Any, TypedDict
 
 import torch
 from langgraph.graph import END, START, StateGraph
 
+from scripts.agents.run_outputs import (
+    check_output_dir,
+    describe_packages,
+    run_evaluation,
+)
 from scripts.agents.run_single_agent import (
     HuggingFaceGenerator,
     build_system_prompt,
     build_retriever,
+    check_no_prompt_overlap,
+    check_web_cache,
+    describe_code_version,
+    describe_model,
     load_splits,
     parse_args,
+    read_question_ids,
     ROOT,
+    select_evaluation_data,
 )
-from scripts.experiments.infer_and_evaluate import (
-    evaluate_by_answer_status,
-    load_model,
-)
+from scripts.experiments.infer_and_evaluate import load_model
 from src.agents.single_agent import normalize_answer
 
 
@@ -114,59 +121,64 @@ def main() -> None:
         prompt_path, args.prompt_mode, train_data,
         args.few_shot_examples, args.seed,
     )
+    question_ids = read_question_ids(args.train_question_ids)
+    evaluated_split, evaluation_data = select_evaluation_data(
+        train_data, test_data, args.pilot_train_examples, args.seed,
+        question_ids=question_ids,
+    )
+    check_no_prompt_overlap(evaluation_data, system_prompt)
+    check_web_cache(evaluated_split, args.web_cache)
+    check_output_dir(args.output_dir)
+    code_version = describe_code_version()
 
     retriever = None
     if args.context_mode == "retrieved":
-        retriever = build_retriever(args.retriever, args.context_index, device)
+        retriever = build_retriever(
+            args.retriever, args.context_index, device, args.web_cache
+        )
 
-    model, tokenizer = load_model(args.model, args.adapter, device)
+    model, tokenizer = load_model(
+        args.model, args.adapter, device, args.load_in_4bit
+    )
     generator = HuggingFaceGenerator(
         model, tokenizer, device, args.max_length, args.max_new_tokens
     )
     app = build_agent_graph(generator, retriever, system_prompt)
 
-    rows = []
-    for index, sample in enumerate(test_data, start=1):
-        state = app.invoke({"question": sample["question"]})
-        rows.append({
-            "question": sample["question"],
-            "reference": sample["answer"],
-            "prediction": state.get("answer", ""),
-            "has_answer": sample["has_answer"],
-            "context_mode": args.context_mode,
-            "retriever": args.retriever if args.context_mode == "retrieved" else None,
-            "prompt_mode": args.prompt_mode,
-            "retrieved_context_id": state.get("context_id"),
-            "retrieval_score": state.get("retrieval_score"),
-            "retrieval_source": state.get("retrieval_source"),
-        })
-        print(f"[{index}/{len(test_data)}] {state.get('answer', '')[:120]}")
-
-    metrics = evaluate_by_answer_status(rows)
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / "predictions.json").write_text(
-        json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    (args.output_dir / "metrics.json").write_text(
-        json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
     config = vars(args).copy()
     config.update({
         "architecture": "single_agent_langgraph",
         "device": str(device),
         "test_examples": len(test_data),
         "train_examples": len(train_data),
+        "evaluated_split": evaluated_split,
+        "evaluated_examples": len(evaluation_data),
+        "question_ids": question_ids,
+        "web_cache_used": args.web_cache is not None,
+        **describe_model(model, args.model, args.load_in_4bit),
+        **code_version,
+        "package_versions": describe_packages(),
         "resolved_prompt": str(prompt_path),
         "few_shot_examples_used": (
             args.few_shot_examples if args.prompt_mode == "few-shot" else 0
         ),
     })
-    (args.output_dir / "experiment_config.json").write_text(
-        json.dumps(config, ensure_ascii=False, indent=2, default=str),
-        encoding="utf-8",
+
+    def answer_question(question: str) -> dict[str, Any]:
+        state = app.invoke({"question": question})
+        return {
+            "prediction": state.get("answer", ""),
+            "context_mode": args.context_mode,
+            "retriever": args.retriever if args.context_mode == "retrieved" else None,
+            "prompt_mode": args.prompt_mode,
+            "retrieved_context_id": state.get("context_id"),
+            "retrieval_score": state.get("retrieval_score"),
+            "retrieval_source": state.get("retrieval_source"),
+        }
+
+    run_evaluation(
+        evaluation_data, answer_question, generator, retriever, args.output_dir, config
     )
-    print(json.dumps(metrics, ensure_ascii=False, indent=2))
-    print(f"Resultados guardados en: {args.output_dir}")
 
 
 if __name__ == "__main__":

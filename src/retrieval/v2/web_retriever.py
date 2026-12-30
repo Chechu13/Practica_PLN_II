@@ -86,6 +86,13 @@ class WebRetriever:
 
         return ranked
 
+    def search(self, question):
+        """Consulta el buscador y devuelve los resultados sin puntuar."""
+        with DDGS() as ddgs:
+            return list(
+                ddgs.text(question, max_results=self.SEARCH_RESULTS)
+            )
+
     def retrieve(self, question):
         """
         Busca en Internet y devuelve solamente un contexto
@@ -93,10 +100,7 @@ class WebRetriever:
         """
 
         try:
-            with DDGS() as ddgs:
-                results = list(
-                    ddgs.text(question, max_results=self.SEARCH_RESULTS)
-                )
+            results = self.search(question)
 
             if not results:
                 return self._empty_result()

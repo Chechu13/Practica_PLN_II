@@ -1,0 +1,22 @@
+question_id,respondible,em_antes,em_despues,f1_antes,f1_despues,cambio,motivo,pierde_informacion,dudoso,nota
+q245,si,0,0,0,0.0,sigue_fallando,contenido,no,no,"Antes se abstenia. Ahora el primer borrador toma un año de otra persona, el Validator pide mas busquedas y acaba aceptando la muerte de un familiar"
+q244,si,0,0,0.27,0.33,sigue_fallando,contenido,no,si,"Sigue incompleta en las dos: falta un medicamento de la referencia, que no esta en el pasaje. Ahora tambien omite ""other medications"""
+q242,si,0,0,0.5,0.67,sigue_fallando,redaccion,no,no,"Sigue fallando: da mes y año, y la referencia solo el año"
+q117,si,0,0,0.44,0.0,sigue_fallando,redaccion,no,no,"Sigue fallando: cifra en numeros y referencia en letras. El F1 baja de 0,44 a 0"
+q325,si,1,0,1.0,0.67,acierto_a_fallo,redaccion,si,si,"Omite ""version"". La entidad es la misma, asi que la perdida es discutible"
+q164,si,0,0,0.0,0.0,sigue_fallando,redaccion,no,no,Sigue fallando: cifra en numeros y referencia en letras. Misma respuesta en las dos
+q324,si,0,0,0.5,0.86,sigue_fallando,redaccion,no,no,Sigue fallando: nombre mas completo que la referencia
+q002,si,0,0,0,0.0,sigue_fallando,validator,no,si,"Antes el Validator rechazaba el borrador. Ahora acepta el año a secas, que es el del pasaje pero no el de la referencia"
+q194,si,0,0,0.5,0.5,sigue_fallando,redaccion,no,no,Sigue fallando: concreta de que pais es. Misma respuesta en las dos
+q198,si,0,1,0.36,1.0,fallo_a_acierto,redaccion,no,no,De frase completa a solo el nombre
+q290,si,0,1,0.56,1.0,fallo_a_acierto,redaccion,no,no,De frase completa a solo el dato
+q107,si,0,1,0.75,1.0,fallo_a_acierto,redaccion,no,no,"Desaparece ""Due to"""
+q211,si,0,1,0.09,1.0,fallo_a_acierto,redaccion,no,no,De frase completa a solo el lugar
+q256,si,0,1,0.48,1.0,fallo_a_acierto,redaccion,no,no,"De frase completa a la lista, con sus tres elementos"
+q044,si,0,0,0.25,0.67,sigue_fallando,redaccion,no,no,"Sigue fallando: añade ""force"""
+q065,si,0,0,0.5,0.5,sigue_fallando,redaccion,no,si,Sigue fallando: los dos prompts cambian una letra del nombre que da el pasaje. Podria ser error de contenido
+q261,si,0,0,0.89,0.89,sigue_fallando,redaccion,no,no,Sigue fallando: añade BCE
+q085,si,0,1,0.67,1.0,fallo_a_acierto,redaccion,no,no,"Desaparece ""In"""
+q186,si,0,0,0,0,sigue_fallando,validator,no,no,"Vacia en las dos. El borrador pierde ""(HP)"", que no hace falta, pero ya no coincide literalmente con la referencia"
+q035,si,0,0,0.56,0,sigue_fallando,validator,no,si,"Antes daba el dato con informacion de mas. Ahora el borrador da la cantidad en long tons, sin la equivalencia en toneladas, y el Validator lo rechaza dos veces"
+q134,no,0,1,0,1,fallo_a_acierto,abstencion,no,no,Entrada sin sentido. Con el mismo pasaje antes respondia y ahora se abstiene

@@ -2,7 +2,7 @@
 
 Cada fila es una ejecución. Los resultados anteriores al 2026-12-26 están en `results/` y resumidos en el `README.md`; todavía no se han pasado a este registro.
 
-Las predicciones y las cachés web de E-001 a E-017 solo están en local, porque contienen fragmentos de páginas web de terceros.
+Las predicciones y las cachés web de E-001 a E-019 solo están en local, porque contienen fragmentos de páginas web de terceros.
 
 ## Resumen
 
@@ -25,6 +25,8 @@ Las predicciones y las cachés web de E-001 a E-017 solo están en local, porque
 | E-015 | 2026-12-27 | Agente único, Qwen3.5-9B | train (las mismas 140) | 70,71 | 76,95 | 0,86 | 1,06 s* | `results/agents/train140_t006_single_agent_4bit_qwen35_9b/` |
 | E-016 | 2026-12-27 | Multiagente sin Step Definer, Gemma 4 12B | train (las mismas 140) | 63,57 | 74,43 | 3,49 | 22,62 s* | `results/agents/train140_t006_multi_agent_4bit_gemma4_12b/` |
 | E-017 | 2026-12-27 | Agente único, Gemma 4 12B | train (las mismas 140) | 62,86 | 71,07 | 0,86 | 1,35 s* | `results/agents/train140_t006_single_agent_4bit_gemma4_12b/` |
+| E-018 | 2026-12-30 | Tres agentes (Extractor, Synthesizer y Validator) | train (las mismas 140 que E-010) | 65,71 | 69,69 | 3,56 | 7,93 s* | `results/agents/train140_t005_multi_agent_4bit_3agents/` |
+| E-019 | 2026-12-30 | Dos agentes (Extractor y Synthesizer), versión definitiva | test (70) | 72,86 | 79,26 | 2,00 | 4,98 s | `results/agents/test_multi_agent_4bit_2agents/` |
 
 \* Con caché web: no se puede comparar con la latencia de test.
 
@@ -490,3 +492,65 @@ Agente que provoca la abstención indebida:
 
 ### Conclusión
 Ningún modelo nuevo cumple el criterio, así que el multiagente sigue con Qwen2.5-7B. No se ha demostrado que los otros dos sean peores: los intervalos incluyen el 0. Con los dos Qwen, el multiagente acierta menos que el agente único; con Gemma 4 12B no hay diferencia clara.
+
+## E-018 y E-019: multiagente con menos agentes
+Pregunta: ¿funciona igual o mejor el multiagente con menos agentes?
+
+**Criterio, fijado antes de medir en train.** Una versión con tres agentes (Extractor, Synthesizer y Validator) o con dos (sin Validator) sustituye a la de cinco si acierta al menos 91 de las 140 preguntas, como E-012, y tiene como máximo 3 falsos aceptados de 34. Si cumplen las dos, la de más aciertos; si empatan, la más pequeña. Después, la elegida se mide una vez en test y se publica lo que salga.
+
+### Configuración
+- **Modelo:** `Qwen/Qwen2.5-7B-Instruct`, sin adaptador, en 4 bits y sin muestreo. Retriever `fallback_v3` y `--short-synthesizer`.
+- **Código:** commit `6681ae6`, sin cambios pendientes, en las dos.
+- **Límites:** 4.096 tokens de entrada y 320 de salida.
+- **E-018, train:** `--skip-planner`, que quita el Planner y el Step Definer. Las 140 preguntas de E-012, con una copia de su caché web.
+- **E-019, test:** `--skip-planner --skip-validator`, con la web en vivo, sin caché ni reintentos.
+- **Dos agentes en train:** no se ejecutó. Se calcula con las respuestas de E-018: el primer borrador del Synthesizer es la respuesta final. En una prueba de 5 preguntas, la ejecución real y el cálculo coincidieron.
+- **Referencia:** E-012 ya se saltaba el Step Definer cuando el plan tenía un solo paso.
+- **Cálculo:** `scripts/agents/compare_flow_variants.py`, con bootstrap pareado de 10.000 remuestreos y semilla 42.
+
+Las dos pasadas son válidas: 0 errores y 0 entradas recortadas.
+
+### Resultados en train
+| Versión | Aciertos (de 140) | EM / F1, total | EM / F1, respondibles | Falsos aceptados (de 34) | Llamadas | Tokens de entrada / salida | Criterio |
+|---|---|---|---|---|---|---|---|
+| E-012, cinco agentes | 91 | 65,00 / 69,83 | 55,66 / 62,04 | 2 | 622 | 359.022 / 33.614 | referencia |
+| E-018, tres agentes | 92 | 65,71 / 69,69 | 55,66 / 60,91 | 1 | 498 | 354.319 / 23.943 | cumple |
+| Dos agentes, calculado | 99 | 70,71 / 76,52 | 63,21 / 70,87 | 2 | 289 | 231.971 / 13.140 | cumple, elegida |
+| E-013, agente único | 99 | 70,71 / 76,17 | 65,09 / 72,30 | 4 | 120 | 152.945 / 740 | no compite |
+
+| Diferencia, 140 preguntas | EM (IC 95 %) | F1 (IC 95 %) | Gana / pierde |
+|---|---|---|---|
+| Tres agentes menos cinco | +0,71 (-3,57 a 5,00) | -0,14 (-4,43 a 4,29) | 5 / 4 |
+| Dos agentes menos cinco | +5,71 (0,71 a 11,43) | +6,68 (1,19 a 12,35) | 12 / 4 |
+| Dos agentes menos agente único | 0,00 (-5,00 a 5,00) | +0,35 (-4,39 a 4,94) | 7 / 7 |
+
+### Resultados en test
+| Medida | E-019, dos agentes | E-009, agente único | E-008, cinco agentes |
+|---|---|---|---|
+| EM / F1, total | 72,86 / 79,26 | 74,29 / 79,76 | 64,29 / 68,05 |
+| EM / F1, respondibles | 68,52 / 76,82 | 68,52 / 75,62 | 57,41 / 62,29 |
+| EM / F1, no respondibles | 87,50 / 87,50 | 93,75 / 93,75 | 87,50 / 87,50 |
+| Abstenciones indebidas | 3 de 54 | 8 de 54 | 14 de 54 |
+| Falsos aceptados | 2 de 16 | 1 de 16 | 2 de 16 |
+| Llamadas al modelo, total | 140 | 59 | 374 |
+| Tokens de entrada / salida, total | 121.256 / 5.964 | 76.719 / 395 | 181.648 / 17.176 |
+| Latencia media / p95 | 4,98 s / 11,13 s | 1,63 s / 3,24 s | 13,91 s / 38,65 s |
+| Latencia media sin tiempo de red | 4,09 s | 0,98 s | 10,15 s |
+| Búsquedas web sin resultado o con error | 10 de 35 | 10 de 26 | 23 de 53 |
+
+| Diferencia, 70 preguntas | EM (IC 95 %) | F1 (IC 95 %) | Gana / pierde | McNemar |
+|---|---|---|---|---|
+| E-019 menos E-009 | -1,43 (-12,86 a 10,00) | -0,50 (-11,71 a 10,40) | 8 / 9 | p = 1,00 |
+| E-019 menos E-008 | +8,57 (-2,86 a 20,00) | +11,21 (0,08 a 22,26) | 11 / 5 | p = 0,21 |
+
+No se han analizado los fallos de test pregunta a pregunta, para no sacar mejoras del test.
+
+### Limitaciones
+- **Preguntas reutilizadas:** las 140 de train ya se habían usado. Antes de fijar el criterio se sabía que quitar solo el Validator de E-012 daba 99 aciertos y 3 falsos aceptados, y que en E-010 y E-011 añadía 3 y 4 falsos aceptados. Además, se elige la mejor de dos versiones, así que la mejora en train puede ser optimista.
+- **Test ya usado:** las 70 preguntas se evaluaron antes en E-001, E-002, E-008 y E-009.
+- **Web:** en E-018 fallaron 8 de 42 búsquedas en vivo, y en E-012, 49 de 116. En test, la primera recuperación de E-019 solo coincide con la de E-008 y con la de E-009 en 45 de 70 preguntas. Parte de las diferencias puede venir de ahí.
+- **Ajustes distintos en test:** E-019 usa 4.096 tokens de entrada, y E-008 y E-009, 3.072. No debería influir, porque ninguna de las tres cortó entradas.
+- **Una sola ejecución** de cada versión. Los intervalos no recogen la variación entre ejecuciones.
+
+### Conclusión
+El criterio elige la versión de dos agentes, Extractor y Synthesizer, que queda como definitiva. En train mejora a la de cinco con menos de la mitad de llamadas. En test la mejora va en la misma dirección, pero no es concluyente en EM. No hay diferencia clara de aciertos con el agente único, que sigue siendo más barato: la versión de dos agentes hace 2,4 veces más llamadas y tarda 3 veces más. Que no haya diferencia clara no demuestra que acierten lo mismo.

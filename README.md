@@ -10,6 +10,9 @@ inglés usando modelos de lenguaje y párrafos de Wikipedia. El corpus facilitad
 para la práctica es una variante de SQuAD v2. El sistema debe abstenerse cuando
 no dispone de evidencia suficiente.
 
+La alternativa elegida es Qwen3.5-9B con QLoRA y recuperación local:
+[por qué y con qué límites](#alternativa-elegida).
+
 **Autores:** Jesús Humanes Cuadrado y David Hernández Esteban.
 
 | Carpeta | Contenido |
@@ -205,7 +208,7 @@ y el Synthesizer.
 | E-009 | Agente único, 3.072 tokens de entrada | 74,29 | 79,76 | 0,84 | 1,63 s |
 | E-002 | Cinco agentes, versión inicial | 52,86 | 61,72 | 5,21 | 13,18 s |
 | E-008 | Cinco agentes, respuestas cortas | 64,29 | 68,05 | 5,34 | 13,91 s |
-| E-019 | **Dos agentes, versión definitiva** | 72,86 | 79,26 | 2,00 | 4,98 s |
+| E-019 | **Dos agentes, versión definitiva del multiagente** | 72,86 | 79,26 | 2,00 | 4,98 s |
 
 **Qué se quitó.** De tres cambios probados en train en el flujo de cinco agentes,
 solo se mantuvo saltarse el Step Definer cuando el plan tiene un paso: da las
@@ -240,7 +243,7 @@ Validator, con un criterio fijado antes de medir. En 140 preguntas de train:
 probaron Qwen3.5-9B y Gemma 4 12B. En el multiagente, los dos quedan a -3,77 puntos
 de EM de Qwen2.5-7B en las respondibles, con intervalos del 97,5 % que incluyen el
 0 (de -16,04 a 7,55 y de -15,09 a 7,55). Ninguno cumplió el criterio fijado, así que
-se mantiene Qwen2.5-7B; no se ha demostrado que sean peores.
+se mantiene Qwen2.5-7B en los agentes; no se ha demostrado que sean peores.
 
 La configuración, los intervalos y las limitaciones están en el
 [registro de experimentos](reports/experiments.md).
@@ -267,6 +270,30 @@ Sobre la partición estratificada:
 v3 acepta todas las respondibles, pero también más no respondibles. Con solo 10, la
 diferencia entre v2 y v3 son 2 preguntas: no basta para ordenar las versiones por
 falsos aceptados.
+
+#### Alternativa elegida
+
+**Qwen3.5-9B con QLoRA y recuperación `local_v2`** (`uv run python main.py --system 4`).
+Su código está en `src/training/finetuning.py` y `src/retrieval/v2/`.
+
+- **Por qué:** da el EM más alto registrado en las 70 preguntas de test (81,43, con un
+  F1 de 84,26) sin depender de la web en vivo, así que sus contextos no cambian de una
+  ejecución a otra. Se abstiene en las 16 no respondibles, igual que E-001.
+- **Coste:** una llamada al modelo por pregunta y 0,80 s de media para generar, sin la
+  recuperación; no es comparable con la latencia de los agentes, que la incluye.
+- **Frente a qué:** el agente único con Qwen2.5-7B no necesita entrenamiento y puede
+  buscar en la web, pero dio 80,00 / 84,57 (EM / F1) en E-001 y 74,29 / 79,76 en
+  E-009. Los dos agentes dieron 72,86 / 79,26 (E-019).
+- **Límites del resultado:** es una sola pasada sobre un
+  [test ya reutilizado](#generación-de-respuestas), así que puede ser optimista. Acierta
+  57 de 70 preguntas, solo una más que E-001, que tiene un F1 algo mayor. Con 4 ejemplos
+  y 2.048 tokens de entrada, el EM del mismo adaptador baja a 75,71.
+- **Límites de uso:** necesita entrenamiento (el adaptador está en el repositorio) y
+  descargar unos 19 GB, y solo responde con los contextos locales. Se evaluó justo
+  después de entrenar; `main.py` recarga el adaptador y alguna respuesta puede cambiar.
+
+La elegimos por dar un acierto similar o mayor sin depender de la web; no se ha
+demostrado que sea la mejor.
 
 #### Fuentes
 

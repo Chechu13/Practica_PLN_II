@@ -2,6 +2,8 @@
 
 La implementación principal está en `src/agents/multi_agent/pipeline.py` y se ejecuta mediante `scripts/agents/run_multi_agent.py`. La orquestación usa LangGraph; cada responsabilidad es una clase de agente independiente, con instrucciones, decisiones y límites propios.
 
+**La versión definitiva usa dos agentes, Extractor y Synthesizer.** El sistema inicial tenía los cinco que se describen abajo y sigue siendo lo que se lanza sin opciones. Se redujo en E-018 y E-019, en el [registro de experimentos](../../reports/experiments.md).
+
 ## Los cinco agentes
 
 1. **Planner** (`PlannerAgent`): interpreta la pregunta, identifica el objetivo, las necesidades de información y la estrategia. Devuelve un plan estructurado.
@@ -12,7 +14,7 @@ La implementación principal está en `src/agents/multi_agent/pipeline.py` y se 
 
 Los cinco agentes pueden compartir el mismo backend LLM y sus pesos; no se cargan cinco modelos en GPU. La separación está en sus roles, prompts, entradas/salidas y políticas de decisión. El orquestador mantiene el estado y controla las transiciones.
 
-## Flujo LangGraph
+## Flujo LangGraph con cinco agentes
 
 ```mermaid
 flowchart TD
@@ -29,6 +31,19 @@ flowchart TD
 
 El extractor limita las consultas por subtarea y el validador tiene un máximo configurable de reintentos. Si el validador no aprueba explícitamente la respuesta, el sistema se abstiene. El estado guarda plan, subtareas, evidencias, borrador, validación, contador de reintentos y traza.
 
+## Versión definitiva: dos agentes
+
+```mermaid
+flowchart TD
+    A([Pregunta]) --> D[Extractor]
+    D --> E[QA / Synthesizer]
+    E --> G([Respuesta final o abstención])
+```
+
+- `--skip-planner` quita el Planner y el Step Definer: el Extractor busca directamente la pregunta original.
+- `--skip-validator` quita el Validator y su reintento: el primer borrador es la respuesta.
+- `--short-synthesizer` pide la respuesta más corta y añade los 4 ejemplos del agente único.
+
 ## Instalación y ejecución
 
 LangGraph está declarado en el extra opcional `agentic`:
@@ -37,7 +52,20 @@ LangGraph está declarado en el extra opcional `agentic`:
 uv sync --extra agentic
 ```
 
-Ejemplo con Qwen 2.5 1.5B y fallback v3:
+Versión definitiva, con la configuración de E-019 (requiere CUDA):
+
+```powershell
+uv run python scripts/agents/run_multi_agent.py `
+  --model Qwen/Qwen2.5-7B-Instruct `
+  --load-in-4bit `
+  --max-length 4096 `
+  --short-synthesizer `
+  --skip-planner `
+  --skip-validator `
+  --output-dir results/agents/two_agents_example_4bit
+```
+
+Cinco agentes, con Qwen 2.5 1.5B y fallback v3:
 
 ```powershell
 uv run python scripts/agents/run_multi_agent.py `
@@ -65,9 +93,11 @@ El índice local debe existir previamente en `models/context_embeddings.pt`, o s
 
 ## Salidas
 
-- `predictions.json`: pregunta, referencia, respuesta, evidencias, validación, latencia y traza de cada agente.
-- `metrics.json`: métricas calculadas por `evaluate_by_answer_status`.
+- `predictions.json`: pregunta, referencia, respuesta, evidencias, validación, latencia, tokens, llamadas y traza de cada agente. `predictions.jsonl` guarda lo mismo pregunta a pregunta, por si la ejecución se corta.
+- `metrics.json`: EM y F1, abstención, coste y fallos de la búsqueda web.
 - `experiment_config.json`: configuración y tamaño de los splits.
+
+Las predicciones contienen textos de páginas web de terceros. Git ignora las nuevas dentro de `results/agents/`; en otra carpeta habría que excluirlas a mano.
 
 ## Consideraciones experimentales
 
@@ -75,5 +105,5 @@ El índice local debe existir previamente en `models/context_embeddings.pt`, o s
 - Las puntuaciones de fallback v3 no son probabilidades calibradas. El Validator no debe tratar el score como una garantía de veracidad.
 - El Validator también es un LLM: la aprobación no es una prueba formal. Las trazas y los errores deben revisarse.
 - Los bucles están acotados para evitar ciclos y costes sin límite.
-- La primera versión está orientada a validar la arquitectura. Antes de reportar resultados, ejecutar tests y comparar con el baseline single-agent usando el mismo split, modelo, adaptador y parámetros de generación.
-- `run_multi_agent_ablation.py` es el prototipo anterior de llamadas por rol y no representa la arquitectura autónoma actual. Para evaluar el pipeline de cinco agentes, usar `run_multi_agent.py`.
+- En test no hay diferencia clara entre los dos agentes y el agente único, que es más barato. Los resultados y sus limitaciones están en el [registro de experimentos](../../reports/experiments.md).
+- `run_multi_agent_ablation.py` es el prototipo anterior de llamadas por rol y no representa la arquitectura autónoma actual. Para evaluar el pipeline, usar `run_multi_agent.py`.

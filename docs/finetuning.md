@@ -36,6 +36,30 @@ uv run python scripts/training/run_finetuning.py --model qwen35-9b --prompt-stra
 
 # Listar los modelos disponibles
 uv run python scripts/training/run_finetuning.py --list-models
+
+# Elegir el índice de contextos y el nombre de la ejecución
+uv run python scripts/training/run_finetuning.py `
+  --model qwen25-1.5b `
+  --prompt-strategy one `
+  --prompt-family reasoning `
+  --context-source local `
+  --context-index models/context_embeddings_local.pt `
+  --run-name qwen25_1p5b_reasoning_local_readme
+```
+
+Qwen3.5-9B requiere CUDA y memoria suficiente. Cada ejecución guarda sus artefactos
+bajo su `--run-name`: usa uno distinto para repetirla. `--overwrite` reemplaza los
+resultados existentes.
+
+## GRPO y GRPO-RAG
+
+Son ejecuciones de alto coste, y GRPO-RAG requiere el índice local. En Windows,
+fuerza la salida UTF-8 en PowerShell:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+uv run python src/training/train_grpo.py --output models/grpo_readme
+uv run python src/training/train_grpo_rag.py --output models/grpo_rag_readme --device cuda
 ```
 
 ## Comparación de estrategias RAG

@@ -11,7 +11,7 @@ y de las consultas web.
 Modo offline, recomendado como primera ejecución reproducible:
 
 ```powershell
-uv run python scripts/experiments/compare_retrieval_fallback.py --offline
+uv run python scripts/experiments/compare_retrieval_fallback.py --offline --output results/retrieval_fallback_comparison_offline
 ```
 
 Modo online, que ejecuta la búsqueda web de cada fallback:

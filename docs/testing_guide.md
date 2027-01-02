@@ -9,8 +9,11 @@ ejercitan los modelos PyTorch con tensores.
 ## Instalar dependencias de desarrollo
 
 ```bash
-uv sync --extra test --extra quality
+uv sync --extra test --extra quality --extra agentic
 ```
+
+Sin el extra `agentic`, los tests del multiagente se saltan. `uv run pytest -rs`
+muestra los tests saltados y el motivo.
 
 ## Ejecutar pruebas
 

@@ -25,3 +25,7 @@ Este índice reúne guías para entender, ejecutar y evaluar el proyecto. El
   diseño, ejecución y análisis.
 - [Baseline single-agent](agents/single-agent.md): implementación y ejecución
   de los experimentos de agente único.
+- [Multiagente](agents/multi-agent-ablation.md): arquitectura de cinco agentes,
+  versión definitiva de dos y ejecución.
+- [Registro de experimentos](../reports/experiments.md): configuración,
+  resultados y limitaciones de las comparaciones de agentes.

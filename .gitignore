@@ -13,8 +13,8 @@ uv.lock
 
 # Salidas locales de agentes: textos de webs de terceros y pruebas descartadas
 results/agents/web_cache/
-results/agents/*_4bit*/predictions.json
-results/agents/*_4bit*/predictions.jsonl
+# Cubre también predictions.jsonl y las copias .antes_*; las ya versionadas se siguen.
+results/agents/**/predictions.json*
 results/agents/*_4bit*/code_changes.patch
 results/agents/pilot_*_4bit/
 results/agents/pilot_*_4bit_dedup/

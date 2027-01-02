@@ -23,13 +23,13 @@ jobs:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@v5
       - name: Install dependencies
-        run: uv sync --extra test --extra quality
+        run: uv sync --extra test --extra quality --extra agentic
       - name: Run unit tests
         env:
           CUDA_VISIBLE_DEVICES: ""
           HF_HUB_OFFLINE: "1"
           TRANSFORMERS_OFFLINE: "1"
-        run: uv run pytest -q
+        run: uv run pytest -q -rs  # -rs muestra los tests saltados y el motivo
       - name: Run Flake8
         continue-on-error: true
         run: uv run flake8 src tests

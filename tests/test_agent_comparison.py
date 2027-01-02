@@ -10,7 +10,6 @@ from types import SimpleNamespace
 
 import pytest
 import torch
-import transformers
 
 from scripts.agents import run_single_agent
 from scripts.agents.run_single_agent import (
@@ -265,6 +264,10 @@ class FakeLoadedModel:
 @pytest.fixture
 def fake_transformers(monkeypatch):
     """Sustituye la carga real y guarda los argumentos recibidos."""
+    # processing_utils, al cargarse, sustituye el módulo transformers por otro. Se
+    # carga antes para poner los falsos en el que usará load_model.
+    importlib.import_module("transformers.processing_utils")
+    transformers = importlib.import_module("transformers")
     calls = {}
 
     def load(name, **kwargs):

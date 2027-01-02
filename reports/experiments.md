@@ -1,6 +1,6 @@
 # Registro de experimentos
 
-Cada fila es una ejecución. Los resultados anteriores al 2026-12-26 están en `results/` y resumidos en el `README.md`; todavía no se han pasado a este registro.
+Cada fila es una ejecución, salvo E-020, que es un recálculo. Los resultados anteriores al 2026-12-26 están en `results/` y resumidos en el `README.md`; todavía no se han pasado a este registro.
 
 Las predicciones y las cachés web de E-001 a E-019 solo están en local, porque contienen fragmentos de páginas web de terceros.
 
@@ -27,8 +27,11 @@ Las predicciones y las cachés web de E-001 a E-019 solo están en local, porque
 | E-017 | 2026-12-27 | Agente único, Gemma 4 12B | train (las mismas 140) | 62,86 | 71,07 | 0,86 | 1,35 s* | `results/agents/train140_t006_single_agent_4bit_gemma4_12b/` |
 | E-018 | 2026-12-30 | Tres agentes (Extractor, Synthesizer y Validator) | train (las mismas 140 que E-010) | 65,71 | 69,69 | 3,56 | 7,93 s* | `results/agents/train140_t005_multi_agent_4bit_3agents/` |
 | E-019 | 2026-12-30 | Dos agentes (Extractor y Synthesizer), versión definitiva | test (70) | 72,86 | 79,26 | 2,00 | 4,98 s | `results/agents/test_multi_agent_4bit_2agents/` |
+| E-020 | 2026-12-30 (recálculo) | Gemma 4 E4B, base / fine-tuned. **Recálculo** de respuestas guardadas, no es una ejecución nueva | otra partición (70) | 54,29† / 78,57 | 59,81† / 84,10 | no consta | no consta | `results/gemma4_comparison/gemma4_e4b/corrected/` |
 
 \* Con caché web: no se puede comparar con la latencia de test.
+
+† Provisional: 17 de las 70 respuestas se guardaron sin marca de fin.
 
 ## E-001 y E-002: agente único frente a cinco agentes
 
@@ -253,7 +256,7 @@ Los dos 40, solo E-007 5, solo E-006 4 y ninguno 21. El detalle está en `compar
 ### Limitaciones
 - **No demuestra que sean equivalentes:** con 70 preguntas el intervalo es ancho.
 - **E-006 puede salir favorecido:** esa versión se eligió por su resultado con estas mismas preguntas.
-- **Partición:** son preguntas de train, con una sola ejecución por sistema. La versión nueva no se ha medido en test.
+- **Partición:** son preguntas de train, con una sola ejecución por sistema. La versión nueva se midió después en test, en E-008.
 
 ### Conclusión
 Con los mismos ejemplos no se observa una diferencia clara de EM entre los dos sistemas. El agente único acierta más preguntas respondibles y los cinco agentes se abstienen mejor, pero ninguna de las dos diferencias es clara por separado. Los cinco agentes hacen 6,4 veces más llamadas y usan 2,8 veces más tokens de entrada sin mejorar el resultado total.
@@ -547,10 +550,39 @@ No se han analizado los fallos de test pregunta a pregunta, para no sacar mejora
 
 ### Limitaciones
 - **Preguntas reutilizadas:** las 140 de train ya se habían usado. Antes de fijar el criterio se sabía que quitar solo el Validator de E-012 daba 99 aciertos y 3 falsos aceptados, y que en E-010 y E-011 añadía 3 y 4 falsos aceptados. Además, se elige la mejor de dos versiones, así que la mejora en train puede ser optimista.
-- **Test ya usado:** las 70 preguntas se evaluaron antes en E-001, E-002, E-008 y E-009.
+- **Test ya usado:** las 70 preguntas se evaluaron antes en E-001, E-002, E-008, E-009 y en configuraciones anteriores del agente único.
 - **Web:** en E-018 fallaron 8 de 42 búsquedas en vivo, y en E-012, 49 de 116. En test, la primera recuperación de E-019 solo coincide con la de E-008 y con la de E-009 en 45 de 70 preguntas. Parte de las diferencias puede venir de ahí.
 - **Ajustes distintos en test:** E-019 usa 4.096 tokens de entrada, y E-008 y E-009, 3.072. No debería influir, porque ninguna de las tres cortó entradas.
 - **Una sola ejecución** de cada versión. Los intervalos no recogen la variación entre ejecuciones.
 
 ### Conclusión
 El criterio elige la versión de dos agentes, Extractor y Synthesizer, que queda como definitiva. En train mejora a la de cinco con menos de la mitad de llamadas. En test la mejora va en la misma dirección, pero no es concluyente en EM. No hay diferencia clara de aciertos con el agente único, que sigue siendo más barato: la versión de dos agentes hace 2,4 veces más llamadas y tarda 3 veces más. Que no haya diferencia clara no demuestra que acierten lo mismo.
+
+## E-020: recálculo de Gemma 4 E4B
+No es una ejecución nueva. Corrige las métricas de `notebooks/gemma4_comparison.ipynb`, calculadas con respuestas mal extraídas.
+
+**El fallo.** La función que extraía la respuesta dejó pegadas las marcas de fin de turno, como en `12%<turn|>`, y el EM las contaba como error. Afecta a 53 de las 70 respuestas del modelo base y a las 70 del fine-tuned.
+
+**La corrección.** `scripts/experiments/recalculate_gemma4_e4b.py` se queda con lo anterior a la primera marca `<turn|>` y vuelve a evaluar, sin modelo ni GPU. Los archivos originales no cambian. La extracción del notebook también está corregida, pero no se ha vuelto a ejecutar. Para repetirlo hace falta otra carpeta de salida, porque reutiliza `base_predictions.json` y `base_metrics.json` si ya existen.
+
+### Configuración de la ejecución original
+- **Según `run_status.json`:** `google/gemma-4-E4B-it`, contextos de `fallback_v3`, prompt `controlled_one_reasoning`, 96 tokens de salida, semilla 42 y 1 época de entrenamiento.
+- **Según el notebook:** QLoRA de 4 bits. Su introducción dice 3 épocas, pero el código y `run_status.json` dicen 1.
+- **Datos:** 70 preguntas, 60 respondibles y 10 no respondibles.
+- **Fecha, commit, revisión del modelo y versiones de las librerías:** [SIN VERIFICAR].
+
+### Resultados
+
+| Medida | Base, publicado | Base, corregido | Fine-tuned, publicado | Fine-tuned, corregido |
+|---|---|---|---|---|
+| EM / F1, total | 4,29 / 20,15 | 54,29 / 59,81 | 0,00 / 18,89 | 78,57 / 84,10 |
+| EM / F1, respondibles | 5,00 / 23,50 | 61,67 / 68,11 | 0,00 / 22,04 | 75,00 / 81,44 |
+| EM / F1, no respondibles | 0,00 / 0,00 | 10,00 / 10,00 | 0,00 / 0,00 | 100,00 / 100,00 |
+| Falsos aceptados | 10 de 10 | 9 de 10, 6 de ellos `<empty>` | 10 de 10 | 0 de 10 |
+
+### Limitaciones
+- **La cifra de la base es provisional.** 17 de sus 70 respuestas se guardaron sin marca de fin; 8 de ellas agotaron los 96 tokens. El extractor pudo perder la respuesta y dejar solo texto posterior, así que no se sabe si lo guardado es la respuesta. Es una inferencia: el texto original del modelo no se guardó. Si las 17 fueran fallos, el EM sería 50,00, y si fueran aciertos, 74,29.
+- **`<empty>`:** el modelo base lo escribe en 9 respuestas, y aquí cuenta como texto. Contándolo como abstención, el EM de la base sería 62,86, el F1, 68,38, y los falsos aceptados, 3 de 10.
+- **Los dos supuestos son independientes.** Combinados, el EM de la base estaría entre 58,57 y 82,86. El máximo supera al fine-tuned (78,57): con estos datos no se puede decir cuánto mejora el ajuste.
+- **Otra partición:** no son las 70 preguntas de test de E-001, E-002, E-008, E-009 y E-019, que tienen 54 respondibles y 16 no respondibles. No se puede comparar directamente con los agentes.
+- **Una sola ejecución**, sin intervalos de confianza.

@@ -1,0 +1,492 @@
+[
+  {
+    "dataset_index": 348,
+    "reference": "12%",
+    "has_answer": true,
+    "prediction": "12%",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 308,
+    "reference": "1931",
+    "has_answer": true,
+    "prediction": "December 1931",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 334,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "<empty>",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 316,
+    "reference": "Formula One Championship Edition",
+    "has_answer": true,
+    "prediction": "Formula One Championship Edition",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 80,
+    "reference": "Australia",
+    "has_answer": true,
+    "prediction": "Australia",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 281,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 182,
+    "reference": "nomadic hunter-gatherer tribes",
+    "has_answer": true,
+    "prediction": "Nomadic hunter-gatherer tribes",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 48,
+    "reference": "Simone Biles",
+    "has_answer": true,
+    "prediction": "<empty>",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 220,
+    "reference": "Spiro Mounds",
+    "has_answer": true,
+    "prediction": "<empty>",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 53,
+    "reference": "FR-6",
+    "has_answer": true,
+    "prediction": "FR-6",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 155,
+    "reference": "US$100,000",
+    "has_answer": true,
+    "prediction": "US$100,000",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 304,
+    "reference": "Svante Pääbo",
+    "has_answer": true,
+    "prediction": "Svante Pääbo",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 61,
+    "reference": "Keir Starmer",
+    "has_answer": true,
+    "prediction": "Keir Starmer",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 36,
+    "reference": "1960s",
+    "has_answer": true,
+    "prediction": "<empty>",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 315,
+    "reference": "Denmark and the United Kingdom",
+    "has_answer": true,
+    "prediction": "The United Kingdom and Denmark",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 16,
+    "reference": "Baldur's Gate 3",
+    "has_answer": true,
+    "prediction": "[]",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 38,
+    "reference": "University of Vienna",
+    "has_answer": true,
+    "prediction": "University of Vienna",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 252,
+    "reference": "Gyumri",
+    "has_answer": true,
+    "prediction": "Gyumri",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 270,
+    "reference": "platypus",
+    "has_answer": true,
+    "prediction": "[]",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 277,
+    "reference": "1971",
+    "has_answer": true,
+    "prediction": "1971",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 121,
+    "reference": "Brierley Hill",
+    "has_answer": true,
+    "prediction": "Hannington",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 169,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "01:59:59.9",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 105,
+    "reference": "1082",
+    "has_answer": true,
+    "prediction": "1185",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 162,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "<empty>",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 174,
+    "reference": "Theory of Games and Economic Behavior",
+    "has_answer": true,
+    "prediction": "",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 69,
+    "reference": "1956",
+    "has_answer": true,
+    "prediction": "1956",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 56,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "<empty>",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 57,
+    "reference": "PC World",
+    "has_answer": true,
+    "prediction": "PC World",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 60,
+    "reference": "Larian Studios",
+    "has_answer": true,
+    "prediction": "Larian Studios",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 70,
+    "reference": "44%",
+    "has_answer": true,
+    "prediction": "44%",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 328,
+    "reference": "1913",
+    "has_answer": true,
+    "prediction": "1628",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 187,
+    "reference": "Christian Whiton",
+    "has_answer": true,
+    "prediction": "Christian Whiton",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 326,
+    "reference": "exploration and commitment",
+    "has_answer": true,
+    "prediction": "exploration and commitment",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 119,
+    "reference": "the best new building of the year",
+    "has_answer": true,
+    "prediction": "excellence in architecture",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 291,
+    "reference": "Guarrazar",
+    "has_answer": true,
+    "prediction": "Guadamur",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 158,
+    "reference": "8%",
+    "has_answer": true,
+    "prediction": "8%",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 195,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "√(abanana) = √(a^4)(n²)b = a²n√b",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 253,
+    "reference": "In Texas, English is the state's de facto official language",
+    "has_answer": true,
+    "prediction": "English",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 154,
+    "reference": "Dimorphos",
+    "has_answer": true,
+    "prediction": "Dimorphos",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 244,
+    "reference": "aspirin and beta blockers",
+    "has_answer": true,
+    "prediction": "",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 44,
+    "reference": "applied",
+    "has_answer": true,
+    "prediction": "The applied force",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 9,
+    "reference": "Robert Grant",
+    "has_answer": true,
+    "prediction": "Robert Grant",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 255,
+    "reference": "Swift Vets and POWs for Truth",
+    "has_answer": true,
+    "prediction": "Swift Vets and POWs For Truth",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 249,
+    "reference": "the Blitz",
+    "has_answer": true,
+    "prediction": "The Blitz",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 309,
+    "reference": "Manifest",
+    "has_answer": true,
+    "prediction": "<?>",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 234,
+    "reference": "1895",
+    "has_answer": true,
+    "prediction": "The",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 148,
+    "reference": "Carboniferous",
+    "has_answer": true,
+    "prediction": "Carboniferous period",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 296,
+    "reference": "Economist Intelligence Unit",
+    "has_answer": true,
+    "prediction": "The Economist Intelligence Unit",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 90,
+    "reference": "155th Street",
+    "has_answer": true,
+    "prediction": "155th Street",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 30,
+    "reference": "buried alive",
+    "has_answer": true,
+    "prediction": "A Vestal polluted by the loss of her chastity while in office was buried alive.",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 13,
+    "reference": "1895",
+    "has_answer": true,
+    "prediction": "1895",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 223,
+    "reference": "XPS",
+    "has_answer": true,
+    "prediction": "XPS line of notebooks",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 73,
+    "reference": "1918",
+    "has_answer": true,
+    "prediction": "1918",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 111,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "<empty>",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 1,
+    "reference": "McBeth",
+    "has_answer": true,
+    "prediction": "McBeth",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 343,
+    "reference": "Princess of Nepal, Bhrikuti",
+    "has_answer": true,
+    "prediction": "Princess of Nepal, Bhrikuti",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 254,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "</tr>",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 251,
+    "reference": "Smile",
+    "has_answer": true,
+    "prediction": "Smile",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 257,
+    "reference": "Sir Henry de la Beche",
+    "has_answer": true,
+    "prediction": "Sir Henry de la Beche",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 256,
+    "reference": "explosive naval shells, railways, and telegraphs",
+    "has_answer": true,
+    "prediction": "explosive naval shells, railways, and telegraphs",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 333,
+    "reference": "10,000",
+    "has_answer": true,
+    "prediction": "10,000",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 40,
+    "reference": "She shamanism",
+    "has_answer": true,
+    "prediction": "She shamanism",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 134,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "<empty>",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 242,
+    "reference": "2007",
+    "has_answer": true,
+    "prediction": "ophore",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 236,
+    "reference": "€1.5 million",
+    "has_answer": true,
+    "prediction": "€1.5 million",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 95,
+    "reference": "",
+    "has_answer": false,
+    "prediction": "<empty>",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 188,
+    "reference": "Mejit",
+    "has_answer": true,
+    "prediction": "Mejit",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 114,
+    "reference": "Ms. Pac-Man",
+    "has_answer": true,
+    "prediction": "Ms. Pac-Man",
+    "has_end_mark": true
+  },
+  {
+    "dataset_index": 200,
+    "reference": "Antoine Galland",
+    "has_answer": true,
+    "prediction": "Equ",
+    "has_end_mark": false
+  },
+  {
+    "dataset_index": 222,
+    "reference": "Chimbarazoo Boulevard",
+    "has_answer": true,
+    "prediction": "Chimbarazoo Boulevard",
+    "has_end_mark": true
+  }
+]

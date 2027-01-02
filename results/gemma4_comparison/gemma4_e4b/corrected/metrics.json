@@ -1,0 +1,74 @@
+{
+  "base": {
+    "overall": {
+      "exact_match": 54.29,
+      "f1_score": 59.81,
+      "bleu_score": 58.43,
+      "rouge_score": 63.02,
+      "total_evaluated": 70
+    },
+    "answerable": {
+      "exact_match": 61.67,
+      "f1_score": 68.11,
+      "bleu_score": 66.51,
+      "rouge_score": 71.85,
+      "total_evaluated": 60
+    },
+    "unanswerable": {
+      "exact_match": 10.0,
+      "f1_score": 10.0,
+      "bleu_score": 10.0,
+      "rouge_score": 10.0,
+      "total_evaluated": 10
+    },
+    "false_answers": 9,
+    "predictions_without_end_mark": 17,
+    "exact_match_range": [
+      50.0,
+      74.29
+    ],
+    "overall_if_empty_mark_is_abstention": {
+      "exact_match": 62.86,
+      "f1_score": 68.38,
+      "bleu_score": 67.01,
+      "rouge_score": 71.59,
+      "total_evaluated": 70
+    }
+  },
+  "finetuned": {
+    "overall": {
+      "exact_match": 78.57,
+      "f1_score": 84.1,
+      "bleu_score": 82.67,
+      "rouge_score": 85.16,
+      "total_evaluated": 70
+    },
+    "answerable": {
+      "exact_match": 75.0,
+      "f1_score": 81.44,
+      "bleu_score": 79.78,
+      "rouge_score": 82.69,
+      "total_evaluated": 60
+    },
+    "unanswerable": {
+      "exact_match": 100.0,
+      "f1_score": 100.0,
+      "bleu_score": 100.0,
+      "rouge_score": 100.0,
+      "total_evaluated": 10
+    },
+    "false_answers": 0,
+    "predictions_without_end_mark": 0,
+    "exact_match_range": [
+      78.57,
+      78.57
+    ],
+    "overall_if_empty_mark_is_abstention": {
+      "exact_match": 78.57,
+      "f1_score": 84.1,
+      "bleu_score": 82.67,
+      "rouge_score": 85.16,
+      "total_evaluated": 70
+    }
+  }
+}

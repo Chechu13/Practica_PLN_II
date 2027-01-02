@@ -30,7 +30,7 @@ Para ejecutar pruebas y herramientas de análisis estático, instala además los
 grupos opcionales correspondientes:
 
 ```bash
-uv sync --extra test --extra quality
+uv sync --extra test --extra quality --extra agentic
 uv run pytest
 ```
 
@@ -56,7 +56,11 @@ uv run python scripts/create_context_embeddings.py
 La primera ejecución puede descargar el modelo de Hugging Face. Las rutas y el
 modelo se pueden cambiar con `--contexts`, `--output` y `--model`.
 El destino predeterminado `models/context_embeddings.pt` está versionado y el
-comando lo sobrescribe; usa `--output` si quieres conservar esa copia.
+comando lo sobrescribe; usa `--output` si quieres conservar esa copia:
+
+```bash
+uv run python scripts/create_context_embeddings.py --output models/context_embeddings_local.pt
+```
 
 ## Ejecutar inferencia
 
@@ -64,6 +68,15 @@ Ejemplo con el modelo causal predeterminado del script:
 
 ```bash
 uv run python scripts/experiments/infer_and_evaluate.py --model Qwen/Qwen2.5-1.5B-Instruct
+```
+
+Con otro índice y otra carpeta de salida:
+
+```powershell
+uv run python scripts/experiments/infer_and_evaluate.py `
+  --model Qwen/Qwen2.5-1.5B-Instruct `
+  --context-index models/context_embeddings_local.pt `
+  --output-dir results/experiments/readme_inference
 ```
 
 Por defecto, el script usa `prompts/primer.md`, crea un split de test del 20 %
@@ -77,9 +90,9 @@ El script guarda `predictions.json`, `metrics.json` y
 puede cambiar la carpeta con `--output-dir`. La inferencia carga el modelo
 indicado y puede requerir recursos de hardware y descargas adicionales.
 
-`main.py` es actualmente un punto de entrada mínimo que imprime un saludo; los
-flujos de experimentación se ejecutan mediante los scripts descritos en la
-documentación.
+`main.py` es una consola para hacer preguntas a uno de los cuatro sistemas ya
+evaluados (requiere CUDA); los flujos de experimentación se ejecutan mediante los
+scripts descritos en la documentación.
 
 ## Entrenamiento
 

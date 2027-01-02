@@ -114,7 +114,7 @@ La estructura puede evolucionar entre experimentos. Las carpetas principales son
 │   ├── training/
 │   └── evaluate.py
 ├── tests/                # Pruebas automatizadas
-└── main.py               # Punto de entrada mínimo
+└── main.py               # Consola para preguntar a los sistemas evaluados
 ```
 
 La estructura es orientativa y omite archivos de configuración y artefactos
@@ -239,7 +239,7 @@ El tiempo medido depende del hardware, la carga de la GPU y la configuración de
 
 🚧 **En desarrollo.**
 
-El proyecto reúne experimentos de recuperación, generación, fine-tuning con LoRA/QLoRA y arquitecturas single-agent. Entre los resultados versionados destacan un F1 de 84.68% en la configuración Qwen2.5-7B LoRA Few + Fallback v3 + LangGraph y un Hit@5 de 97.20% para retrieval híbrido en la auditoría de 250 preguntas con contexto Gold. Son resultados de ejecuciones concretas y deben validarse con evaluaciones repetidas y un test final independiente antes de formular conclusiones generales.
+El proyecto reúne experimentos de recuperación, generación, fine-tuning con LoRA/QLoRA y arquitecturas de agente único y multiagente. El multiagente y su comparación con el agente único están en la [guía](agents/multi-agent-ablation.md) y en el [registro de experimentos](../reports/experiments.md). Entre los resultados versionados destacan un F1 de 84.68% en la configuración Qwen2.5-7B LoRA Few + Fallback v3 + LangGraph y un Hit@5 de 97.20% para retrieval híbrido en la auditoría de 250 preguntas con contexto Gold. Son resultados de ejecuciones concretas y deben validarse con evaluaciones repetidas y un test final independiente antes de formular conclusiones generales.
 
 ---
 

@@ -3,7 +3,7 @@
 El repositorio contiene experimentos de respuesta factual, retrieval y
 fine-tuning; no existe un único comando que ejecute todos los flujos. Los
 scripts de `scripts/` son los puntos de entrada de los experimentos. `main.py`
-solo imprime un saludo.
+es una consola para hacer preguntas a uno de los cuatro sistemas ya evaluados.
 
 ## Datos y preprocesamiento
 

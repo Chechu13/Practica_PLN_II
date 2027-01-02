@@ -2,7 +2,7 @@
 
 ## Goal
 
-Provide the first agentic architecture for the project's factual question-answering task. A single LLM-driven agent handles each question end to end: it obtains evidence from the configured retriever and then generates the final answer.
+Provide the single-agent baseline for the project's factual question-answering task. A single LLM-driven agent handles each question end to end: it obtains evidence from the configured retriever and then generates the final answer.
 
 ## Workflow
 
@@ -11,7 +11,7 @@ Provide the first agentic architecture for the project's factual question-answer
 3. Pass the question, retrieved context, and system prompt to one LLM generation call.
 4. Return the answer together with retrieval metadata for analysis.
 
-The retriever is a conventional component, not another agent. There is no delegation, agent-to-agent messaging, critic, or iterative planning. This makes the architecture a useful single-agent baseline against which to compare a later multi-agent system.
+The retriever is a conventional component, not another agent. There is no delegation, agent-to-agent messaging, critic, or iterative planning. This makes the architecture a useful single-agent baseline for the [multi-agent system](multi-agent-ablation.md).
 
 ## Implementation
 
@@ -27,6 +27,23 @@ Run the focused tests with:
 uv run pytest tests/test_single_agent.py -q
 ```
 
+
+## Running the baseline
+
+Configuration of E-009, the run compared with the multi-agent system in the [experiment log](../../reports/experiments.md) (requires CUDA):
+
+```powershell
+uv run python scripts/agents/run_single_agent.py `
+    --model Qwen/Qwen2.5-7B-Instruct `
+    --load-in-4bit `
+    --retriever fallback_v3 `
+    --prompt-mode few-shot `
+    --max-length 3072 `
+    --max-new-tokens 320 `
+    --output-dir results/agents/single_agent_example_4bit
+```
+
+The runners refuse to write to a folder that already contains results.
 
 ## LangGraph experiment
 
@@ -55,7 +72,7 @@ uv run python scripts/agents/run_single_agent_langgraph.py `
     --few-shot-examples 4 `
     --seed 42 `
     --max-length 2048 `
-    --output-dir results/agents/qwen25_7b_lora_fewshot_fallback_v3_langgraph
+    --output-dir results/agents/langgraph_example
 ```
 
-The runner writes the same three artifacts as the baseline: `predictions.json`, `metrics.json`, and `experiment_config.json`.
+The runner writes the same artifacts as the baseline: `predictions.json` (and `predictions.jsonl`, written as it goes), `metrics.json`, and `experiment_config.json`.
